@@ -13,6 +13,17 @@ interface TranscriptLine {
   text: string;
 }
 
+function safeEndSession(endFn: () => unknown) {
+  try {
+    const res = endFn();
+    if (res && typeof (res as { catch?: unknown }).catch === "function") {
+      (res as Promise<unknown>).catch(() => {});
+    }
+  } catch {
+    /* ignore */
+  }
+}
+
 export default function ProgrammaticVoiceDemo({ profile }: { profile: DemoProspectProfile }) {
   const [lines, setLines] = useState<TranscriptLine[]>([]);
   const [connecting, setConnecting] = useState(false);
@@ -53,7 +64,7 @@ export default function ProgrammaticVoiceDemo({ profile }: { profile: DemoProspe
   useEffect(() => {
     if (!active) return;
     if (secondsLeft <= 0) {
-      void conversation.endSession().catch(() => {});
+      safeEndSession(() => conversation.endSession());
       setActive(false);
       return;
     }
@@ -64,7 +75,7 @@ export default function ProgrammaticVoiceDemo({ profile }: { profile: DemoProspe
 
   useEffect(() => {
     return () => {
-      void conversation.endSession().catch(() => {});
+      safeEndSession(() => conversation.endSession());
     };
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
@@ -110,13 +121,12 @@ export default function ProgrammaticVoiceDemo({ profile }: { profile: DemoProspe
   }
 
   function endDemoCall() {
-    void conversation.endSession().catch(() => {});
+    safeEndSession(() => conversation.endSession());
     setActive(false);
   }
 
   return (
     <div className="split" style={{ alignItems: "start" }}>
-      {/* Left: Sanitized Clinic Context Trained Into This Demo */}
       <div className="stack">
         <div className="card">
           <span className="tag tag--ok" style={{ marginBottom: 12 }}>
@@ -174,7 +184,6 @@ export default function ProgrammaticVoiceDemo({ profile }: { profile: DemoProspe
         </div>
       </div>
 
-      {/* Right: Interactive ElevenLabs Voice Audition Stage */}
       <div className="card" style={{ display: "flex", flexDirection: "column", gap: 16 }}>
         <div className="panel-head" style={{ marginBottom: 0 }}>
           <div>
@@ -200,7 +209,7 @@ export default function ProgrammaticVoiceDemo({ profile }: { profile: DemoProspe
               )}
             </div>
             <p style={{ fontSize: 14, fontWeight: 600, marginBottom: 14 }}>
-              {connecting ? `Connecting to ${profile.clinicName}'s AI…` : `Tap below and speak as a prospective patient`}
+              {connecting ? `Connecting to ${profile.clinicName}'s AI…` : "Tap below and speak as a prospective patient"}
             </p>
             <button
               type="button"

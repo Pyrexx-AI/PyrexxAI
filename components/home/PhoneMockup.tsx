@@ -1,9 +1,10 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
-import { CheckCircle2 } from "lucide-react";
+import Link from "next/link";
+import { CheckCircle2, Mic } from "lucide-react";
+import { VERTICAL_SPECIALTIES, type VerticalSpecialty } from "@/lib/content/verticals";
 
-/** Isolated so the once-per-second tick re-renders only this tiny node, not the whole phone. */
 function CallTimer() {
   const [seconds, setSeconds] = useState(42);
   useEffect(() => {
@@ -17,18 +18,17 @@ function CallTimer() {
 
 const BARS = [3, 7, 4.5, 8.5, 3, 6, 4];
 
-/**
- * The hero phone. Every dimension is expressed in container-query units (cqw), so the
- * entire device scales as one object with its column, from ~110px wide up to 320px.
- * It alternates between a live call and an iMessage intake; tapping it switches manually.
- */
-export default function PhoneMockup() {
+export default function PhoneMockup({
+  specialty = VERTICAL_SPECIALTIES[0],
+}: {
+  specialty?: VerticalSpecialty;
+}) {
   const [mode, setMode] = useState<"call" | "message">("call");
   const timer = useRef<ReturnType<typeof setInterval> | null>(null);
 
   const start = () => {
     if (timer.current) clearInterval(timer.current);
-    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    if (typeof window !== "undefined" && window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
     timer.current = setInterval(() => setMode((m) => (m === "call" ? "message" : "call")), 9000);
   };
 
@@ -64,12 +64,12 @@ export default function PhoneMockup() {
 
             <div className="phone-pane" data-active={mode === "call"}>
               <div className="call-head">
-                <div className="avatar">LA</div>
+                <div className="avatar">{specialty.initials}</div>
                 <div>
-                  <b>Luxe Aesthetics</b>
+                  <b>{specialty.clinicSample}</b>
                   <span>
                     <i className="live-dot" />
-                    Live Voice Agent Active · <CallTimer />
+                    Live Voice Agent · <CallTimer />
                   </span>
                 </div>
               </div>
@@ -79,25 +79,25 @@ export default function PhoneMockup() {
                 ))}
               </div>
               <div className="bubble bubble--in" style={{ "--n": 1 } as React.CSSProperties}>
-                <small>Caller (+1 302 ***-1284)</small>“I&apos;d like to book Botox with Dr. Jenkins next Tuesday at 2 PM.”
+                <small>Caller {specialty.callerPhone}</small>&ldquo;{specialty.callerLine}&rdquo;
               </div>
               <div className="bubble bubble--out" style={{ "--n": 2 } as React.CSSProperties}>
-                <small>PyrexxAI Voice Agent</small>“Dr. Jenkins has 2:00 PM available! I&apos;ll reserve that slot for you now.”
+                <small>Pyrexx AI Voice Agent</small>&ldquo;{specialty.aiReply}&rdquo;
               </div>
               <div className="sync-card bubble" style={{ "--n": 3 } as React.CSSProperties}>
                 <CheckCircle2 aria-hidden="true" />
                 <div>
-                  <b>Jane App EMR Synced</b>
-                  <span>Appointment confirmed &amp; written</span>
+                  <b>{specialty.syncTitle}</b>
+                  <span>{specialty.syncDetail}</span>
                 </div>
               </div>
             </div>
 
             <div className="phone-pane" data-active={mode === "message"}>
               <div className="call-head">
-                <div className="avatar">PX</div>
+                <div className="avatar">{specialty.initials}</div>
                 <div>
-                  <b>PyrexxAI iMessage</b>
+                  <b>{specialty.clinicSample}</b>
                   <span>
                     <i className="live-dot" />
                     Sub-60s Auto Reply
@@ -105,16 +105,16 @@ export default function PhoneMockup() {
                 </div>
               </div>
               <div className="bubble bubble--in" style={{ "--n": 1, marginTop: "2cqw" } as React.CSSProperties}>
-                Hi, what is the price for dermal fillers?
+                {specialty.smsPrompt}
               </div>
               <div className="bubble bubble--out" style={{ "--n": 2 } as React.CSSProperties}>
-                Hello! Dermal fillers start at $650/syringe. Would you like to check Dr. Jenkins&apos; open slots?
+                {specialty.smsReply}
               </div>
               <div className="bubble bubble--in" style={{ "--n": 3 } as React.CSSProperties}>
-                Yes please, Thursday afternoon works!
+                Yes please, let&apos;s book it!
               </div>
               <div className="bubble bubble--out" style={{ "--n": 4 } as React.CSSProperties}>
-                Reserved for Thursday at 3:30 PM!
+                Reserved! Confirmation sent to your phone.
               </div>
               <div className="composer">
                 <span>iMessage</span>
@@ -126,12 +126,16 @@ export default function PhoneMockup() {
         </div>
       </button>
 
-      <span className="floating-chip floating-chip--a" aria-hidden="true">
-        <CheckCircle2 className="icon" />
+      <Link
+        href={`/demo/${specialty.demoSlug}`}
+        className="floating-chip floating-chip--a"
+        title={`Test ${specialty.clinicSample} AI live`}
+      >
+        <Mic className="icon" style={{ color: "var(--brand-ink)" }} />
         <span>
-          Booked · Tue 2:00 PM<small>Botox · Dr. Jenkins</small>
+          Hear {specialty.pillLabel} AI Live<small>{specialty.syncDetail}</small>
         </span>
-      </span>
+      </Link>
       <span className="floating-chip floating-chip--b" aria-hidden="true">
         <CheckCircle2 className="icon" />
         <span>

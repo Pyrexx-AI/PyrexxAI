@@ -567,3 +567,82 @@ main { min-height: 60vh; }
 .voice-bar__pulse {
   box-shadow: 0 0 0 5px color-mix(in srgb, var(--green) 25%, transparent);
 }
+
+/* ---------- Hero Vertical Dials & Specialty Switcher Pills ---------- */
+.hero__h1 {
+  font-size: clamp(24px, 4.4vw, 50px);
+  font-weight: 700;
+  line-height: 1.14;
+  letter-spacing: -0.035em;
+}
+.hero-dial-stack {
+  display: flex;
+  flex-direction: column;
+  gap: 0.1em;
+}
+.hero-dial-static,
+.hero-dial-row {
+  display: block;
+}
+.hero-dial-window {
+  display: inline-block;
+  position: relative;
+  overflow: hidden;
+  vertical-align: bottom;
+  height: 1.24em;
+  line-height: 1.24em;
+  border-radius: 10px;
+}
+.hero-dial-window--tone {
+  max-width: 100%;
+}
+.hero-dial-window--clinic {
+  padding: 0 10px;
+  background: var(--tint);
+  box-shadow: inset 0 0 0 1px var(--line);
+  margin-right: 4px;
+}
+.hero-dial-track {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  transition: transform 0.55s cubic-bezier(0.22, 1, 0.36, 1);
+  will-change: transform;
+}
+.hero-dial-item {
+  display: block;
+  flex: 0 0 100%;
+  height: 100%;
+  white-space: nowrap;
+}
+@media (max-width: 560px) {
+  .hero__h1 {
+    font-size: clamp(19px, 5.2vw, 24px);
+  }
+}
+.specialty-pills {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 7px;
+  margin-top: clamp(16px, 2.5vw, 24px);
+}
+.specialty-pill {
+  height: 30px;
+  padding: 0 12px;
+  border-radius: 99px;
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--muted);
+  background: var(--card);
+  box-shadow: inset 0 0 0 1px var(--line);
+  transition: 0.2s;
+}
+.specialty-pill:hover {
+  color: var(--ink);
+  box-shadow: inset 0 0 0 1px var(--brand);
+}
+.specialty-pill[aria-pressed="true"] {
+  background: var(--tint);
+  color: var(--brand-ink);
+  box-shadow: inset 0 0 0 1.5px var(--brand);
+}

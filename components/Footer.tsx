@@ -53,6 +53,7 @@ export default function Footer() {
             <h4>Services</h4>
             <ul>
               <li><Link href="/ai-receptionist">AI Receptionist</Link></li>
+              <li><Link href="/pricing">Pricing</Link></li>
               <li><Link href="/website-building">Website Building</Link></li>
               <li><Link href="/database-reactivation">Database Reactivation</Link></li>
               <li><Link href="/dashboard">Live Dashboard</Link></li>
@@ -62,7 +63,7 @@ export default function Footer() {
           <nav aria-label="Integrations">
             <h4>Integrations</h4>
             <ul>
-              {Object.values(INTEGRATIONS).map((i) => (
+              {Object.values(INTEGRATIONS).slice(0, 6).map((i) => (
                 <li key={i.slug}>
                   <Link href={`/integrations/${i.slug}`}>{i.emrName}</Link>
                 </li>

@@ -11,6 +11,17 @@ interface ElevenLabsVoiceBarProps {
   onErrorNotice: (msg: string) => void;
 }
 
+function safeEndSession(endFn: () => unknown) {
+  try {
+    const res = endFn();
+    if (res && typeof (res as { catch?: unknown }).catch === "function") {
+      (res as Promise<unknown>).catch(() => {});
+    }
+  } catch {
+    /* ignore */
+  }
+}
+
 export default function ElevenLabsVoiceBar({
   chatContext,
   onTranscript,
@@ -90,16 +101,15 @@ export default function ElevenLabsVoiceBar({
 
     return () => {
       active = false;
-      void conversation.endSession().catch(() => {});
+      safeEndSession(() => conversation.endSession());
     };
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
 
-  // Hard max-duration circuit breaker
   useEffect(() => {
     if (connecting) return;
     if (secondsLeft <= 0) {
-      void conversation.endSession().catch(() => {});
+      safeEndSession(() => conversation.endSession());
       onEnd();
       return;
     }
@@ -143,7 +153,7 @@ export default function ElevenLabsVoiceBar({
         <button
           type="button"
           onClick={() => {
-            void conversation.endSession().catch(() => {});
+            safeEndSession(() => conversation.endSession());
             onEnd();
           }}
           className="btn btn--primary"

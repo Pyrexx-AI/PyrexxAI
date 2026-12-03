@@ -118,7 +118,7 @@ export default function Navbar() {
           <span className="text-lg font-bold tracking-tight text-gray-900 dark:text-white">Pyrexx AI</span>
         </Link>
 
-        <div className="hidden lg:flex items-center space-x-6 text-sm font-medium text-gray-600 dark:text-gray-300">
+        <div className="hidden lg:flex items-center space-x-5 text-sm font-medium text-gray-600 dark:text-gray-300">
           <div
             className="relative"
             ref={servicesRef}
@@ -167,6 +167,15 @@ export default function Navbar() {
               </div>
             </div>
           </div>
+
+          <Link
+            href="/pricing"
+            className={`hover:text-brand-600 dark:hover:text-brand-400 transition-colors ${linkFocus} rounded px-2 py-1 ${
+              pathname === "/pricing" ? activeText : ""
+            }`}
+          >
+            Pricing
+          </Link>
 
           <Link
             href="/#how-it-works"
@@ -306,6 +315,14 @@ export default function Navbar() {
             </div>
           )}
         </div>
+
+        <Link
+          href="/pricing"
+          onClick={() => setIsOpen(false)}
+          className="text-gray-900 dark:text-white text-base font-semibold py-2 border-b border-gray-100 dark:border-gray-800"
+        >
+          Pricing
+        </Link>
 
         <Link
           href="/#how-it-works"
