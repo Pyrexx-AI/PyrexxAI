@@ -1,277 +1,596 @@
 "use client";
 
-import { useMemo, useState } from "react";
+import { useState } from "react";
 import Link from "next/link";
-import { Activity, BarChart3, CheckCircle2, Flame, Phone, Search, ShieldCheck, X } from "lucide-react";
-import { BOOK_DEMO_HREF } from "@/lib/site";
+import {
+  Activity,
+  BarChart3,
+  Bot,
+  Building2,
+  Calendar,
+  CalendarCheck,
+  CalendarClock,
+  CheckCircle2,
+  ChevronRight,
+  Clock,
+  CreditCard,
+  Database,
+  Flame,
+  Globe,
+  LayoutDashboard,
+  MapPin,
+  Phone,
+  Sparkles,
+  TrendingUp,
+  UserCircle2,
+  X,
+  Zap,
+} from "lucide-react";
+import { APP_SIGNUP_HREF, BOOK_DEMO_HREF } from "@/lib/site";
 
-type ActiveTab = "overview" | "calls" | "intents" | "transcripts" | "health";
-type CallLog = {
+type TabId = "dashboard" | "analytics" | "profile";
+type Range = "7D" | "30D" | "90D";
+
+interface SampleMeeting {
   id: string;
-  caller: string;
+  name: string;
+  type: string;
   time: string;
-  duration: string;
-  intent: string;
-  sentiment: "Positive" | "Neutral" | "Negative";
-  outcome: string;
-  transcript: { role: "ai" | "user"; text: string }[];
+  status: "Completed" | "Confirmed" | "Scheduled" | "Escalated";
+  bookedAt?: string;
+  transcriptPreview: string;
+}
+
+const RECENT_CALLS: SampleMeeting[] = [
+  {
+    id: "rc-1",
+    name: "Rachel Meyer",
+    type: "GLP-1 Metabolic Consultation",
+    time: "Today, 2:14 PM",
+    status: "Confirmed",
+    bookedAt: "recently",
+    transcriptPreview:
+      "Caller asked about weekly Semaglutide program eligibility and initial lab panels. Aria verified medical intake readiness and booked Thursday at 10:30 AM directly in Jane App.",
+  },
+  {
+    id: "rc-2",
+    name: "Marcus Vance",
+    type: "New Patient Dental Exam (PPO)",
+    time: "Today, 1:42 PM",
+    status: "Confirmed",
+    bookedAt: "recently",
+    transcriptPreview:
+      "Caller asked whether the clinic accepts Delta Dental PPO. Aria explained out-of-network electronic claim submission and scheduled a D0150 comprehensive exam in Open Dental.",
+  },
+  {
+    id: "rc-3",
+    name: "Claire Benton",
+    type: "Botox & Lip Filler Reschedule",
+    time: "Today, 11:18 AM",
+    status: "Completed",
+    transcriptPreview:
+      "Returning patient requested moving her 3:00 PM follow-up to Friday at 1:00 PM. Aria checked Dr. Jenkins' Boulevard schedule and confirmed the new slot via SMS.",
+  },
+];
+
+const UPCOMING: SampleMeeting[] = [
+  {
+    id: "up-1",
+    name: "Rachel Meyer",
+    type: "GLP-1 Initial Lab & Consult",
+    time: "Thu, 10:30 AM",
+    status: "Scheduled",
+    transcriptPreview: "Booked via Overflow AI Receptionist and synced to Jane App.",
+  },
+  {
+    id: "up-2",
+    name: "Marcus Vance",
+    type: "Comprehensive Oral Eval",
+    time: "Fri, 9:00 AM",
+    status: "Scheduled",
+    transcriptPreview: "Booked via Full-Time AI Receptionist and synced to Open Dental.",
+  },
+  {
+    id: "up-3",
+    name: "Elena Rostova",
+    type: "Invisalign Teen Scan",
+    time: "Mon, 4:15 PM",
+    status: "Scheduled",
+    transcriptPreview: "Captured at 6:40 PM after-hours and placed in Monday consult block.",
+  },
+];
+
+const ANALYTICS_BY_RANGE: Record<
+  Range,
+  {
+    totalCalls: string;
+    bookings: string;
+    conversion: string;
+    handleTime: string;
+    pickupPct: number;
+    conversionPct: number;
+    intents: { label: string; pct: number; color: string }[];
+    outcomes: { label: string; count: number; color: string }[];
+    services: { name: string; calls: number; bookings: number; rate: number }[];
+  }
+> = {
+  "7D": {
+    totalCalls: "142",
+    bookings: "51",
+    conversion: "35.9%",
+    handleTime: "1m 48s",
+    pickupPct: 98.6,
+    conversionPct: 35.9,
+    intents: [
+      { label: "New Consult Booking", pct: 44, color: "var(--brand)" },
+      { label: "Pricing & Insurance FAQs", pct: 29, color: "var(--violet)" },
+      { label: "Reschedule / Cancel", pct: 18, color: "var(--green-ink)" },
+      { label: "Staff Escalation", pct: 9, color: "var(--amber-ink)" },
+    ],
+    outcomes: [
+      { label: "Appointment Booked", count: 51, color: "var(--green-ink)" },
+      { label: "Callback Requested", count: 19, color: "var(--amber-ink)" },
+      { label: "Escalated to Staff", count: 12, color: "var(--brand-ink)" },
+    ],
+    services: [
+      { name: "New Patient Consults", calls: 62, bookings: 31, rate: 50 },
+      { name: "Follow-Ups & Reschedules", calls: 41, bookings: 15, rate: 37 },
+      { name: "Insurance / Pricing Inquiries", calls: 29, bookings: 5, rate: 17 },
+    ],
+  },
+  "30D": {
+    totalCalls: "584",
+    bookings: "204",
+    conversion: "34.9%",
+    handleTime: "1m 52s",
+    pickupPct: 99.1,
+    conversionPct: 34.9,
+    intents: [
+      { label: "New Consult Booking", pct: 46, color: "var(--brand)" },
+      { label: "Pricing & Insurance FAQs", pct: 27, color: "var(--violet)" },
+      { label: "Reschedule / Cancel", pct: 19, color: "var(--green-ink)" },
+      { label: "Staff Escalation", pct: 8, color: "var(--amber-ink)" },
+    ],
+    outcomes: [
+      { label: "Appointment Booked", count: 204, color: "var(--green-ink)" },
+      { label: "Callback Requested", count: 68, color: "var(--amber-ink)" },
+      { label: "Escalated to Staff", count: 44, color: "var(--brand-ink)" },
+    ],
+    services: [
+      { name: "New Patient Consults", calls: 256, bookings: 126, rate: 49 },
+      { name: "Follow-Ups & Reschedules", calls: 174, bookings: 59, rate: 34 },
+      { name: "Insurance / Pricing Inquiries", calls: 154, bookings: 19, rate: 12 },
+    ],
+  },
+  "90D": {
+    totalCalls: "1,712",
+    bookings: "618",
+    conversion: "36.1%",
+    handleTime: "1m 46s",
+    pickupPct: 99.3,
+    conversionPct: 36.1,
+    intents: [
+      { label: "New Consult Booking", pct: 48, color: "var(--brand)" },
+      { label: "Pricing & Insurance FAQs", pct: 25, color: "var(--violet)" },
+      { label: "Reschedule / Cancel", pct: 20, color: "var(--green-ink)" },
+      { label: "Staff Escalation", pct: 7, color: "var(--amber-ink)" },
+    ],
+    outcomes: [
+      { label: "Appointment Booked", count: 618, color: "var(--green-ink)" },
+      { label: "Callback Requested", count: 185, color: "var(--amber-ink)" },
+      { label: "Escalated to Staff", count: 112, color: "var(--brand-ink)" },
+    ],
+    services: [
+      { name: "New Patient Consults", calls: 788, bookings: 394, rate: 50 },
+      { name: "Follow-Ups & Reschedules", calls: 520, bookings: 172, rate: 33 },
+      { name: "Insurance / Pricing Inquiries", calls: 404, bookings: 52, rate: 13 },
+    ],
+  },
 };
 
-const CALLS: CallLog[] = [
-  {
-    id: "C-9048", caller: "+1 (302) ***-1284", time: "10 mins ago", duration: "02:14", intent: "Book Appointment", sentiment: "Positive", outcome: "EMR Synced",
-    transcript: [
-      { role: "ai", text: "Hello! Thank you for calling Luxe Aesthetics. How can I help you today?" },
-      { role: "user", text: "Hi, I'd like to book a dermal filler appointment with Dr. Jenkins next Wednesday." },
-      { role: "ai", text: "I can absolutely help with that. Looking at our calendar for next Wednesday, June 10th, I have openings at 10:00 AM and 2:30 PM. Do either of those work?" },
-      { role: "user", text: "2:30 PM works perfectly for me." },
-      { role: "ai", text: "Perfect, I've reserved that slot for you and sent a confirmation text. We look forward to seeing you!" },
-    ],
-  },
-  {
-    id: "C-9047", caller: "+1 (415) ***-9821", time: "45 mins ago", duration: "01:05", intent: "Reschedule Booking", sentiment: "Neutral", outcome: "EMR Synced",
-    transcript: [
-      { role: "ai", text: "Hi there! Welcome to Luxe Aesthetics. What can I adjust for you?" },
-      { role: "user", text: "Hey, I need to push my appointment today back by an hour if possible." },
-      { role: "ai", text: "Let me check Dr. Jenkins' schedule. Yes, we can move you from 3:00 PM to 4:00 PM today. I've updated this in our system." },
-      { role: "user", text: "Awesome, thank you so much." },
-    ],
-  },
-  {
-    id: "C-9046", caller: "+1 (646) ***-4432", time: "2 hours ago", duration: "03:45", intent: "HIPAA Queries", sentiment: "Neutral", outcome: "Info Provided",
-    transcript: [
-      { role: "ai", text: "Hello, Luxe Aesthetics. How may I assist you?" },
-      { role: "user", text: "Hi, I'm calling to verify how my medical records are protected when booking online." },
-      { role: "ai", text: "Our systems utilize fully HIPAA-compliant architecture. All personal data is fully encrypted at rest using AES-256 and never shared with unauthorized parties." },
-      { role: "user", text: "Okay, that's exactly what I needed to hear. Thank you." },
-    ],
-  },
-];
+function SvgDonut({
+  title,
+  value,
+  subtitle,
+  percentage,
+}: {
+  title: string;
+  value: string;
+  subtitle: string;
+  percentage: number;
+}) {
+  const r = 34;
+  const circ = 2 * Math.PI * r;
+  const pct = Math.min(100, Math.max(0, percentage));
+  const offset = circ - (pct / 100) * circ;
 
-const INTENTS = [
-  { name: "Schedule Appointment", count: 484, success: 98.4 },
-  { name: "Reschedule / Move Booking", count: 212, success: 94.2 },
-  { name: "HIPAA & Compliance Inquiries", count: 184, success: 100 },
-  { name: "Treatment & Pricing FAQs", count: 110, success: 88.5 },
-];
-
-const TABS: { id: ActiveTab; label: string; icon: typeof Phone }[] = [
-  { id: "overview", label: "Overview Metrics", icon: BarChart3 },
-  { id: "calls", label: "Call Logger Feed", icon: Phone },
-  { id: "intents", label: "Intent Map Analytics", icon: Activity },
-  { id: "transcripts", label: "Live Transcripts", icon: Search },
-  { id: "health", label: "EMR Pipeline Health", icon: ShieldCheck },
-];
-
-const sentimentTag = (s: CallLog["sentiment"]) => (s === "Positive" ? "tag--ok" : s === "Negative" ? "tag--warn" : "");
+  return (
+    <div className="card" style={{ display: "grid", justifyItems: "center", gap: 10, textAlign: "center" }}>
+      <span style={{ fontSize: 10.5, fontWeight: 700, textTransform: "uppercase", letterSpacing: "0.08em", color: "var(--muted)" }}>
+        {title}
+      </span>
+      <div style={{ position: "relative", width: 88, height: 88, display: "grid", placeItems: "center" }}>
+        <svg width="88" height="88" viewBox="0 0 88 88" style={{ transform: "rotate(-90deg)" }} aria-hidden="true">
+          <circle cx="44" cy="44" r={r} fill="none" stroke="var(--line)" strokeWidth="8" />
+          <circle
+            cx="44"
+            cy="44"
+            r={r}
+            fill="none"
+            stroke="url(#pxGrad)"
+            strokeWidth="8"
+            strokeLinecap="round"
+            strokeDasharray={circ}
+            strokeDashoffset={offset}
+          />
+          <defs>
+            <linearGradient id="pxGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+              <stop offset="0%" stopColor="var(--brand)" />
+              <stop offset="100%" stopColor="var(--violet)" />
+            </linearGradient>
+          </defs>
+        </svg>
+        <b style={{ position: "absolute", fontSize: 16, fontWeight: 800, color: "var(--ink)" }}>{value}</b>
+      </div>
+      <span className="tag">{subtitle}</span>
+    </div>
+  );
+}
 
 export default function DashboardClient() {
-  const [tab, setTab] = useState<ActiveTab>("overview");
-  const [term, setTerm] = useState("");
-  const [selected, setSelected] = useState<CallLog | null>(null);
+  const [tab, setTab] = useState<TabId>("dashboard");
+  const [range, setRange] = useState<Range>("7D");
+  const [selected, setSelected] = useState<SampleMeeting | null>(null);
+  const [prefs, setPrefs] = useState({ dailyDigest: true, missedCallSms: true, newBookingPush: true });
 
-  const filtered = useMemo(() => {
-    const q = term.trim().toLowerCase();
-    return CALLS.filter((c) => c.caller.includes(term.trim()) || c.intent.toLowerCase().includes(q));
-  }, [term]);
+  const data = ANALYTICS_BY_RANGE[range];
 
   return (
     <>
-      <div className="demo-banner" style={{ marginBottom: 14 }}>
-				<p style={{ display: "flex", gap: 12, alignItems: "center" }}>
-					<Flame className="icon" style={{ color: "var(--violet)" }} aria-hidden="true" />
-					<span>
-						<b>Explore PyrexxAI Command Center (Live Demonstration)</b>
-						<span>This is a fully featured model of your future client dashboard. Activate this system directly or request a technical onboarding.</span>
-					</span>
-				</p>
-				<div style={{ display: "flex", gap: 8, flexWrap: "wrap", alignItems: "center" }}>
-					<a 
-						href="https://app.pyrexxai.com" 
-						target="_blank" 
-						rel="noopener noreferrer" 
-						className="btn btn--ghost"
-					>
-						Manual Setup &rarr;
-					</a>
-					<Link href={BOOK_DEMO_HREF} className="btn btn--primary">
-						Request Setup &rarr;
-					</Link>
-				</div>
-			</div>
-
-      <div className="dash">
-        <aside>
-          <div className="dash__nav" role="tablist" aria-label="Dashboard sections" aria-orientation="vertical">
-            <span className="tag tag--ok" style={{ margin: "6px 8px", flex: "none" }}>
-              <i className="live-dot" style={{ width: 8, height: 8 }} aria-hidden="true" /> Voice Agent Engine Live
+      <div className="demo-banner" style={{ marginBottom: 16 }}>
+        <p style={{ display: "flex", gap: 12, alignItems: "center" }}>
+          <Flame className="icon" style={{ color: "var(--violet)" }} aria-hidden="true" />
+          <span>
+            <b>Pyrexx AI Client Portal Mirror (Interactive Sample Data)</b>
+            <span>
+              Mirrors your live dashboard at app.pyrexxai.com—real pickup rates, Retell call summaries, analytics, and EMR sync settings.
             </span>
-            {TABS.map(({ id, label, icon: Icon }) => (
-              <button
-                key={id}
-                role="tab"
-                id={`tab-${id}`}
-                aria-selected={tab === id}
-                aria-controls="dash-panel"
-                onClick={() => {
-                  setTab(id);
-                  setSelected(null);
-                }}
-              >
-                <Icon className="icon" aria-hidden="true" />
-                {label}
-              </button>
-            ))}
-          </div>
-          <p className="lead" style={{ fontSize: 12, marginTop: 10 }}>Client Demo Node: PX-78241</p>
-        </aside>
+          </span>
+        </p>
+        <div style={{ display: "flex", gap: 8, flexWrap: "wrap", alignItems: "center" }}>
+          <Link href={BOOK_DEMO_HREF} className="btn btn--ghost">
+            Book Discovery Demo
+          </Link>
+          <a href={APP_SIGNUP_HREF} className="btn btn--primary">
+            Start Self-Serve Setup &rarr;
+          </a>
+        </div>
+      </div>
 
-        <div className="dash__main" id="dash-panel" role="tabpanel" aria-labelledby={`tab-${tab}`}>
-          <div className="kpis">
-            {[
-              ["Total Calls", "3,842", "+14.2% vs last mo"],
-              ["AI Bookings", "1,124", "Jane App synced"],
-              ["Avg Duration", "01:54", "-12s latency delta"],
-              ["Escalation Rate", "5.8%", "Under standard threshold"],
-            ].map(([k, v, d]) => (
-              <div key={k} className="card kpi">
-                <small>{k}</small>
-                <b className="text-gradient">{v}</b>
-                <span>{d}</span>
-              </div>
-            ))}
-          </div>
+      {/* Portal Top Bar Mirroring app.pyrexxai.com */}
+      <div className="card" style={{ padding: "12px 18px", marginBottom: 16, display: "flex", flexWrap: "wrap", alignItems: "center", justifyContent: "space-between", gap: 12 }}>
+        <div style={{ display: "flex", alignItems: "center", gap: 10 }}>
+          <span className="tag tag--ok">
+            <i className="live-dot" style={{ width: 8, height: 8 }} aria-hidden="true" /> Radiance MedSpa &amp; Wellness · Sample Workspace
+          </span>
+        </div>
+        <div style={{ display: "flex", gap: 6, flexWrap: "wrap" }} role="tablist" aria-label="Client dashboard preview tabs">
+          {(
+            [
+              { id: "dashboard", label: "Dashboard", icon: LayoutDashboard },
+              { id: "analytics", label: "Analytics", icon: BarChart3 },
+              { id: "profile", label: "Profile & Settings", icon: UserCircle2 },
+            ] as const
+          ).map(({ id, label, icon: Icon }) => (
+            <button
+              key={id}
+              type="button"
+              role="tab"
+              aria-selected={tab === id}
+              onClick={() => setTab(id)}
+              className={tab === id ? "btn btn--primary" : "btn btn--ghost"}
+              style={{ height: 36, fontSize: 13 }}
+            >
+              <Icon className="icon" style={{ width: 15, height: 15 }} aria-hidden="true" />
+              {label}
+            </button>
+          ))}
+        </div>
+      </div>
 
-          {tab === "overview" && (
-            <div className="card">
-              <div className="panel-head">
-                <h3>Clinic Performance Overview</h3>
-                <span className="tag tag--muted">Metrics sync: Just now</span>
-              </div>
-              <div className="grid grid--2">
-                <div>
-                  <h4 style={{ fontSize: 14, fontWeight: 600 }}>ROI Conversion Matrix</h4>
-                  <p style={{ fontSize: 13, color: "var(--muted)", margin: "6px 0 12px" }}>
-                    Comparing estimated monthly revenue at risk against active bookings resolved by the AI voice reception channel.
-                  </p>
-                  <div className="row-line"><span>Diverted Inbound Value</span><b className="text-gradient" style={{ fontSize: 20 }}>$142,800</b></div>
-                </div>
-                <div>
-                  <h4 style={{ fontSize: 14, fontWeight: 600 }}>EMR Database Health</h4>
-                  <div className="row-line"><span>API Webhook Latency</span><b>12ms</b></div>
-                  <div className="row-line"><span>Sync Success Rate</span><b>100%</b></div>
-                </div>
-              </div>
+      {/* TAB 1: DASHBOARD */}
+      {tab === "dashboard" && (
+        <div className="split" style={{ gridTemplateColumns: "minmax(0, 1.55fr) minmax(0, 1fr)" }}>
+          <div className="stack">
+            <div className="grid grid--3">
+              <SvgDonut title="Pickup Rate" value={`${data.pickupPct}%`} percentage={data.pickupPct} subtitle="+1.4% vs last wk" />
+              <SvgDonut title="Conversion" value={data.conversion} percentage={data.conversionPct} subtitle="+3.1% vs last wk" />
+              <SvgDonut title="Total Calls" value={data.totalCalls} percentage={100} subtitle={`${data.totalCalls} this week`} />
             </div>
-          )}
 
-          {tab === "calls" && (
-            <div className="card">
-              <div className="panel-head">
-                <h3>Inbound Call Logs</h3>
-                <label className="search-box">
-                  <Search className="icon" aria-hidden="true" />
-                  <input type="search" value={term} onChange={(e) => setTerm(e.target.value)} placeholder="Search caller or intent..." aria-label="Search caller or intent" />
-                </label>
-              </div>
-              <div className="table-card table-scroll" style={{ boxShadow: "none" }}>
-                <table style={{ minWidth: 720 }}>
-                  <thead>
-                    <tr>
-                      {["Caller ID", "Time", "Duration", "Intent", "Sentiment", "Outcome", "Action"].map((h) => (
-                        <th key={h} scope="col">{h}</th>
-                      ))}
-                    </tr>
-                  </thead>
-                  <tbody>
-                    {filtered.map((c) => (
-                      <tr key={c.id}>
-                        <td>{c.caller}</td>
-                        <td>{c.time}</td>
-                        <td>{c.duration}</td>
-                        <td><span className="tag">{c.intent}</span></td>
-                        <td><span className={`tag ${sentimentTag(c.sentiment)}`}>{c.sentiment}</span></td>
-                        <td><span className="tag tag--ok">{c.outcome}</span></td>
-                        <td><button className="link-btn" onClick={() => setSelected(c)}>View Transcript</button></td>
-                      </tr>
-                    ))}
-                    {!filtered.length && (
-                      <tr><td colSpan={7} style={{ textAlign: "center", color: "var(--muted)" }}>No calls match your search.</td></tr>
-                    )}
-                  </tbody>
-                </table>
-              </div>
-              {selected && (
-                <div className="card" style={{ marginTop: 14, background: "var(--bg-alt)" }}>
-                  <div className="panel-head">
-                    <h4 style={{ fontSize: 14, fontWeight: 600 }}>Call Transcript Details ({selected.id})</h4>
-                    <button className="icon-btn" onClick={() => setSelected(null)} aria-label="Close transcript"><X className="icon" aria-hidden="true" /></button>
-                  </div>
-                  <div className="transcript">
-                    {selected.transcript.map((m, i) => (
-                      <div key={i} style={{ display: "grid", gap: 2 }}>
-                        <small style={{ fontWeight: 700, fontSize: 11, color: "var(--muted)", textAlign: m.role === "ai" ? "right" : "left" }}>
-                          {m.role === "ai" ? "PyrexxAI" : "Patient"}
-                        </small>
-                        <div className={`bubble ${m.role === "ai" ? "bubble--out" : "bubble--in"}`} style={{ maxWidth: "88%" }}>{m.text}</div>
-                      </div>
-                    ))}
-                  </div>
+            <div className="grid grid--2">
+              <div className="card">
+                <div className="panel-head">
+                  <h3 style={{ display: "flex", gap: 8, alignItems: "center" }}>
+                    <CalendarCheck className="icon" style={{ color: "var(--brand-ink)" }} aria-hidden="true" /> Recent Calls
+                  </h3>
+                  <span className="tag tag--muted">Tap to inspect</span>
                 </div>
-              )}
-            </div>
-          )}
-
-          {tab === "intents" && (
-            <div className="card">
-              <div className="panel-head"><h3>Clinical Intent Resolution</h3></div>
-              {INTENTS.map((i) => (
-                <div key={i.name} style={{ marginBottom: 16 }}>
-                  <div className="row-line" style={{ border: 0, padding: 0 }}>
+                {RECENT_CALLS.map((m) => (
+                  <button
+                    key={m.id}
+                    type="button"
+                    onClick={() => setSelected(m)}
+                    className="row-line"
+                    style={{ width: "100%", textAlign: "left" }}
+                  >
                     <div>
-                      <b>{i.name}</b>
-                      <br />
-                      <span>Processed: {i.count} cases</span>
+                      <b style={{ display: "block", fontSize: 13.5 }}>{m.name}</b>
+                      <span style={{ fontSize: 12 }}>{m.type} · {m.time}</span>
                     </div>
-                    <div style={{ textAlign: "right" }}>
-                      <span>AI Success Rate</span>
-                      <br />
-                      <b className="text-gradient">{i.success}%</b>
+                    <ChevronRight className="icon" style={{ width: 15, height: 15, color: "var(--muted)" }} aria-hidden="true" />
+                  </button>
+                ))}
+              </div>
+
+              <div className="card">
+                <div className="panel-head">
+                  <h3 style={{ display: "flex", gap: 8, alignItems: "center" }}>
+                    <Sparkles className="icon" style={{ color: "var(--violet)" }} aria-hidden="true" /> Recently Booked
+                  </h3>
+                  <span className="tag tag--ok">EMR Synced</span>
+                </div>
+                {RECENT_CALLS.filter((c) => c.status === "Confirmed").map((m) => (
+                  <button
+                    key={m.id}
+                    type="button"
+                    onClick={() => setSelected(m)}
+                    className="row-line"
+                    style={{ width: "100%", textAlign: "left" }}
+                  >
+                    <div>
+                      <b style={{ display: "block", fontSize: 13.5 }}>{m.name}</b>
+                      <span style={{ fontSize: 12 }}>{m.type} · {m.bookedAt}</span>
                     </div>
-                  </div>
-                  <div className="progress" role="presentation"><i style={{ width: `${i.success}%` }} /></div>
+                    <ChevronRight className="icon" style={{ width: 15, height: 15, color: "var(--muted)" }} aria-hidden="true" />
+                  </button>
+                ))}
+              </div>
+            </div>
+
+            <div className="card">
+              <div className="panel-head">
+                <h3 style={{ display: "flex", gap: 8, alignItems: "center" }}>
+                  <Zap className="icon" style={{ color: "var(--brand-ink)" }} aria-hidden="true" /> Call Intents
+                </h3>
+              </div>
+              <div style={{ display: "flex", height: 10, borderRadius: 99, overflow: "hidden", gap: 3, marginBottom: 14 }}>
+                {data.intents.map((i) => (
+                  <div key={i.label} style={{ width: `${i.pct}%`, background: i.color, borderRadius: 99 }} />
+                ))}
+              </div>
+              {data.intents.map((i) => (
+                <div key={i.label} className="row-line" style={{ padding: "8px 0" }}>
+                  <span style={{ color: "var(--ink)", fontWeight: 500 }}>{i.label}</span>
+                  <b style={{ color: i.color }}>{i.pct}%</b>
                 </div>
               ))}
             </div>
-          )}
+          </div>
 
-          {tab === "transcripts" && (
+          <div className="stack">
             <div className="card">
-              <div className="panel-head"><h3>Full-Text Transcript Archiver</h3></div>
-              <p style={{ fontSize: 14, color: "var(--muted)" }}>
-                Search and pull recorded audio and transcripts directly from your medical records database. Select a call from the{" "}
-                <button className="link-btn" onClick={() => setTab("calls")}>Call Logger Feed</button> to audit individual patient experiences.
+              <div className="panel-head">
+                <h3 style={{ display: "flex", gap: 8, alignItems: "center" }}>
+                  <CalendarClock className="icon" style={{ color: "var(--brand-ink)" }} aria-hidden="true" /> Upcoming
+                </h3>
+                <span className="tag">Next 7 days</span>
+              </div>
+              {UPCOMING.map((m) => (
+                <button
+                  key={m.id}
+                  type="button"
+                  onClick={() => setSelected(m)}
+                  className="row-line"
+                  style={{ width: "100%", textAlign: "left" }}
+                >
+                  <div>
+                    <b style={{ display: "block", fontSize: 13.5 }}>{m.name}</b>
+                    <span style={{ fontSize: 12 }}>{m.type} · {m.time}</span>
+                  </div>
+                  <ChevronRight className="icon" style={{ width: 15, height: 15, color: "var(--muted)" }} aria-hidden="true" />
+                </button>
+              ))}
+            </div>
+
+            <div className="card">
+              <div className="panel-head">
+                <h3 style={{ display: "flex", gap: 8, alignItems: "center" }}>
+                  <TrendingUp className="icon" style={{ color: "var(--violet)" }} aria-hidden="true" /> Outcomes
+                </h3>
+              </div>
+              {data.outcomes.map((o) => (
+                <div key={o.label} style={{ marginBottom: 12 }}>
+                  <div className="row-line" style={{ border: 0, padding: "2px 0" }}>
+                    <span style={{ color: "var(--ink)", fontWeight: 500 }}>{o.label}</span>
+                    <b style={{ color: o.color }}>{o.count}</b>
+                  </div>
+                  <div className="progress"><i style={{ width: `${Math.min(100, o.count)}%`, background: o.color }} /></div>
+                </div>
+              ))}
+            </div>
+          </div>
+        </div>
+      )}
+
+      {/* TAB 2: ANALYTICS */}
+      {tab === "analytics" && (
+        <div className="stack">
+          <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", flexWrap: "wrap", gap: 10 }}>
+            <h3 style={{ margin: 0, fontSize: 18 }}>Performance Analytics</h3>
+            <div style={{ display: "flex", gap: 6 }}>
+              {(["7D", "30D", "90D"] as Range[]).map((r) => (
+                <button
+                  key={r}
+                  type="button"
+                  onClick={() => setRange(r)}
+                  className={range === r ? "btn btn--primary" : "btn btn--ghost"}
+                  style={{ height: 32, padding: "0 14px", fontSize: 12 }}
+                >
+                  {r}
+                </button>
+              ))}
+            </div>
+          </div>
+
+          <div className="kpis">
+            {[
+              ["Total Calls", data.totalCalls, "Live via Retell HIPAA"],
+              ["Bookings Made", data.bookings, "Synced to clinic EMR"],
+              ["Conversion Rate", data.conversion, "Calls -> Booked"],
+              ["Avg Handle Time", data.handleTime, "Zero hold queue"],
+            ].map(([k, v, sub]) => (
+              <div key={k} className="card kpi">
+                <small>{k}</small>
+                <b className="text-gradient">{v}</b>
+                <span>{sub}</span>
+              </div>
+            ))}
+          </div>
+
+          <div className="card">
+            <div className="panel-head">
+              <h3 style={{ display: "flex", gap: 8, alignItems: "center" }}>
+                <Activity className="icon" style={{ color: "var(--brand-ink)" }} aria-hidden="true" /> Conversion by Service
+              </h3>
+            </div>
+            {data.services.map((s) => (
+              <div key={s.name} style={{ marginBottom: 14 }}>
+                <div className="row-line" style={{ border: 0, padding: "2px 0" }}>
+                  <b>{s.name}</b>
+                  <span>{s.bookings}/{s.calls} booked ({s.rate}%)</span>
+                </div>
+                <div className="progress"><i style={{ width: `${s.rate}%` }} /></div>
+              </div>
+            ))}
+          </div>
+        </div>
+      )}
+
+      {/* TAB 3: PROFILE & SETTINGS */}
+      {tab === "profile" && (
+        <div className="grid grid--2">
+          <div className="stack">
+            <div className="card">
+              <div className="panel-head">
+                <h3 style={{ display: "flex", gap: 8, alignItems: "center" }}>
+                  <Building2 className="icon" style={{ color: "var(--brand-ink)" }} aria-hidden="true" /> Clinic Profile
+                </h3>
+                <span className="tag tag--ok">Verified Clinic</span>
+              </div>
+              <div className="row-line"><span><MapPin className="icon" style={{ width: 14, display: "inline", marginRight: 6 }} />Practice</span><b>Radiance MedSpa &amp; Wellness</b></div>
+              <div className="row-line"><span><Phone className="icon" style={{ width: 14, display: "inline", marginRight: 6 }} />Main Line</span><b>+1 (305) 555-0182</b></div>
+              <div className="row-line"><span><Globe className="icon" style={{ width: 14, display: "inline", marginRight: 6 }} />Website</span><b>radiancemedspa.com</b></div>
+              <div className="row-line"><span><Clock className="icon" style={{ width: 14, display: "inline", marginRight: 6 }} />Timezone</span><b>Eastern Time (ET)</b></div>
+            </div>
+
+            <div className="card">
+              <div className="panel-head">
+                <h3 style={{ display: "flex", gap: 8, alignItems: "center" }}>
+                  <Bot className="icon" style={{ color: "var(--violet)" }} aria-hidden="true" /> AI Receptionist Configuration
+                </h3>
+              </div>
+              <div className="row-line"><span>Agent Name</span><b>Aria</b></div>
+              <div className="row-line"><span>Voice Persona</span><b>Empathetic, Human-Like Clinical Voice</b></div>
+              <p style={{ marginTop: 12, padding: 12, borderRadius: 12, background: "var(--bg-alt)", fontSize: 13, fontStyle: "italic" }}>
+                &ldquo;Thank you for calling Radiance MedSpa &amp; Wellness, this is Aria, your AI receptionist. How can I help you today?&rdquo;
               </p>
             </div>
-          )}
+          </div>
 
-          {tab === "health" && (
+          <div className="stack">
             <div className="card">
-              <div className="panel-head"><h3>EMR Sync Status</h3></div>
-              <div className="grid grid--2">
-                <div className="card" style={{ background: "var(--bg-alt)" }}>
-                  <b style={{ display: "flex", gap: 8, alignItems: "center", color: "var(--green-ink)" }}><CheckCircle2 className="icon" aria-hidden="true" /> Active API Hook</b>
-                  <p style={{ marginTop: 6 }}>Synced directly with clinic scheduler (Jane App / Boulevard / Mindbody)</p>
-                </div>
-                <div className="card" style={{ background: "var(--bg-alt)" }}>
-                  <b style={{ display: "flex", gap: 8, alignItems: "center", color: "var(--green-ink)" }}><ShieldCheck className="icon" aria-hidden="true" /> Encryption Verified</b>
-                  <p style={{ marginTop: 6 }}>End-to-end clinical compliance pipeline is operational.</p>
-                </div>
+              <div className="panel-head">
+                <h3 style={{ display: "flex", gap: 8, alignItems: "center" }}>
+                  <CreditCard className="icon" style={{ color: "var(--green-ink)" }} aria-hidden="true" /> Subscription
+                </h3>
+                <span className="tag tag--ok"><CheckCircle2 style={{ width: 12, height: 12 }} /> Active</span>
               </div>
+              <div className="row-line"><span>Plan</span><b>Full-Time AI Receptionist ($1,500/mo)</b></div>
+              <div className="row-line"><span>Initial EMR Setup</span><b>$1,000 Paid · Live in 14 Business Days</b></div>
+              <div className="row-line"><span>Included Add-On</span><b style={{ color: "var(--green-ink)" }}>Free Database Reactivation</b></div>
             </div>
-          )}
+
+            <div className="card">
+              <div className="panel-head">
+                <h3 style={{ display: "flex", gap: 8, alignItems: "center" }}>
+                  <Database className="icon" style={{ color: "var(--brand-ink)" }} aria-hidden="true" /> Integrations &amp; Alerts
+                </h3>
+              </div>
+              <div className="row-line"><span><Bot style={{ width: 14, display: "inline", marginRight: 6 }} />Retell HIPAA Voice</span><span className="tag tag--ok">Connected</span></div>
+              <div className="row-line"><span><Calendar style={{ width: 14, display: "inline", marginRight: 6 }} />Jane App / Open Dental</span><span className="tag tag--ok">Connected</span></div>
+              {(
+                [
+                  ["dailyDigest", "Daily morning digest email"],
+                  ["missedCallSms", "Escalation SMS alert"],
+                  ["newBookingPush", "New booking alert"],
+                ] as const
+              ).map(([k, label]) => (
+                <label key={k} className="row-line" style={{ cursor: "pointer" }}>
+                  <span>{label}</span>
+                  <input
+                    type="checkbox"
+                    checked={prefs[k]}
+                    onChange={() => setPrefs((p) => ({ ...p, [k]: !p[k] }))}
+                    style={{ width: 18, height: 18, accentColor: "var(--brand)" }}
+                  />
+                </label>
+              ))}
+            </div>
+          </div>
         </div>
-      </div>
+      )}
+
+      {/* Call Detail Modal */}
+      {selected && (
+        <div
+          role="dialog"
+          aria-modal="true"
+          aria-label={`Call details for ${selected.name}`}
+          style={{
+            position: "fixed",
+            inset: 0,
+            zIndex: 100,
+            display: "grid",
+            placeItems: "center",
+            padding: 16,
+            background: "rgba(11, 18, 32, 0.55)",
+            backdropFilter: "blur(6px)",
+          }}
+          onClick={() => setSelected(null)}
+        >
+          <div className="card" style={{ width: "100%", maxWidth: 460 }} onClick={(e) => e.stopPropagation()}>
+            <div className="panel-head">
+              <div>
+                <h3 style={{ margin: 0 }}>{selected.name}</h3>
+                <span className="tag tag--ok" style={{ marginTop: 6 }}>{selected.status}</span>
+              </div>
+              <button type="button" className="icon-btn" onClick={() => setSelected(null)} aria-label="Close call details">
+                <X className="icon" />
+              </button>
+            </div>
+            <div className="row-line"><span>Service</span><b>{selected.type}</b></div>
+            <div className="row-line"><span>Time</span><b>{selected.time}</b></div>
+            <div style={{ marginTop: 12, padding: 14, borderRadius: 12, background: "var(--bg-alt)" }}>
+              <span className="eyebrow" style={{ marginBottom: 6 }}>AI Call Summary (Retell HIPAA API)</span>
+              <p style={{ margin: 0, fontSize: 13.5, fontStyle: "italic" }}>&ldquo;{selected.transcriptPreview}&rdquo;</p>
+            </div>
+            <button type="button" className="btn btn--primary btn--block" style={{ marginTop: 14 }} onClick={() => setSelected(null)}>
+              Close
+            </button>
+          </div>
+        </div>
+      )}
     </>
   );
 }
