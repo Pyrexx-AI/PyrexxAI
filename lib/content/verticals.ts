@@ -55,7 +55,7 @@ export const VERTICAL_SPECIALTIES: VerticalSpecialty[] = [
   },
   {
     id: "cosmetic-dental",
-    dialLabel: "Cosmetic Dentistry",
+    dialLabel: "Cosmetic Dental",
     pillLabel: "Cosmetic Dental",
     clinicSample: "Aura Smile Studio",
     initials: "AS",
@@ -71,7 +71,7 @@ export const VERTICAL_SPECIALTIES: VerticalSpecialty[] = [
   },
   {
     id: "orthodontics",
-    dialLabel: "Orthodontics",
+    dialLabel: "Orthodontic",
     pillLabel: "Orthodontics",
     clinicSample: "Align Ortho Studio",
     initials: "AO",
@@ -151,7 +151,7 @@ export const VERTICAL_SPECIALTIES: VerticalSpecialty[] = [
   },
   {
     id: "therapy",
-    dialLabel: "Therapy & Behavioral",
+    dialLabel: "Behavioral Health",
     pillLabel: "Behavioral Health",
     clinicSample: "Oaktree Counseling",
     initials: "OC",
@@ -167,7 +167,7 @@ export const VERTICAL_SPECIALTIES: VerticalSpecialty[] = [
   },
   {
     id: "audiology",
-    dialLabel: "Audiology & Hearing",
+    dialLabel: "Audiology",
     pillLabel: "Audiology",
     clinicSample: "Clarity Hearing Center",
     initials: "CH",
@@ -200,7 +200,7 @@ export const VERTICAL_SPECIALTIES: VerticalSpecialty[] = [
   {
     id: "hrt",
     dialLabel: "Hormone Therapy",
-    pillLabel: "Hormone Therapy",
+    pillLabel: "HRT",
     clinicSample: "Prime Longevity HRT",
     initials: "PL",
     emrLabel: "AthenaHealth Synced",
