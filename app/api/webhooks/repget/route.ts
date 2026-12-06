@@ -41,6 +41,39 @@ function slugify(value: string): string {
     .slice(0, 120);
 }
 
+function extractHtmlString(data: Record<string, unknown>): string {
+  const candidates = [
+    data.body,
+    data.html,
+    data.content,
+    data.content_html,
+    data.body_html,
+    data.html_content,
+    data.htmlBody,
+    data.html_body,
+    data.article_html,
+    data.articleBody,
+    data.article_body,
+    data.markdown,
+    data.text,
+  ];
+
+  for (const val of candidates) {
+    if (typeof val === "string" && val.trim()) {
+      return val.trim();
+    }
+    if (val && typeof val === "object") {
+      const nested = val as Record<string, unknown>;
+      const nestedStr =
+        nested.html ?? nested.body ?? nested.rendered ?? nested.markdown ?? nested.text;
+      if (typeof nestedStr === "string" && nestedStr.trim()) {
+        return nestedStr.trim();
+      }
+    }
+  }
+  return "";
+}
+
 async function mirrorImageToStorage(
   supabase: NonNullable<ReturnType<typeof getSupabaseClient>>,
   imageUrl: string,
@@ -110,36 +143,84 @@ export async function POST(req: Request) {
 
   let payload: Record<string, unknown>;
   try {
-    payload = JSON.parse(rawBody) as Record<string, unknown>;
+    payload = rawBody.trim() ? (JSON.parse(rawBody) as Record<string, unknown>) : {};
   } catch {
     return NextResponse.json({ error: "Invalid JSON payload" }, { status: 400 });
   }
 
-  const data = (
-    payload.data && typeof payload.data === "object" ? payload.data : payload
-  ) as Record<string, unknown>;
+  const envelope =
+    payload.article && typeof payload.article === "object"
+      ? payload.article
+      : payload.post && typeof payload.post === "object"
+      ? payload.post
+      : payload.data && typeof payload.data === "object"
+      ? payload.data
+      : payload.payload && typeof payload.payload === "object"
+      ? payload.payload
+      : payload.item && typeof payload.item === "object"
+      ? payload.item
+      : payload;
 
-  const title = String(data.title || "").trim();
-  const rawHtml = String(
-    data.body ?? data.html ?? data.content ?? data.htmlBody ?? data.html_body ?? data.article_html ?? ""
-  ).trim();
-  const rawSlug = String(data.slug || "").trim();
+  const data = envelope as Record<string, unknown>;
+  const eventName = String(payload.event ?? payload.type ?? data.event ?? "").toLowerCase();
+
+  console.info("[RepGet Webhook] Payload keys:", Object.keys(payload), "Unwrapped keys:", Object.keys(data));
+
+  const title = String(data.title ?? data.headline ?? data.name ?? "").trim();
+  const rawHtml = extractHtmlString(data);
+
+  // Handle RepGet connection/ping checks cleanly with HTTP 200
+  if (
+    eventName.includes("ping") ||
+    eventName.includes("test") ||
+    eventName.includes("verify") ||
+    payload.test === true ||
+    (!title && !rawHtml && Object.keys(data).length <= 3)
+  ) {
+    return NextResponse.json({
+      ok: true,
+      ping: true,
+      message: "RepGet webhook connected and verified.",
+    });
+  }
+
+  const rawSlug = String(data.slug ?? data.url_slug ?? "").trim();
   const slug = slugify(rawSlug || title);
-  const excerpt = String(data.excerpt ?? data.description ?? data.summary ?? data.meta_description ?? "")
+  const excerpt = String(
+    data.excerpt ?? data.description ?? data.summary ?? data.meta_description ?? data.metaDescription ?? ""
+  )
     .trim()
     .slice(0, 400);
 
-  const rawStatus = String(data.status || "draft").toLowerCase();
-  const status: "draft" | "published" = rawStatus === "published" ? "published" : "draft";
+  const rawStatus = String(data.status ?? "draft").toLowerCase();
+  const status: "draft" | "published" =
+    rawStatus === "published" || rawStatus === "publish" || rawStatus === "live"
+      ? "published"
+      : "draft";
 
   const rawCover = String(
-    data.coverImage ?? data.cover_image ?? data.featured_image ?? data.image ?? ""
+    data.coverImage ??
+      data.cover_image ??
+      data.featuredImage ??
+      data.featured_image ??
+      data.image ??
+      data.imageUrl ??
+      data.image_url ??
+      ""
   ).trim();
-  const authorName = String(data.authorName ?? data.author_name ?? data.author ?? "Pyrexx AI Editorial").trim();
+  const authorName = String(
+    data.authorName ?? data.author_name ?? data.author ?? "Pyrexx AI Editorial"
+  ).trim();
   const tags = Array.isArray(data.tags) ? data.tags.map(String).slice(0, 8) : [];
 
   if (!title || !slug || !rawHtml) {
-    return NextResponse.json({ error: "Missing title, slug, or HTML body" }, { status: 400 });
+    return NextResponse.json(
+      {
+        error: "Missing title, slug, or HTML body",
+        receivedKeys: Object.keys(data),
+      },
+      { status: 400 }
+    );
   }
 
   const supabase = getSupabaseClient();

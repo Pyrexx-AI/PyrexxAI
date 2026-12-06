@@ -69,7 +69,7 @@ export default function PrivacyPolicyPage() {
                   <tr><th>Canonical Website</th><td><a href="https://pyrexxai.com">https://pyrexxai.com</a></td></tr>
                   <tr><th>Privacy Inquiries</th><td><a href="mailto:privacy@pyrexxai.com">privacy@pyrexxai.com</a></td></tr>
                   <tr><th>General &amp; Client Support</th><td><a href="mailto:support@pyrexxai.com">support@pyrexxai.com</a> · <a href="mailto:hello@pyrexxai.com">hello@pyrexxai.com</a></td></tr>
-                  <tr><th>Governing Law</th><td>State of Delaware, USA</td></tr>
+                  <tr><th>Jurisdiction</th><td>United States</td></tr>
                 </tbody>
               </table>
             </div>

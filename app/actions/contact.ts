@@ -70,7 +70,7 @@ function generateProspectAutoresponderHtml(payload: FormSubmissionPayload): stri
 
           <hr style="border: none; border-top: 1px solid #E5E7EB; margin: 24px 0;" />
           <p style="font-size: 12px; color: #9CA3AF; margin: 0;">
-            Pyrexx AI · HIPAA Compliant Clinical Voice Infrastructure · Delaware Incorporated<br />
+            Pyrexx AI · HIPAA Compliant Clinical Voice Infrastructure<br />
             Have questions? Reply directly to this email or contact us at <a href="mailto:hello@pyrexxai.com" style="color: #2563EB;">hello@pyrexxai.com</a>.
           </p>
         </div>
@@ -84,7 +84,6 @@ async function dispatchWebhookNotification(payload: FormSubmissionPayload): Prom
   if (!webhookUrl) return false;
 
   try {
-    // Non-BAA webhook channels receive B2B routing metadata only — full message stays inside CRM
     const textMessage = `🚨 *New Pyrexx AI Lead Inbound*\n*Clinic:* ${payload.clinic} (${payload.practiceType})\n*Volume:* ${payload.callVolume}\n*Call Software:* ${payload.hasCallSoftware === "yes" ? payload.callSoftwareName : "None"}\n_Open crm.pyrexxai.com Inbox to view full inquiry._`;
 
     const res = await fetch(webhookUrl, {

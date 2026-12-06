@@ -87,7 +87,7 @@ export default function Navbar() {
   };
 
   const isServiceActive = SERVICES.some((s) => pathname.startsWith(s.href));
-  const isCompanyActive = ["/about", "/careers", "/contact"].some((p) => pathname.startsWith(p));
+  const isCompanyActive = ["/blog", "/about", "/careers", "/contact"].some((p) => pathname.startsWith(p));
   const activeText = "text-brand-600 dark:text-brand-400 font-semibold";
 
   return (

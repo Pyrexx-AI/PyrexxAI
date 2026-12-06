@@ -20,11 +20,6 @@ const getResend = () => {
   return key ? new Resend(key.trim()) : null;
 };
 
-/**
- * Converts either an explicit ISO-8601 timestamp (e.g. from Cal.com v2)
- * or a naive wall-clock string ("YYYY-MM-DDTHH:MM:00" in America/New_York)
- * into an exact UTC Date, correctly honoring EST (-05:00) vs EDT (-04:00).
- */
 function parseEasternSlotToDate(slotTime: string): Date {
   const trimmed = slotTime.trim();
   if (/([zZ]|[+-]\d{2}:\d{2})$/.test(trimmed)) {
@@ -141,7 +136,7 @@ function generateBookingConfirmationHtml(payload: BookingPayload, bookingId: str
           <hr style="border: none; border-top: 1px solid #E5E7EB; margin: 24px 0;" />
           <p style="font-size: 12px; color: #9CA3AF; margin: 0;">
             Need to reschedule? Reply directly to this email or reach us at <a href="mailto:hello@pyrexxai.com" style="color: #2563EB;">hello@pyrexxai.com</a>.<br />
-            Pyrexx AI · AI Voice Receptionists for Private Practice Healthcare · Delaware Incorporated
+            Pyrexx AI · AI Voice Receptionists for Private Practice Healthcare &amp; Wellness
           </p>
         </div>
       </body>
@@ -250,6 +245,20 @@ export async function submitBookingAction(payload: BookingPayload): Promise<{
       source: "booking_widget",
       message: `Booked discovery session for ${isoUtc}. Ref: ${calBookingId}`,
     });
+
+    const midasKey = process.env.MIDAS_API_KEY;
+    if (midasKey) {
+      const midasBase = (process.env.MIDAS_API_BASE_URL || "https://midas-aem.vercel.app").replace(/\/$/, "");
+      fetch(`${midasBase}/api/leads/blocklist`, {
+        method: "POST",
+        headers: {
+          Authorization: `Bearer ${midasKey.trim()}`,
+          "Content-Type": "application/json",
+        },
+        body: JSON.stringify({ pattern: cleanEmail, reason: "booked_demo" }),
+        signal: AbortSignal.timeout(4000),
+      }).catch((err) => console.warn("[MIDAS Booking Suppression Warning]:", err));
+    }
 
     const resend = getResend();
     if (resend) {
