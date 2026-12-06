@@ -10,7 +10,7 @@ import { collectionPageSchema } from "@/lib/schema";
 import { buildMetadata } from "@/lib/seo";
 import { BOOK_DEMO_HREF } from "@/lib/site";
 
-export const revalidate = 300;
+export const dynamic = "force-dynamic";
 
 const DESCRIPTION =
   "Playbooks, benchmarks, and technical guides on AI voice receptionists, HIPAA compliance, EMR scheduling, and patient capture for private practice healthcare & wellness clinics.";

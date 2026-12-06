@@ -169,7 +169,6 @@ export async function POST(req: Request) {
   const title = String(data.title ?? data.headline ?? data.name ?? "").trim();
   const rawHtml = extractHtmlString(data);
 
-  // Handle RepGet connection/ping checks cleanly with HTTP 200
   if (
     eventName.includes("ping") ||
     eventName.includes("test") ||
@@ -267,17 +266,24 @@ export async function POST(req: Request) {
     return NextResponse.json({ error: "Failed to persist blog post" }, { status: 500 });
   }
 
-  revalidatePath("/blog");
-  revalidatePath(`/blog/${slug}`);
-  revalidatePath("/sitemap.xml");
+  // Revalidate static pages ONLY for published articles — prevents Next.js from trying
+  // to pre-render an un-published draft into the static ISR cache.
+  if (status === "published") {
+    revalidatePath("/blog");
+    revalidatePath(`/blog/${slug}`);
+    revalidatePath("/sitemap.xml");
+  }
 
   const secret = process.env.REPGET_WEBHOOK_SECRET || "";
-  const previewSuffix = status === "draft" && secret ? `?preview=${encodeURIComponent(secret)}` : "";
+  const previewUrl =
+    status === "draft" && secret
+      ? `https://pyrexxai.com/api/blog/preview?slug=${encodeURIComponent(slug)}&secret=${encodeURIComponent(secret)}`
+      : `https://pyrexxai.com/blog/${slug}`;
 
   return NextResponse.json({
     ok: true,
     slug,
     status,
-    url: `https://pyrexxai.com/blog/${slug}${previewSuffix}`,
+    url: previewUrl,
   });
 }

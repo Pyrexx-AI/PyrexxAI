@@ -1,5 +1,6 @@
 import Link from "next/link";
 import { notFound } from "next/navigation";
+import { draftMode } from "next/headers";
 import { Calendar, Clock, Mic } from "lucide-react";
 import type { Metadata } from "next";
 import CtaBand from "@/components/ui/CtaBand";
@@ -9,13 +10,12 @@ import { Section } from "@/components/ui/Section";
 import TownCrierForm from "@/components/newsletter/TownCrierForm";
 import { getPostBySlug, getPublishedPosts } from "@/lib/blog/posts";
 import { buildMetadata } from "@/lib/seo";
-import { APP_SIGNUP_HREF, BOOK_DEMO_HREF, SITE, absoluteUrl } from "@/lib/site";
+import { APP_SIGNUP_HREF, SITE, absoluteUrl } from "@/lib/site";
 
 export const revalidate = 300;
 
 type Props = {
   params: { slug: string };
-  searchParams: { preview?: string };
 };
 
 export async function generateStaticParams() {
@@ -23,11 +23,9 @@ export async function generateStaticParams() {
   return posts.map((p) => ({ slug: p.slug }));
 }
 
-export async function generateMetadata({ params, searchParams }: Props): Promise<Metadata> {
-  const allowDraft =
-    Boolean(process.env.REPGET_WEBHOOK_SECRET) &&
-    searchParams?.preview === process.env.REPGET_WEBHOOK_SECRET;
-  const post = await getPostBySlug(params.slug, { allowDraft });
+export async function generateMetadata({ params }: Props): Promise<Metadata> {
+  const { isEnabled: isDraft } = draftMode();
+  const post = await getPostBySlug(params.slug, { allowDraft: isDraft });
   if (!post) return {};
 
   return {
@@ -40,12 +38,9 @@ export async function generateMetadata({ params, searchParams }: Props): Promise
   };
 }
 
-export default async function BlogArticlePage({ params, searchParams }: Props) {
-  const allowDraft =
-    Boolean(process.env.REPGET_WEBHOOK_SECRET) &&
-    searchParams?.preview === process.env.REPGET_WEBHOOK_SECRET;
-
-  const post = await getPostBySlug(params.slug, { allowDraft });
+export default async function BlogArticlePage({ params }: Props) {
+  const { isEnabled: isDraft } = draftMode();
+  const post = await getPostBySlug(params.slug, { allowDraft: isDraft });
   if (!post) notFound();
 
   const publishedDate = post.publishedAt || post.updatedAt;
@@ -92,6 +87,29 @@ export default async function BlogArticlePage({ params, searchParams }: Props) {
       </PageHeader>
 
       <Section narrow>
+        {isDraft && (
+          <div
+            style={{
+              padding: "10px 16px",
+              borderRadius: 12,
+              background: "var(--tint)",
+              border: "1px solid var(--violet)",
+              display: "flex",
+              justifyContent: "space-between",
+              alignItems: "center",
+              marginBottom: 24,
+              fontSize: 13,
+            }}
+          >
+            <span>
+              <strong>Draft Preview Mode:</strong> This post is unpublished and hidden from visitors &amp; Google.
+            </span>
+            <a href={`/api/blog/disable-draft?slug=${post.slug}`} className="btn btn--ghost" style={{ height: 28, fontSize: 11.5 }}>
+              Exit Preview
+            </a>
+          </div>
+        )}
+
         {post.coverImage && (
           <img
             src={post.coverImage}
@@ -107,13 +125,11 @@ export default async function BlogArticlePage({ params, searchParams }: Props) {
           />
         )}
 
-        {/* Sanitized RepGet Article HTML rendered via .blog-prose */}
         <article
           className="blog-prose"
           dangerouslySetInnerHTML={{ __html: post.contentHtml }}
         />
 
-        {/* In-Article Conversion Callout */}
         <div className="callout" style={{ marginTop: 40 }}>
           <div>
             <span className="eyebrow">Hear Pyrexx AI Live</span>
@@ -132,7 +148,6 @@ export default async function BlogArticlePage({ params, searchParams }: Props) {
           </div>
         </div>
 
-        {/* End-of-Post Town Crier Lead Magnet */}
         <div className="card" style={{ marginTop: 24, padding: "clamp(20px, 4vw, 32px)" }}>
           <span className="eyebrow">Free Practice Resource</span>
           <h3 style={{ fontSize: 20, margin: "0 0 8px" }}>
