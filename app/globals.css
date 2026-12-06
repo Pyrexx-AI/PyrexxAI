@@ -3,7 +3,7 @@
 @tailwind utilities;
 
 /* ==========================================================================
-   PyrexxAI design system (v4)
+   Pyrexx AI design system (v4)
    White · Blue · Purple. Tokens first, then primitives, then page sections.
    Theme switching: [data-theme="dark"] (next-themes, attribute="data-theme").
    ========================================================================== */
@@ -25,12 +25,11 @@
   --green-ink: #059669;
   --amber-ink: #b45309;
   --gradient: linear-gradient(135deg, #2563eb, #7c3aed);
-  /* Purple-tinted elevation (light theme) */
   --shadow-card: 0 1px 2px #0f172a0a, 0 12px 30px -16px #7c3aed55;
   --shadow-card-hover: 0 16px 36px -16px #7c3aed80;
   --shadow-pop: 0 10px 26px -12px #7c3aed66;
   --shadow-btn: 0 1px 2px #0000001f, 0 8px 18px -8px #7c3aedaa;
-  --header-h: calc(72px + env(safe-area-inset-top, 0px)); /* floating island bar: 16px offset + 64px height */
+  --header-h: calc(72px + env(safe-area-inset-top, 0px));
   color-scheme: light;
 }
 
@@ -116,7 +115,7 @@ button { cursor: pointer; touch-action: manipulation; }
 .btn--ghost:hover { background: var(--tint); }
 .btn--inverse { background: var(--card); box-shadow: inset 0 0 0 1px var(--line); }
 
-/* ---------- Reveal on scroll (below-the-fold only) ---------- */
+/* ---------- Reveal on scroll ---------- */
 [data-reveal] { opacity: 0; transform: translateY(12px); transition: opacity 0.5s, transform 0.5s; }
 [data-reveal].is-in { opacity: 1; transform: none; }
 
@@ -176,7 +175,7 @@ button { cursor: pointer; touch-action: manipulation; }
 .callout p { max-width: 680px; font-size: 13.5px; color: var(--muted); }
 .callout .eyebrow { color: var(--violet); margin: 0; }
 
-/* ---------- Header: "dynamic island" bar ---------- */
+/* ---------- Header ---------- */
 .brand { display: flex; align-items: center; gap: 9px; font-size: 18px; font-weight: 700; letter-spacing: -0.03em; }
 .brand__mark { position: relative; width: 28px; height: 28px; border-radius: 8px; overflow: hidden; background: var(--gradient); display: grid; place-items: center; color: #fff; }
 .icon-btn { width: 36px; height: 36px; border-radius: 50%; display: grid; place-items: center; box-shadow: inset 0 0 0 1px var(--line); background: transparent; }
@@ -188,9 +187,9 @@ main { min-height: 60vh; }
 
 /* ---------- Hero ---------- */
 .hero { padding: calc(var(--header-h) + clamp(20px, 5vw, 52px)) 0 clamp(26px, 4vw, 48px); background: radial-gradient(60% 50% at 75% 0, var(--tint), transparent); }
-.hero__grid { display: grid; grid-template-columns: minmax(0, 1fr) minmax(112px, min(34%, 320px)); gap: clamp(14px, 4vw, 72px); align-items: center; }
-.hero h1 { font-size: clamp(21px, 5.4vw, 56px); font-weight: 700; line-height: 1.08; letter-spacing: -0.035em; }
-.hero__lead { margin: clamp(10px, 2vw, 18px) 0 clamp(14px, 2.6vw, 26px); max-width: 520px; font-size: clamp(12px, 1.7vw, 18px); color: var(--muted); }
+.hero__grid { display: grid; grid-template-columns: minmax(0, 1fr) minmax(112px, min(34%, 320px)); gap: clamp(12px, 4vw, 64px); align-items: center; }
+.hero h1 { font-size: clamp(18px, 6cqw, 40px); font-weight: 700; line-height: 1.12; letter-spacing: -0.035em; }
+.hero__lead { margin: clamp(10px, 2vw, 18px) 0 clamp(14px, 2.6vw, 26px); max-width: 520px; font-size: clamp(12.5px, 1.65vw, 17px); color: var(--muted); }
 .hero__cta { display: flex; flex-wrap: wrap; gap: 8px; }
 .trust-row {
   display: flex; flex-wrap: wrap; gap: 8px 22px; margin-top: clamp(22px, 4vw, 40px); padding-top: clamp(14px, 2vw, 20px);
@@ -199,7 +198,81 @@ main { min-height: 60vh; }
 .trust-row span { display: flex; gap: 7px; align-items: center; }
 .trust-row .icon { width: 15px; height: 15px; }
 
-/* ---------- Phone mockup: every dimension scales with its own width (cqw) ---------- */
+/* ---------- Hero Eyebrow & Column-Safe Container-Query Vertical Dials ---------- */
+.hero__eyebrow {
+  grid-column: 1 / -1;
+  white-space: nowrap;
+  margin-bottom: 0;
+  font-size: clamp(9.5px, 1.15vw, 11px);
+  letter-spacing: clamp(0.05em, 0.14vw, 0.14em);
+}
+.hero__copy {
+  width: 100%;
+  min-width: 0;
+  container-type: inline-size;
+  overflow: visible;
+}
+.hero-dial-stack {
+  display: flex;
+  flex-direction: column;
+  gap: 0.12em;
+}
+.hero-dial-static {
+  display: block;
+}
+.hero-dial-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  column-gap: 0.22em;
+}
+.hero-dial-window {
+  display: inline-block;
+  position: relative;
+  max-width: 100%;
+  overflow: hidden;
+  vertical-align: bottom;
+  height: 1.24em;
+  line-height: 1.24em;
+}
+.hero-dial-window--tone {
+  display: block;
+  width: 100%;
+  font-size: clamp(14px, 4.7cqw, 31px);
+  height: 1.28em;
+  line-height: 1.28em;
+  letter-spacing: -0.025em;
+}
+.hero-dial-track {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  transition: transform 0.55s cubic-bezier(0.22, 1, 0.36, 1);
+  will-change: transform;
+}
+.hero-dial-item {
+  display: block;
+  flex: 0 0 100%;
+  height: 100%;
+  white-space: nowrap;
+}
+@media (max-width: 680px) {
+  .hero h1 {
+    font-size: clamp(16px, 7.8cqw, 24px);
+  }
+  .hero-dial-window--tone {
+    font-size: clamp(13.5px, 7.5cqw, 20px);
+    height: 2.55em;
+    line-height: 1.22em;
+  }
+  .hero-dial-item--tone {
+    white-space: normal;
+    display: flex;
+    align-items: center;
+  }
+}
+
+/* ---------- Phone mockup ---------- */
 .phone-wrap { position: relative; justify-self: center; width: 100%; }
 .phone {
   position: relative; display: block; width: 100%; aspect-ratio: 9 / 18.6; container-type: inline-size; cursor: pointer;
@@ -468,9 +541,15 @@ main { min-height: 60vh; }
 .cookie a { color: var(--brand-ink); font-weight: 600; }
 .cookie__actions { display: flex; gap: 8px; }
 
-/* ---------- Chat assistant ---------- */
-.chat-launcher { position: fixed; right: max(16px, env(safe-area-inset-right, 0px)); bottom: calc(16px + env(safe-area-inset-bottom, 0px)); z-index: 80; width: 52px; height: 52px; border-radius: 50%; display: grid; place-items: center; background: var(--gradient); color: #fff; box-shadow: var(--shadow-btn), 0 14px 28px -10px #7c3aed99; transition: transform 0.2s; }
+/* ---------- Chat assistant & Voice ---------- */
+.chat-launcher {
+  position: fixed; right: max(16px, env(safe-area-inset-right, 0px)); bottom: calc(16px + env(safe-area-inset-bottom, 0px)); z-index: 80;
+  width: 52px; height: 52px; border-radius: 50%; display: grid; place-items: center; background: var(--gradient); color: #fff;
+  box-shadow: var(--shadow-btn), 0 14px 28px -10px #7c3aed99; transition: transform 0.2s;
+  touch-action: none; user-select: none; -webkit-user-select: none; -webkit-touch-callout: none;
+}
 .chat-launcher:hover { transform: translateY(-2px); }
+.chat-launcher--holding { transform: scale(1.08); box-shadow: 0 0 0 8px color-mix(in srgb, var(--brand) 28%, transparent), var(--shadow-btn); }
 .chat-launcher .icon { width: 22px; height: 22px; }
 .chat-launcher__dot { position: absolute; top: 2px; right: 2px; width: 12px; height: 12px; border-radius: 50%; background: #ef4444; border: 2px solid var(--bg); }
 .chat {
@@ -504,6 +583,15 @@ main { min-height: 60vh; }
 .chat__form input:focus { outline: 0; box-shadow: inset 0 0 0 2px var(--brand); }
 .chat__form button { width: 40px; height: 40px; flex: none; border-radius: 50%; display: grid; place-items: center; background: var(--brand); color: #fff; }
 .chat__form button:disabled { background: var(--muted); opacity: 0.5; cursor: not-allowed; }
+.chat__mic-btn {
+  width: 40px !important; height: 40px !important; flex: none; border-radius: 50% !important; display: grid; place-items: center;
+  background: var(--bg-alt) !important; color: var(--ink) !important; box-shadow: inset 0 0 0 1px var(--line);
+}
+.chat__mic-btn:hover { color: var(--brand-ink) !important; box-shadow: inset 0 0 0 1px var(--brand); }
+.voice-bar { display: flex; align-items: center; justify-content: space-between; gap: 10px; padding: 12px; border-top: 1px solid var(--line); background: var(--card); }
+.voice-bar__status { display: flex; align-items: center; gap: 8px; flex: 1; min-width: 0; font-size: 13px; font-weight: 600; }
+.voice-bar__status .live-dot { width: 9px; height: 9px; }
+.voice-bar__pulse { box-shadow: 0 0 0 5px color-mix(in srgb, var(--green) 25%, transparent); }
 
 /* ---------- Motion preferences ---------- */
 @media (prefers-reduced-motion: reduce) {
@@ -515,130 +603,3 @@ main { min-height: 60vh; }
 
 .grid--3 .span-2 { grid-column: auto; }
 @media (min-width: 760px) { .grid--3 .span-2 { grid-column: span 2; } }
-
-/* ---------- Voice Launcher Hold & Hybrid Voice Bar ---------- */
-.chat-launcher {
-  touch-action: none;
-  user-select: none;
-  -webkit-user-select: none;
-  -webkit-touch-callout: none;
-}
-.chat-launcher--holding {
-  transform: scale(1.08);
-  box-shadow: 0 0 0 8px color-mix(in srgb, var(--brand) 28%, transparent), var(--shadow-btn);
-}
-.chat__mic-btn {
-  width: 40px !important;
-  height: 40px !important;
-  flex: none;
-  border-radius: 50% !important;
-  display: grid;
-  place-items: center;
-  background: var(--bg-alt) !important;
-  color: var(--ink) !important;
-  box-shadow: inset 0 0 0 1px var(--line);
-}
-.chat__mic-btn:hover {
-  color: var(--brand-ink) !important;
-  box-shadow: inset 0 0 0 1px var(--brand);
-}
-.voice-bar {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 10px;
-  padding: 12px;
-  border-top: 1px solid var(--line);
-  background: var(--card);
-}
-.voice-bar__status {
-  display: flex;
-  align-items: center;
-  gap: 8px;
-  flex: 1;
-  min-width: 0;
-  font-size: 13px;
-  font-weight: 600;
-}
-.voice-bar__status .live-dot {
-  width: 9px;
-  height: 9px;
-}
-.voice-bar__pulse {
-  box-shadow: 0 0 0 5px color-mix(in srgb, var(--green) 25%, transparent);
-}
-
-/* ---------- Hero Eyebrow & Unclipped Vertical Dials ---------- */
-.hero__eyebrow {
-  grid-column: 1 / -1;
-  white-space: nowrap;
-  margin-bottom: 0;
-  font-size: clamp(9.5px, 1.15vw, 11px);
-  letter-spacing: clamp(0.05em, 0.14vw, 0.14em);
-}
-.hero__copy {
-  min-width: 0;
-}
-.hero__h1 {
-  font-size: clamp(20px, 3.8vw, 44px);
-  font-weight: 700;
-  line-height: 1.14;
-  letter-spacing: -0.035em;
-}
-.hero-dial-stack {
-  display: flex;
-  flex-direction: column;
-  gap: 0.12em;
-}
-.hero-dial-static,
-.hero-dial-row {
-  display: block;
-}
-.hero-dial-window {
-  display: inline-block;
-  position: relative;
-  overflow-y: clip;
-  overflow-x: visible;
-  vertical-align: bottom;
-  height: 1.24em;
-  line-height: 1.24em;
-}
-.hero-dial-window--tone {
-  display: block;
-  width: 100%;
-  font-size: clamp(16px, 2.55vw, 31px);
-  height: 1.28em;
-  line-height: 1.28em;
-  letter-spacing: -0.025em;
-}
-.hero-dial-window--clinic {
-  margin-right: 0.16em;
-}
-.hero-dial-track {
-  display: flex;
-  flex-direction: column;
-  height: 100%;
-  transition: transform 0.55s cubic-bezier(0.22, 1, 0.36, 1);
-  will-change: transform;
-}
-.hero-dial-item {
-  display: block;
-  flex: 0 0 100%;
-  height: 100%;
-  white-space: nowrap;
-}
-@media (max-width: 680px) {
-  .hero__h1 {
-    font-size: clamp(18px, 4.9vw, 24px);
-  }
-  .hero-dial-window--tone {
-    font-size: clamp(15px, 4.1vw, 20px);
-    height: 2.5em;
-    line-height: 1.22em;
-  }
-  .hero-dial-item--tone {
-    white-space: normal;
-    display: flex;
-    align-items: center;
-  }
-}

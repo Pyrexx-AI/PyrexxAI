@@ -74,7 +74,7 @@ export default function HeroInteractive() {
                     </span>
                   ))}
                 </span>
-              </span>{" "}
+              </span>
               <span>Clinic.</span>
             </span>
           </span>
