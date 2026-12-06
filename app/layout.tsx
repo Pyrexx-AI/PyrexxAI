@@ -1,4 +1,6 @@
+import { Suspense } from "react";
 import type { Metadata, Viewport } from "next";
+import { Inter } from "next/font/google";
 import { Analytics } from "@vercel/analytics/next";
 import { SpeedInsights } from "@vercel/speed-insights/next";
 import "./globals.css";
@@ -7,10 +9,19 @@ import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
 import CookieBanner from "@/components/CookieBanner";
 import AIAssistant from "@/components/AIAssistant";
+import TownCrierBand from "@/components/newsletter/TownCrierBand";
+import TownCrierModal from "@/components/newsletter/TownCrierModal";
 import RevealObserver from "@/components/ui/RevealObserver";
 import JsonLd from "@/components/ui/JsonLd";
 import { organizationSchema, softwareSchema, websiteSchema } from "@/lib/schema";
 import { SITE } from "@/lib/site";
+
+const inter = Inter({
+  subsets: ["latin"],
+  display: "swap",
+  variable: "--font-inter",
+  adjustFontFallback: true,
+});
 
 export const viewport: Viewport = {
   width: "device-width",
@@ -30,7 +41,7 @@ export const metadata: Metadata = {
     template: "%s | Pyrexx AI",
   },
   description:
-    "Pyrexx AI deploys sympathetic, emotionally intelligent AI voice receptionists for private practice healthcare & wellness clinics. Capture every call 24/7, book appointments into your EMR, and eliminate missed revenue — HIPAA-compliant, live in 14 business days.",
+    "Pyrexx AI deploys emotionally intelligent, human-like AI voice receptionists for private practice healthcare & wellness clinics. Capture every call 24/7, book appointments into your EMR, and eliminate missed revenue — HIPAA-compliant, live in 14 business days.",
   applicationName: SITE.name,
   icons: {
     icon: [
@@ -90,15 +101,7 @@ export const metadata: Metadata = {
 
 export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
   return (
-    <html lang="en" suppressHydrationWarning>
-      <head>
-        <link rel="preconnect" href="https://fonts.googleapis.com" />
-        <link rel="preconnect" href="https://fonts.gstatic.com" crossOrigin="anonymous" />
-        <link
-          href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap"
-          rel="stylesheet"
-        />
-      </head>
+    <html lang="en" className={inter.variable} suppressHydrationWarning>
       <body>
         <noscript>
           <style>{`[data-reveal]{opacity:1!important;transform:none!important}`}</style>
@@ -110,9 +113,13 @@ export default function RootLayout({ children }: Readonly<{ children: React.Reac
           </a>
           <Navbar />
           <main id="main">{children}</main>
+          <TownCrierBand />
           <Footer />
           <RevealObserver />
           <AIAssistant />
+          <Suspense fallback={null}>
+            <TownCrierModal />
+          </Suspense>
           <CookieBanner />
         </ThemeProvider>
         <Analytics />

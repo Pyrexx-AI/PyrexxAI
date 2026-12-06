@@ -12,7 +12,6 @@ export default function HeroInteractive() {
   const [specIdx, setSpecIdx] = useState(0);
   const [paused, setPaused] = useState(false);
 
-  // Staggered Tone Dial swap every 5.2s
   useEffect(() => {
     if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
     const t = setInterval(() => {
@@ -21,7 +20,6 @@ export default function HeroInteractive() {
     return () => clearInterval(t);
   }, []);
 
-  // Clinic Vertical Dial auto-advance every 3.2s (pauses on hover)
   useEffect(() => {
     if (paused) return;
     if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
@@ -42,7 +40,6 @@ export default function HeroInteractive() {
         onMouseEnter={() => setPaused(true)}
         onMouseLeave={() => setPaused(false)}
       >
-        {/* AEO-readable semantic H1: only inactive dial slides carry aria-hidden */}
         <h1 id="hero-title" className="hero__h1" aria-live="off">
           <span className="hero-dial-stack">
             <span className="hero-dial-window hero-dial-window--tone">
@@ -64,25 +61,24 @@ export default function HeroInteractive() {
 
             <span className="hero-dial-static"> AI Receptionist for Your </span>
 
-            <span className="hero-dial-row">
-              <span className="hero-dial-window hero-dial-window--clinic">
-                <span
-                  className="hero-dial-track"
-                  style={{ transform: `translateY(-${specIdx * 100}%)` }}
-                >
-                  {VERTICAL_SPECIALTIES.map((s, idx) => (
-                    <span
-                      key={s.id}
-                      className="hero-dial-item text-gradient"
-                      aria-hidden={idx !== specIdx}
-                    >
-                      {s.dialLabel}
-                    </span>
-                  ))}
-                </span>
+            <span className="hero-dial-window hero-dial-window--clinic">
+              <span
+                className="hero-dial-track"
+                style={{ transform: `translateY(-${specIdx * 100}%)` }}
+              >
+                {VERTICAL_SPECIALTIES.map((s, idx) => (
+                  <span
+                    key={s.id}
+                    className="hero-dial-item text-gradient"
+                    aria-hidden={idx !== specIdx}
+                  >
+                    {s.dialLabel}
+                  </span>
+                ))}
               </span>
-              <span> Clinic.</span>
             </span>
+
+            <span className="hero-dial-static"> Clinic.</span>
           </span>
         </h1>
 

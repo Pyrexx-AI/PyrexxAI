@@ -15,6 +15,7 @@ const SERVICES = [
   { label: "Website Building", href: "/website-building" },
 ];
 const COMPANY = [
+  { label: "Blog", href: "/blog" },
   { label: "About Us", href: "/about" },
   { label: "Contact Us", href: "/contact" },
   { label: "Help & Support", href: "/#faq" },

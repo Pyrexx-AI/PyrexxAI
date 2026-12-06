@@ -75,6 +75,7 @@ export default function Footer() {
           <nav aria-label="Company">
             <h4>Company</h4>
             <ul>
+              <li><Link href="/blog">Blog</Link></li>
               <li><Link href="/about">About Us</Link></li>
               <li><Link href="/careers">Careers</Link></li>
               <li><Link href="/contact">Contact</Link></li>

@@ -1,5 +1,6 @@
 import type { MetadataRoute } from "next";
 import { INTEGRATION_SLUGS } from "@/lib/content/integrations";
+import { getPublishedPosts } from "@/lib/blog/posts";
 import { CONTENT_UPDATED, LEGAL_UPDATED, SITE } from "@/lib/site";
 
 type Entry = { path: string; priority: number; freq: MetadataRoute.Sitemap[number]["changeFrequency"]; updated?: string };
@@ -8,6 +9,7 @@ const PAGES: Entry[] = [
   { path: "", priority: 1.0, freq: "weekly" },
   { path: "/pricing", priority: 0.95, freq: "monthly" },
   { path: "/integrations", priority: 0.9, freq: "monthly" },
+  { path: "/blog", priority: 0.9, freq: "weekly" },
   { path: "/ai-receptionist", priority: 0.9, freq: "monthly" },
   { path: "/website-building", priority: 0.9, freq: "monthly" },
   { path: "/database-reactivation", priority: 0.9, freq: "monthly" },
@@ -23,11 +25,22 @@ const PAGES: Entry[] = [
   ...INTEGRATION_SLUGS.map((slug) => ({ path: `/integrations/${slug}`, priority: 0.85, freq: "monthly" as const })),
 ];
 
-export default function sitemap(): MetadataRoute.Sitemap {
-  return PAGES.map((p) => ({
+export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
+  const posts = await getPublishedPosts(200);
+
+  const staticEntries: MetadataRoute.Sitemap = PAGES.map((p) => ({
     url: `${SITE.url}${p.path}`,
     lastModified: new Date(p.updated ?? CONTENT_UPDATED),
     changeFrequency: p.freq,
     priority: p.priority,
   }));
+
+  const blogEntries: MetadataRoute.Sitemap = posts.map((post) => ({
+    url: `${SITE.url}/blog/${post.slug}`,
+    lastModified: new Date(post.updatedAt || post.publishedAt || CONTENT_UPDATED),
+    changeFrequency: "monthly",
+    priority: 0.8,
+  }));
+
+  return [...staticEntries, ...blogEntries];
 }

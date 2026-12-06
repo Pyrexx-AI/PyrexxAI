@@ -4,10 +4,10 @@ const isDev = process.env.NODE_ENV !== "production";
 const csp = [
   "default-src 'self'",
   `script-src 'self' 'unsafe-inline' ${isDev ? "'unsafe-eval' " : ""}https://va.vercel-scripts.com https://challenges.cloudflare.com`,
-  "style-src 'self' 'unsafe-inline' https://fonts.googleapis.com",
-  "img-src 'self' data: blob: https://pyrexxai.com",
-  "font-src 'self' data: https://fonts.gstatic.com",
-  "connect-src 'self' https://vitals.vercel-insights.com https://va.vercel-scripts.com https://fonts.googleapis.com https://fonts.gstatic.com https://api.elevenlabs.io wss://api.elevenlabs.io wss://*.elevenlabs.io https://challenges.cloudflare.com",
+  "style-src 'self' 'unsafe-inline'",
+  "img-src 'self' data: blob: https:",
+  "font-src 'self' data:",
+  "connect-src 'self' https://vitals.vercel-insights.com https://va.vercel-scripts.com https://api.elevenlabs.io wss://api.elevenlabs.io wss://*.elevenlabs.io https://challenges.cloudflare.com",
   "frame-src 'self' https://challenges.cloudflare.com",
   "media-src 'self' blob:",
   "manifest-src 'self'",
@@ -31,6 +31,10 @@ const nextConfig = {
       {
         protocol: "https",
         hostname: "pyrexxai.com",
+      },
+      {
+        protocol: "https",
+        hostname: "*.supabase.co",
       },
     ],
   },
