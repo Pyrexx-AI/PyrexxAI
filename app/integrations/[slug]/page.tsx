@@ -9,7 +9,7 @@ import PageHeader from "@/components/ui/PageHeader";
 import { Section } from "@/components/ui/Section";
 import { INTEGRATIONS, INTEGRATION_SLUGS } from "@/lib/content/integrations";
 import { buildMetadata } from "@/lib/seo";
-import { BOOK_DEMO_HREF } from "@/lib/site";
+import { BOOK_DEMO_HREF, SITE, absoluteUrl } from "@/lib/site";
 
 type Props = { params: { slug: string } };
 
@@ -33,18 +33,29 @@ export default function IntegrationPage({ params }: Props) {
     "@context": "https://schema.org",
     "@type": "SoftwareApplication",
     name: `Pyrexx AI ${data.emrName} Integration`,
+    url: absoluteUrl(`/integrations/${data.slug}`),
     operatingSystem: "Cloud / Web",
-    applicationCategory: "HealthApplication",
+    applicationCategory: "BusinessApplication",
+    applicationSubCategory: data.category,
+    provider: { "@id": `${SITE.url}/#organization` },
     description: data.description,
-    offers: { "@type": "Offer", price: "1000.00", priceCurrency: "USD" },
+    offers: {
+      "@type": "AggregateOffer",
+      lowPrice: "1000.00",
+      highPrice: "1500.00",
+      priceCurrency: "USD",
+    },
   };
 
   return (
     <>
       <JsonLd data={appSchema} />
       <PageHeader
-        trail={[{ name: `${data.emrName} Integration`, path: `/integrations/${data.slug}` }]}
-        eyebrow={`${data.emrName} Native Integration`}
+        trail={[
+          { name: "Integrations", path: "/integrations" },
+          { name: `${data.emrName} Integration`, path: `/integrations/${data.slug}` },
+        ]}
+        eyebrow={`${data.emrName} Integration`}
         title={data.heroHeadline}
         actions={<Link href={BOOK_DEMO_HREF} className="btn btn--primary">Deploy For {data.emrName} &rarr;</Link>}
       >
@@ -70,14 +81,14 @@ export default function IntegrationPage({ params }: Props) {
           <div className="stack">
             <article className="card" data-reveal>
               <IconTile icon={ShieldCheck} tone="green" />
-              <h3>100% HIPAA-Compliant Architecture</h3>
+              <h3>HIPAA-Compliant Voice Architecture</h3>
               <p>
-                Every interaction processed through our {data.emrName} API connection is fully encrypted at rest and in transit. We sign a Business Associate Agreement (BAA) before launch.
+                Every clinical interaction is covered by an executed Business Associate Agreement (BAA) before launch, with TLS 1.3 and AES-256 encryption and zero PHI training on public foundation models.
               </p>
             </article>
             <article className="card" data-reveal>
               <span className="eyebrow" style={{ marginBottom: 4 }}>Standard Launch SLA</span>
-              <b style={{ fontSize: 18 }}>Live in 14 Business Days Guaranteed</b>
+              <b style={{ fontSize: 18 }}>Live in 14 Business Days</b>
             </article>
           </div>
         </div>

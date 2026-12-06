@@ -115,7 +115,7 @@ button { cursor: pointer; touch-action: manipulation; }
 .btn--ghost:hover { background: var(--tint); }
 .btn--inverse { background: var(--card); box-shadow: inset 0 0 0 1px var(--line); }
 
-/* ---------- Reveal on scroll ---------- */
+/* ---------- Reveal on scroll (below-the-fold only) ---------- */
 [data-reveal] { opacity: 0; transform: translateY(12px); transition: opacity 0.5s, transform 0.5s; }
 [data-reveal].is-in { opacity: 1; transform: none; }
 
@@ -188,7 +188,7 @@ main { min-height: 60vh; }
 /* ---------- Hero ---------- */
 .hero { padding: calc(var(--header-h) + clamp(20px, 5vw, 52px)) 0 clamp(26px, 4vw, 48px); background: radial-gradient(60% 50% at 75% 0, var(--tint), transparent); }
 .hero__grid { display: grid; grid-template-columns: minmax(0, 1fr) minmax(112px, min(34%, 320px)); gap: clamp(12px, 4vw, 64px); align-items: center; }
-.hero h1 { font-size: clamp(18px, 6cqw, 40px); font-weight: 700; line-height: 1.12; letter-spacing: -0.035em; }
+.hero h1 { font-size: clamp(18px, 6.4cqw, 46px); font-weight: 700; line-height: 1.12; letter-spacing: -0.035em; }
 .hero__lead { margin: clamp(10px, 2vw, 18px) 0 clamp(14px, 2.6vw, 26px); max-width: 520px; font-size: clamp(12.5px, 1.65vw, 17px); color: var(--muted); }
 .hero__cta { display: flex; flex-wrap: wrap; gap: 8px; }
 .trust-row {
@@ -198,7 +198,7 @@ main { min-height: 60vh; }
 .trust-row span { display: flex; gap: 7px; align-items: center; }
 .trust-row .icon { width: 15px; height: 15px; }
 
-/* ---------- Hero Eyebrow & Column-Safe Container-Query Vertical Dials ---------- */
+/* ---------- Hero Eyebrow & Uniform-Scale Vertical Dials ---------- */
 .hero__eyebrow {
   grid-column: 1 / -1;
   white-space: nowrap;
@@ -238,10 +238,6 @@ main { min-height: 60vh; }
 .hero-dial-window--tone {
   display: block;
   width: 100%;
-  font-size: clamp(14px, 4.7cqw, 31px);
-  height: 1.28em;
-  line-height: 1.28em;
-  letter-spacing: -0.025em;
 }
 .hero-dial-track {
   display: flex;
@@ -258,21 +254,11 @@ main { min-height: 60vh; }
 }
 @media (max-width: 680px) {
   .hero h1 {
-    font-size: clamp(16px, 7.8cqw, 24px);
-  }
-  .hero-dial-window--tone {
-    font-size: clamp(13.5px, 7.5cqw, 20px);
-    height: 2.55em;
-    line-height: 1.22em;
-  }
-  .hero-dial-item--tone {
-    white-space: normal;
-    display: flex;
-    align-items: center;
+    font-size: clamp(15px, 7.4cqw, 24px);
   }
 }
 
-/* ---------- Phone mockup ---------- */
+/* ---------- Phone mockup: every dimension scales with its own width (cqw) ---------- */
 .phone-wrap { position: relative; justify-self: center; width: 100%; }
 .phone {
   position: relative; display: block; width: 100%; aspect-ratio: 9 / 18.6; container-type: inline-size; cursor: pointer;

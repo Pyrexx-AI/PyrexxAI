@@ -42,25 +42,27 @@ export default function HeroInteractive() {
         onMouseEnter={() => setPaused(true)}
         onMouseLeave={() => setPaused(false)}
       >
-        <h1 id="hero-title" className="hero__h1">
-          <span className="sr-only">
-            Sympathetic, Emotionally Intelligent AI Receptionist for Private Practice Healthcare and Wellness Clinics
-          </span>
-          <span aria-hidden="true" className="hero-dial-stack">
+        {/* AEO-readable semantic H1: only inactive dial slides carry aria-hidden */}
+        <h1 id="hero-title" className="hero__h1" aria-live="off">
+          <span className="hero-dial-stack">
             <span className="hero-dial-window hero-dial-window--tone">
               <span
                 className="hero-dial-track"
                 style={{ transform: `translateY(-${toneIdx * 100}%)` }}
               >
-                {HERO_TONES.map((tone) => (
-                  <span key={tone} className="hero-dial-item hero-dial-item--tone text-gradient">
+                {HERO_TONES.map((tone, idx) => (
+                  <span
+                    key={tone}
+                    className="hero-dial-item text-gradient"
+                    aria-hidden={idx !== toneIdx}
+                  >
                     {tone}
                   </span>
                 ))}
               </span>
             </span>
 
-            <span className="hero-dial-static">AI Receptionist for Your</span>
+            <span className="hero-dial-static"> AI Receptionist for Your </span>
 
             <span className="hero-dial-row">
               <span className="hero-dial-window hero-dial-window--clinic">
@@ -68,14 +70,18 @@ export default function HeroInteractive() {
                   className="hero-dial-track"
                   style={{ transform: `translateY(-${specIdx * 100}%)` }}
                 >
-                  {VERTICAL_SPECIALTIES.map((s) => (
-                    <span key={s.id} className="hero-dial-item text-gradient">
+                  {VERTICAL_SPECIALTIES.map((s, idx) => (
+                    <span
+                      key={s.id}
+                      className="hero-dial-item text-gradient"
+                      aria-hidden={idx !== specIdx}
+                    >
                       {s.dialLabel}
                     </span>
                   ))}
                 </span>
               </span>
-              <span>Clinic.</span>
+              <span> Clinic.</span>
             </span>
           </span>
         </h1>

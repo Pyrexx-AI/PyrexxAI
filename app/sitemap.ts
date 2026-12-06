@@ -7,6 +7,7 @@ type Entry = { path: string; priority: number; freq: MetadataRoute.Sitemap[numbe
 const PAGES: Entry[] = [
   { path: "", priority: 1.0, freq: "weekly" },
   { path: "/pricing", priority: 0.95, freq: "monthly" },
+  { path: "/integrations", priority: 0.9, freq: "monthly" },
   { path: "/ai-receptionist", priority: 0.9, freq: "monthly" },
   { path: "/website-building", priority: 0.9, freq: "monthly" },
   { path: "/database-reactivation", priority: 0.9, freq: "monthly" },

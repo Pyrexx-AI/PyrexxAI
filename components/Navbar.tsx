@@ -10,8 +10,9 @@ import ThemeToggle from "@/components/ThemeToggle";
 
 const SERVICES = [
   { label: "AI Receptionist", href: "/ai-receptionist" },
-  { label: "Website Building", href: "/website-building" },
+  { label: "EMR & Clinic Integrations", href: "/integrations" },
   { label: "Database Reactivation", href: "/database-reactivation" },
+  { label: "Website Building", href: "/website-building" },
 ];
 const COMPANY = [
   { label: "About Us", href: "/about" },
@@ -146,7 +147,7 @@ export default function Navbar() {
               id="services-dropdown"
               role="menu"
               aria-labelledby="services-menu-trigger"
-              className={`${dropdownPanel} w-56 ${
+              className={`${dropdownPanel} w-60 ${
                 desktopMenu === "services"
                   ? "opacity-100 visible translate-y-0 pointer-events-auto"
                   : "opacity-0 invisible translate-y-2 pointer-events-none"

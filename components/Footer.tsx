@@ -63,7 +63,8 @@ export default function Footer() {
           <nav aria-label="Integrations">
             <h4>Integrations</h4>
             <ul>
-              {Object.values(INTEGRATIONS).slice(0, 6).map((i) => (
+              <li><Link href="/integrations">All Integrations</Link></li>
+              {Object.values(INTEGRATIONS).map((i) => (
                 <li key={i.slug}>
                   <Link href={`/integrations/${i.slug}`}>{i.emrName}</Link>
                 </li>
