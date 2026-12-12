@@ -9,6 +9,7 @@ import {
   useConversationStatus,
 } from "@elevenlabs/react";
 import { Loader2, Mic, MicOff, PhoneOff } from "lucide-react";
+import { ELEVENLABS_WORKLET_PATHS } from "@/lib/voice/worklet-paths";
 
 interface ElevenLabsVoiceBarProps {
   chatContext: string;
@@ -74,11 +75,14 @@ function VoiceBarInner({
         if (!active) return;
         setSecondsLeft(Number(json.maxDurationSeconds || 120));
 
-        await startSession({
+        const sessionOptions = {
           signedUrl: json.signedUrl,
-          connectionType: "websocket",
+          connectionType: "websocket" as const,
           dynamicVariables: json.dynamicVariables,
-        });
+          ...(ELEVENLABS_WORKLET_PATHS ? { workletPaths: ELEVENLABS_WORKLET_PATHS } : {}),
+        };
+
+        await startSession(sessionOptions as Parameters<typeof startSession>[0]);
       } catch (err) {
         const msg =
           err instanceof Error && err.name === "NotAllowedError"

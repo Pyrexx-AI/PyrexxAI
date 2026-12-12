@@ -21,6 +21,7 @@ import {
   Stethoscope,
 } from "lucide-react";
 import type { DemoProspectProfile } from "@/lib/demo/prospects";
+import { ELEVENLABS_WORKLET_PATHS } from "@/lib/voice/worklet-paths";
 import { APP_SIGNUP_HREF, BOOK_DEMO_HREF } from "@/lib/site";
 
 interface TranscriptLine {
@@ -114,11 +115,14 @@ function ProgrammaticVoiceStage({
       onClearLines();
       setSecondsLeft(Number(json.maxDurationSeconds || 90));
 
-      await startSession({
+      const sessionOptions = {
         signedUrl: json.signedUrl,
-        connectionType: "websocket",
+        connectionType: "websocket" as const,
         dynamicVariables: json.dynamicVariables,
-      });
+        ...(ELEVENLABS_WORKLET_PATHS ? { workletPaths: ELEVENLABS_WORKLET_PATHS } : {}),
+      };
+
+      await startSession(sessionOptions as Parameters<typeof startSession>[0]);
     } catch (err) {
       onStartConnecting(false);
       onSetActive(false);
