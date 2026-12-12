@@ -1,6 +1,6 @@
 "use client";
 
-import { useCallback, useEffect, useRef, useState } from "react";
+import React, { useCallback, useEffect, useRef, useState } from "react";
 import dynamic from "next/dynamic";
 import { LifeBuoy, Mic, Send, X } from "lucide-react";
 import { renderSafeMarkdown } from "@/components/chat/safe-markdown";
@@ -8,6 +8,48 @@ import { renderSafeMarkdown } from "@/components/chat/safe-markdown";
 const ElevenLabsVoiceBar = dynamic(() => import("@/components/chat/ElevenLabsVoiceBar"), { ssr: false });
 
 type Message = { id: string; role: "ai" | "user"; content: string };
+
+class VoiceErrorBoundary extends React.Component<
+  { onRecover: () => void; children: React.ReactNode },
+  { hasError: boolean }
+> {
+  constructor(props: { onRecover: () => void; children: React.ReactNode }) {
+    super(props);
+    this.state = { hasError: false };
+  }
+
+  static getDerivedStateFromError() {
+    return { hasError: true };
+  }
+
+  componentDidCatch(error: Error) {
+    console.error("[VoiceErrorBoundary]", error);
+  }
+
+  render() {
+    if (this.state.hasError) {
+      return (
+        <div className="voice-bar" role="alert">
+          <span style={{ fontSize: 12.5, color: "#dc2626", fontWeight: 600 }}>
+            Voice temporarily unavailable.
+          </span>
+          <button
+            type="button"
+            onClick={() => {
+              this.setState({ hasError: false });
+              this.props.onRecover();
+            }}
+            className="btn btn--ghost"
+            style={{ height: 32, fontSize: 12 }}
+          >
+            Switch to Text
+          </button>
+        </div>
+      );
+    }
+    return this.props.children;
+  }
+}
 
 const GREETING: Message = {
   id: "greeting",
@@ -71,7 +113,6 @@ export default function ChatPanel({
     logRef.current?.scrollTo({ top: logRef.current.scrollHeight });
   }, [messages, loading]);
 
-  // Activate Voice Mode when triggered via Hold-to-Speak on the bottom-right launcher
   useEffect(() => {
     if (voiceTriggerNonce > lastVoiceNonceRef.current) {
       lastVoiceNonceRef.current = voiceTriggerNonce;
@@ -288,12 +329,14 @@ export default function ChatPanel({
           )}
 
           {voiceActive ? (
-            <ElevenLabsVoiceBar
-              chatContext={compressedChatContext}
-              onTranscript={appendTranscript}
-              onEnd={() => setVoiceActive(false)}
-              onErrorNotice={(notice) => appendTranscript("ai", notice)}
-            />
+            <VoiceErrorBoundary onRecover={() => setVoiceActive(false)}>
+              <ElevenLabsVoiceBar
+                chatContext={compressedChatContext}
+                onTranscript={appendTranscript}
+                onEnd={() => setVoiceActive(false)}
+                onErrorNotice={(notice) => appendTranscript("ai", notice)}
+              />
+            </VoiceErrorBoundary>
           ) : (
             <form
               className="chat__form"

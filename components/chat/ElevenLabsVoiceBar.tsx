@@ -1,7 +1,13 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
-import { useConversation } from "@elevenlabs/react";
+import {
+  ConversationProvider,
+  useConversationControls,
+  useConversationInput,
+  useConversationMode,
+  useConversationStatus,
+} from "@elevenlabs/react";
 import { Loader2, Mic, MicOff, PhoneOff } from "lucide-react";
 
 interface ElevenLabsVoiceBarProps {
@@ -22,36 +28,26 @@ function safeEndSession(endFn: () => unknown) {
   }
 }
 
-export default function ElevenLabsVoiceBar({
+function VoiceBarInner({
   chatContext,
-  onTranscript,
+  connecting,
   onEnd,
   onErrorNotice,
-}: ElevenLabsVoiceBarProps) {
-  const [micMuted, setMicMuted] = useState(false);
-  const [secondsLeft, setSecondsLeft] = useState(120);
-  const [connecting, setConnecting] = useState(true);
-  const startedRef = useRef(false);
+  onClearConnecting,
+}: {
+  chatContext: string;
+  connecting: boolean;
+  onEnd: () => void;
+  onErrorNotice: (msg: string) => void;
+  onClearConnecting: () => void;
+}) {
+  const { startSession, endSession } = useConversationControls();
+  const { status } = useConversationStatus();
+  const { isSpeaking } = useConversationMode();
+  const { isMuted, setMuted } = useConversationInput();
 
-  const conversation = useConversation({
-    micMuted,
-    onConnect: () => setConnecting(false),
-    onDisconnect: () => {
-      onEnd();
-    },
-    onMessage: (payload) => {
-      const msg = payload as { message?: string; source?: string; role?: string };
-      const text = msg?.message?.trim();
-      if (!text) return;
-      const speaker = msg.source === "user" || msg.role === "user" ? "user" : "ai";
-      onTranscript(speaker, text);
-    },
-    onError: (err) => {
-      const message = typeof err === "string" ? err : (err as Error)?.message || "Voice connection interrupted.";
-      onErrorNotice(message);
-      onEnd();
-    },
-  });
+  const [secondsLeft, setSecondsLeft] = useState(120);
+  const startedRef = useRef(false);
 
   useEffect(() => {
     if (startedRef.current) return;
@@ -78,7 +74,7 @@ export default function ElevenLabsVoiceBar({
         if (!active) return;
         setSecondsLeft(Number(json.maxDurationSeconds || 120));
 
-        await conversation.startSession({
+        await startSession({
           signedUrl: json.signedUrl,
           connectionType: "websocket",
           dynamicVariables: json.dynamicVariables,
@@ -91,6 +87,7 @@ export default function ElevenLabsVoiceBar({
             ? err.message
             : "Could not start voice session.";
         if (active) {
+          onClearConnecting();
           onErrorNotice(msg);
           onEnd();
         }
@@ -101,22 +98,22 @@ export default function ElevenLabsVoiceBar({
 
     return () => {
       active = false;
-      safeEndSession(() => conversation.endSession());
+      safeEndSession(() => endSession());
     };
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
 
   useEffect(() => {
-    if (connecting) return;
+    if (connecting || status !== "connected") return;
     if (secondsLeft <= 0) {
-      safeEndSession(() => conversation.endSession());
+      safeEndSession(() => endSession());
       onEnd();
       return;
     }
     const timer = setTimeout(() => setSecondsLeft((s) => s - 1), 1000);
     return () => clearTimeout(timer);
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [connecting, secondsLeft]);
+  }, [connecting, status, secondsLeft]);
 
   const mm = String(Math.floor(secondsLeft / 60)).padStart(2, "0");
   const ss = String(secondsLeft % 60).padStart(2, "0");
@@ -124,16 +121,27 @@ export default function ElevenLabsVoiceBar({
   return (
     <div className="voice-bar" role="region" aria-label="Live AI Voice Controls">
       <div className="voice-bar__status">
-        {connecting || conversation.status === "connecting" ? (
+        {connecting || status === "connecting" ? (
           <>
-            <Loader2 className="icon" style={{ animation: "spin 1s linear infinite", color: "var(--brand-ink)" }} aria-hidden="true" />
+            <Loader2
+              className="icon"
+              style={{ animation: "spin 1s linear infinite", color: "var(--brand-ink)" }}
+              aria-hidden="true"
+            />
             <span>Connecting ElevenLabs Voice…</span>
           </>
         ) : (
           <>
-            <i className={`live-dot ${conversation.isSpeaking ? "voice-bar__pulse" : ""}`} aria-hidden="true" />
-            <span>{conversation.isSpeaking ? "Pyrexx AI Speaking" : "Listening…"}</span>
-            <time style={{ marginLeft: "auto", fontSize: 11.5, color: "var(--muted)", fontVariantNumeric: "tabular-nums" }}>
+            <i className={`live-dot ${isSpeaking ? "voice-bar__pulse" : ""}`} aria-hidden="true" />
+            <span>{isSpeaking ? "Pyrexx AI Speaking" : "Listening…"}</span>
+            <time
+              style={{
+                marginLeft: "auto",
+                fontSize: 11.5,
+                color: "var(--muted)",
+                fontVariantNumeric: "tabular-nums",
+              }}
+            >
               {mm}:{ss}
             </time>
           </>
@@ -143,17 +151,17 @@ export default function ElevenLabsVoiceBar({
       <div style={{ display: "flex", gap: 6 }}>
         <button
           type="button"
-          onClick={() => setMicMuted((m) => !m)}
+          onClick={() => setMuted(!isMuted)}
           className="icon-btn"
-          aria-label={micMuted ? "Unmute microphone" : "Mute microphone"}
-          title={micMuted ? "Unmute" : "Mute"}
+          aria-label={isMuted ? "Unmute microphone" : "Mute microphone"}
+          title={isMuted ? "Unmute" : "Mute"}
         >
-          {micMuted ? <MicOff className="icon" style={{ color: "#dc2626" }} /> : <Mic className="icon" />}
+          {isMuted ? <MicOff className="icon" style={{ color: "#dc2626" }} /> : <Mic className="icon" />}
         </button>
         <button
           type="button"
           onClick={() => {
-            safeEndSession(() => conversation.endSession());
+            safeEndSession(() => endSession());
             onEnd();
           }}
           className="btn btn--primary"
@@ -163,5 +171,48 @@ export default function ElevenLabsVoiceBar({
         </button>
       </div>
     </div>
+  );
+}
+
+export default function ElevenLabsVoiceBar({
+  chatContext,
+  onTranscript,
+  onEnd,
+  onErrorNotice,
+}: ElevenLabsVoiceBarProps) {
+  const [connecting, setConnecting] = useState(true);
+
+  return (
+    <ConversationProvider
+      onConnect={() => setConnecting(false)}
+      onDisconnect={() => {
+        setConnecting(false);
+        onEnd();
+      }}
+      onMessage={(payload: unknown) => {
+        const msg = payload as { message?: string; source?: string; role?: string };
+        const text = msg?.message?.trim();
+        if (!text) return;
+        const speaker = msg.source === "user" || msg.role === "user" ? "user" : "ai";
+        onTranscript(speaker, text);
+      }}
+      onError={(err: unknown) => {
+        setConnecting(false);
+        const message =
+          typeof err === "string"
+            ? err
+            : (err as Error)?.message || "Voice connection interrupted.";
+        onErrorNotice(message);
+        onEnd();
+      }}
+    >
+      <VoiceBarInner
+        chatContext={chatContext}
+        connecting={connecting}
+        onEnd={onEnd}
+        onErrorNotice={onErrorNotice}
+        onClearConnecting={() => setConnecting(false)}
+      />
+    </ConversationProvider>
   );
 }
