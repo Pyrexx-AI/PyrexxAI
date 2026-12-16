@@ -1,13 +1,17 @@
 import type { MetadataRoute } from "next";
 import { INTEGRATION_SLUGS } from "@/lib/content/integrations";
+import { CLINIC_VERTICAL_SLUGS } from "@/lib/content/clinics";
 import { getPublishedPosts } from "@/lib/blog/posts";
 import { CONTENT_UPDATED, LEGAL_UPDATED, SITE } from "@/lib/site";
+
+export const revalidate = 300;
 
 type Entry = { path: string; priority: number; freq: MetadataRoute.Sitemap[number]["changeFrequency"]; updated?: string };
 
 const PAGES: Entry[] = [
   { path: "", priority: 1.0, freq: "weekly" },
   { path: "/pricing", priority: 0.95, freq: "monthly" },
+  { path: "/clinics", priority: 0.9, freq: "monthly" },
   { path: "/integrations", priority: 0.9, freq: "monthly" },
   { path: "/blog", priority: 0.9, freq: "weekly" },
   { path: "/ai-receptionist", priority: 0.9, freq: "monthly" },
@@ -22,6 +26,7 @@ const PAGES: Entry[] = [
   { path: "/knowledgebase", priority: 0.6, freq: "monthly" },
   { path: "/privacy-policy", priority: 0.4, freq: "yearly", updated: LEGAL_UPDATED },
   { path: "/terms-of-service", priority: 0.4, freq: "yearly", updated: LEGAL_UPDATED },
+  ...CLINIC_VERTICAL_SLUGS.map((slug) => ({ path: `/clinics/${slug}`, priority: 0.88, freq: "monthly" as const })),
   ...INTEGRATION_SLUGS.map((slug) => ({ path: `/integrations/${slug}`, priority: 0.85, freq: "monthly" as const })),
 ];
 

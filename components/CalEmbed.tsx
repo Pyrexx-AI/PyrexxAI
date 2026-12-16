@@ -2,6 +2,7 @@
 
 import { useEffect, useState } from "react";
 import Link from "next/link";
+import { useSearchParams } from "next/navigation";
 import {
   ArrowLeft, ArrowRight, Building, Calendar as CalendarIcon, CheckCircle2, Clock,
   Download, Layers, Loader2, Mail, Phone, ShieldCheck, User, Video
@@ -100,6 +101,18 @@ function generateClientIcs(clinicName: string, dateStr: string, slotStr: string)
 }
 
 export default function CalEmbed() {
+  const searchParams = useSearchParams();
+  const qCalls = Number(searchParams.get("calls") || "0");
+  const qMissed = Number(searchParams.get("missed") || "0");
+  const qLtv = Number(searchParams.get("ltv") || "0");
+  const qPlan = searchParams.get("plan") || "";
+
+  const defaultVolume =
+    qCalls > 0 ? (qCalls < 100 ? "Under 100" : qCalls > 500 ? "500+" : "100-500") : "100-500";
+
+  const hasRoiContext = qCalls > 0 && qMissed > 0 && qLtv > 0;
+  const estMonthlyRisk = hasRoiContext ? Math.round((qCalls * qMissed) / 100) * qLtv : 0;
+
   const [step, setStep] = useState<1 | 2 | 3>(1);
   const [dates, setDates] = useState<Day[]>([]);
   const [selectedDate, setSelectedDate] = useState("");
@@ -109,7 +122,14 @@ export default function CalEmbed() {
   const [submitting, setSubmitting] = useState(false);
   const [error, setError] = useState("");
   const [bookingRefId, setBookingRefId] = useState("");
-  const [form, setForm] = useState({ name: "", email: "", clinic: "", phone: "", emr: "Jane App", callVolume: "100-500" });
+  const [form, setForm] = useState({
+    name: "",
+    email: "",
+    clinic: "",
+    phone: "",
+    emr: "Jane App",
+    callVolume: defaultVolume,
+  });
 
   useEffect(() => {
     const days: Day[] = [];
@@ -153,6 +173,10 @@ export default function CalEmbed() {
       const res = await submitBookingAction({
         ...form,
         slotTime: buildSlotPayload(selectedDate, selectedSlot),
+        planTier: qPlan || undefined,
+        roiSummary: hasRoiContext
+          ? `${qCalls} calls/mo, ${qMissed}% missed, $${qLtv} LTV -> ~$${estMonthlyRisk.toLocaleString()}/mo at risk`
+          : undefined,
       });
       if (res.success) {
         setBookingRefId(res.bookingId || `PX-${Date.now().toString().slice(-6)}`);
@@ -192,6 +216,15 @@ export default function CalEmbed() {
           <ShieldCheck className="icon" style={{ width: 13, height: 13 }} aria-hidden="true" /> HIPAA Safe
         </span>
       </div>
+
+      {hasRoiContext && step < 3 && (
+        <div style={{ padding: "10px 14px", borderRadius: 12, background: "var(--tint)", fontSize: 12.5 }}>
+          <strong>ROI Audit Loaded:</strong> {qCalls.toLocaleString()} calls/mo · {qMissed}% missed ·{" "}
+          <span className="text-gradient" style={{ fontWeight: 700 }}>
+            ~${estMonthlyRisk.toLocaleString()}/mo at risk
+          </span>
+        </div>
+      )}
 
       {step === 1 && (
         <>

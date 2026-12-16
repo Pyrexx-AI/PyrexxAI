@@ -1,60 +1,48 @@
 # Pyrexx AI
 
-> Pyrexx AI is a HIPAA-compliant AI voice receptionist and clinical automation agency for private practice healthcare and wellness clinics in the US.
+> Pyrexx AI is a HIPAA-compliant AI voice receptionist and clinical automation partner for private practice healthcare and wellness clinics in the US.
 
 ## Company
 - Founded by: Clifford Bulya
-- Headquarters: United States (Delaware incorporated)
+- Coverage: Serving Private Practice Healthcare & Wellness Clinics Nationwide (United States)
 - General Inquiries: hello@pyrexxai.com
 - Client Support: support@pyrexxai.com
 - GitHub: https://github.com/PyrexxAI
 
+## Canonical Knowledge Base (Machine & AI Readable)
+- [Full Knowledge Base](https://pyrexxai.com/knowledgebase)
+- [Markdown API](https://pyrexxai.com/api/knowledgebase?format=md)
+- [JSON API](https://pyrexxai.com/api/knowledgebase?format=json)
+
 ## Core Services
+- Overflow AI Receptionist: $1,000 initial setup + $1,000/month (after-hours, weekends & breaks)
+- Full-Time AI Receptionist: $1,000 initial setup + $1,500/month (100% 24/7 inbound coverage)
+- Free Bonus Included: Patient Database Reactivation Add-On
+- Deployment SLA: 14 business days
+- Compliance: Business Associate Agreement (BAA) executed prior to launch
 
-### 1. AI Voice Receptionist
-- Done-for-you AI voice receptionist implementation (not a DIY SaaS tool)
-- Live in 14 business days from kickoff to production
-- Integrates with Jane App, Boulevard, Mindbody, Open Dental, Dentrix, Eaglesoft, SimplePractice, TherapyNotes, ChiroTouch, ModMed, DrChrono, Cliniko, eClinicalWorks, AthenaHealth, and custom systems
-- Handles concurrent inbound calls with zero hold times
-- Business Associate Agreement (BAA) executed before launch
-- Pricing: $1,000 one-time initial implementation & EMR setup fee + $1,000/month (Overflow Plan: after-hours, weekends & breaks) or $1,500/month (Full-Time Plan: 100% 24/7 inbound coverage)
+## Specialty Vertical Solutions
+- [All 11 Healthcare & Wellness Specialties](https://pyrexxai.com/clinics)
+- [MedSpas & Aesthetics](https://pyrexxai.com/clinics/medspas)
+- [General & Family Dentistry](https://pyrexxai.com/clinics/dental)
+- [Cosmetic Dentistry](https://pyrexxai.com/clinics/cosmetic-dentistry)
+- [Orthodontics & Clear Aligners](https://pyrexxai.com/clinics/orthodontics)
+- [Dermatology](https://pyrexxai.com/clinics/dermatology)
+- [Chiropractic Clinics](https://pyrexxai.com/clinics/chiropractic)
+- [Physical Therapy & Sports Rehab](https://pyrexxai.com/clinics/physical-therapy)
+- [Behavioral Health Group Practices](https://pyrexxai.com/clinics/behavioral-health)
+- [Audiology & Hearing Aid Centers](https://pyrexxai.com/clinics/audiology)
+- [Medical Weight Loss (GLP-1)](https://pyrexxai.com/clinics/medical-weight-loss)
+- [Hormone Replacement Therapy (HRT)](https://pyrexxai.com/clinics/hormone-therapy)
 
-### 2. Patient Database Reactivation (Free Subscription Add-On)
-- Automated SMS/Voice outreach to dormant patient lists
-- Included FREE with every active AI Receptionist subscription
-
-### 3. Website Building & AI Lead Intake
-- Blazing fast, SEO-optimized clinical websites built on Next.js
-- Sub-60s web and SMS lead qualification
-
-## Target Private Practice Verticals
-- Medical Spas (MedSpas)
-- General & Cosmetic Dentistry
-- Orthodontics & Clear Aligners
-- Dermatology (Medical & Cosmetic)
-- Chiropractic & Physical Therapy / Sports Rehab
-- Behavioral Health & Therapy Practices
-- Audiology & Hearing Aid Clinics
-- Medical Weight Loss (GLP-1) & Hormone Replacement Therapy (HRT)
-
-## Key Pages
+## Key Pages & Editorial
 - [Homepage](https://pyrexxai.com)
-- [AI Receptionist details](https://pyrexxai.com/ai-receptionist)
-- [Website Building details](https://pyrexxai.com/website-building)
-- [Database Reactivation details](https://pyrexxai.com/database-reactivation)
-- [HIPAA Compliance & Data Security](https://pyrexxai.com/hipaa-compliance)
-- [About the Company](https://pyrexxai.com/about)
-- [Contact Pyrexx AI](https://pyrexxai.com/contact)
+- [Pricing](https://pyrexxai.com/pricing)
+- [Blog](https://pyrexxai.com/blog)
+- [All EMR Integrations](https://pyrexxai.com/integrations)
 - [Book a Discovery Call](https://pyrexxai.com/book-demo)
-- [Live Dashboard Demo](https://pyrexxai.com/dashboard)
-- [Client Onboarding](https://app.pyrexxai.com/signup)
-- [Careers](https://pyrexxai.com/careers)
-
-## EMR Integrations
-- [Jane App (MedSpas)](https://pyrexxai.com/integrations/jane-app-medspa)
-- [Boulevard (Aesthetic Clinics)](https://pyrexxai.com/integrations/boulevard-aesthetics)
-- [Mindbody (Dental & Wellness)](https://pyrexxai.com/integrations/mindbody-dental)
-
-## Full Documentation
+- [Live Dashboard Preview](https://pyrexxai.com/dashboard)
+- [Client Self-Serve Onboarding](https://app.pyrexxai.com/signup)
+- [HIPAA Compliance](https://pyrexxai.com/hipaa-compliance)
 - [Privacy Policy](https://pyrexxai.com/privacy-policy)
 - [Terms of Service](https://pyrexxai.com/terms-of-service)

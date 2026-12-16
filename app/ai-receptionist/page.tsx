@@ -9,29 +9,29 @@ import { Section, SectionHead } from "@/components/ui/Section";
 import { INTEGRATIONS } from "@/lib/content/integrations";
 import { buildMetadata } from "@/lib/seo";
 import { serviceSchema } from "@/lib/schema";
-import { BOOK_DEMO_HREF } from "@/lib/site";
+import { APP_SIGNUP_HREF, BOOK_DEMO_HREF } from "@/lib/site";
 
 const DESCRIPTION =
-  "Deploy a custom AI voice receptionist that integrates directly with your clinical EMR. Answer every call 24/7, book appointments automatically, and eliminate missed patient revenue.";
+  "Deploy an emotionally intelligent AI voice receptionist integrated with your clinical EMR. Answer every call 24/7, handle insurance FAQs, and eliminate missed patient revenue.";
 
 export const metadata: Metadata = buildMetadata({
-  title: "AI Voice Receptionist for Medical Clinics",
+  title: "AI Voice Receptionist for Private Practice Clinics",
   description: DESCRIPTION,
   path: "/ai-receptionist",
 });
 
 const AT_A_GLANCE = [
-  "24/7 inbound call coverage",
-  "Handles 100% of inbound call volume",
-  "Native EMR API bridges, no fragile webhooks",
-  "HIPAA compliant, BAA provided",
+  "24/7 Full-Time ($1,500/mo) or Overflow ($1,000/mo) plans",
+  "Free Patient Database Reactivation add-on included",
+  "Direct cloud REST & bridge EMR/PMS integrations",
+  "HIPAA compliant, BAA executed before launch",
   "Live in 14 business days",
 ];
 
 const EMR_FEATURES = [
-  { icon: RefreshCw, title: "Real-Time Schedule Sync", desc: "Zero double-bookings. The AI reads live practitioner availability." },
-  { icon: CalendarClock, title: "Instant Rescheduling", desc: "Patients can call after hours to adjust or move appointments, freeing up front-desk bandwidth." },
-  { icon: Target, title: "Service-Specific Routing", desc: "The AI intelligently books distinct durations based on the procedure (e.g., Botox vs. New Patient Consultation)." },
+  { icon: RefreshCw, title: "Real-Time Schedule Sync", desc: "Zero double-bookings. The AI reads live practitioner and operatory availability." },
+  { icon: CalendarClock, title: "Instant Rescheduling", desc: "Patients call after hours to adjust appointments, freeing up front-desk bandwidth." },
+  { icon: Target, title: "Specialty & Insurance Routing", desc: "Routes distinct procedure durations, PPO insurance explanations, and clinician matching automatically." },
 ];
 
 export default function AIReceptionistPage() {
@@ -41,15 +41,15 @@ export default function AIReceptionistPage() {
       <PageHeader
         trail={[{ name: "AI Voice Receptionist", path: "/ai-receptionist" }]}
         eyebrow="AI Voice Receptionist"
-        title={<>The World&apos;s Most Advanced <span className="text-gradient">AI Voice Receptionist</span></>}
+        title={<>Emotionally Intelligent <span className="text-gradient">AI Voice Receptionists</span></>}
         actions={
           <>
             <Link href={BOOK_DEMO_HREF} className="btn btn--primary">Book a Free Demo &rarr;</Link>
-            <Link href="/dashboard" className="btn btn--ghost">Try Live Dashboard</Link>
+            <a href={APP_SIGNUP_HREF} className="btn btn--ghost">Get Started Now</a>
           </>
         }
       >
-        Stop losing patients to voicemail. Pyrexx AI provides a lifelike, HIPAA-compliant voice agent that handles 100% of your inbound call volume, books appointments directly into your EMR, and answers complex patient FAQs in real-time.
+        Stop losing patients to voicemail. Pyrexx AI deploys a warm, HIPAA-compliant voice agent that answers inbound calls, handles pricing and PPO insurance FAQs, and schedules appointments straight into your EMR within 14 business days.
       </PageHeader>
 
       <Section aria-labelledby="what-title">
@@ -57,7 +57,7 @@ export default function AIReceptionistPage() {
           <div data-reveal>
             <h2 id="what-title">What is a Pyrexx AI Receptionist?</h2>
             <p className="lead">
-              Pyrexx AI is an enterprise-grade AI voice agent custom-engineered for MedSpas, Dental Clinics, and Therapy Practices. It utilizes advanced Natural Language Processing (NLP) to converse seamlessly with patients, verify pricing and procedures, and write scheduled appointments directly into clinical management systems like Jane, Boulevard, and Mindbody without human intervention.
+              Pyrexx AI is an enterprise-grade AI voice agent custom-engineered across 11 private practice healthcare and wellness verticals—from MedSpas and Dentistry to Behavioral Health, Dermatology, Chiropractic, Physical Therapy, Orthodontics, Audiology, GLP-1 Weight Loss, and HRT.
             </p>
           </div>
           <div className="card" data-reveal>
@@ -77,7 +77,7 @@ export default function AIReceptionistPage() {
             <div data-reveal>
               <h2 id="emr-title">How does Pyrexx AI integrate with your EMR?</h2>
               <p className="lead">
-                Unlike DIY AI builders that rely on fragile webhooks, Pyrexx AI builds native API bridges to your existing Electronic Medical Record (EMR) or booking software. The AI reads your real-time availability calendar, offers open slots to the patient over the phone, and instantly writes the confirmed appointment into your system.
+                Unlike DIY AI builders that rely on fragile webhooks, Pyrexx AI configures direct API and bridge integrations to your existing Electronic Medical Record (EMR) or Practice Management System (PMS)—reading real-time availability and writing confirmed visits straight to your schedule.
               </p>
             </div>
             <div className="stack" style={{ marginTop: 18 }}>
@@ -93,11 +93,11 @@ export default function AIReceptionistPage() {
           <div className="card" data-reveal aria-label="Example call">
             <span className="tag tag--muted">Sample call</span>
             <div className="transcript" style={{ marginTop: 14 }}>
-              <div className="bubble bubble--in" style={{ maxWidth: "90%" }}>&ldquo;Hi, I need to book a follow-up for my dermal fillers next Tuesday.&rdquo;</div>
-              <div className="bubble bubble--out" style={{ maxWidth: "92%" }}>&ldquo;I&apos;d be happy to help with that. Dr. Smith has an opening at 10:00 AM or 2:30 PM next Tuesday. Which works better for you?&rdquo;</div>
+              <div className="bubble bubble--in" style={{ maxWidth: "90%" }}>&ldquo;Hi, do you take Delta Dental PPO for a new patient exam next Tuesday?&rdquo;</div>
+              <div className="bubble bubble--out" style={{ maxWidth: "92%" }}>&ldquo;We file all PPO claims electronically on your behalf! Dr. Chen has 10:00 AM or 2:30 PM open next Tuesday—which works best?&rdquo;</div>
               <div className="sync-card" style={{ marginTop: 6 }}>
                 <CheckCircle2 aria-hidden="true" />
-                <div><b>Appointment written to EMR</b></div>
+                <div><b>Appointment synced to EMR</b></div>
               </div>
             </div>
           </div>

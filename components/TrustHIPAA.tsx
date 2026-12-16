@@ -3,9 +3,9 @@ import IconTile from "@/components/ui/IconTile";
 import { Section, SectionHead } from "@/components/ui/Section";
 
 const ITEMS = [
-  { icon: Lock, tone: "green" as const, title: "HIPAA Compliant Architecture", desc: "End-to-end encryption in transit (TLS 1.3) and at rest (AES-256). Zero Protected Health Information (PHI) is ever used to train public AI models." },
-  { icon: CheckCircle2, tone: "brand" as const, title: "Business Associate Agreement", desc: "We provide a signed BAA as a standard legal guarantee before launch, ensuring your practice maintains full HIPAA/HITECH compliance." },
-  { icon: Settings, tone: "violet" as const, title: "Voice AI You Control", desc: "Your agent, your voice, your custom protocols. You maintain full visibility into every call transcript and booking via your secure dashboard." },
+  { icon: Lock, tone: "green" as const, title: "HIPAA Compliant Architecture", desc: "End-to-end encryption in transit (TLS 1.3) and at rest (AES-256). Clinical calls run on BAA-covered telephony with zero PHI used to train public AI foundation models." },
+  { icon: CheckCircle2, tone: "brand" as const, title: "Business Associate Agreement", desc: "We execute a signed BAA before launch, alongside deterministic emergency and 988 behavioral health escalation protocols." },
+  { icon: Settings, tone: "violet" as const, title: "Voice AI You Control", desc: "Adjust your agent's name, greeting script, voice persona, and business hours inside your secure client dashboard while reviewing real call transcripts." },
 ];
 
 export default function TrustHIPAA() {
@@ -22,7 +22,7 @@ export default function TrustHIPAA() {
         ))}
       </div>
       <blockquote className="pull-quote" data-reveal style={{ marginTop: 28 }}>
-        &ldquo;In 2024, 725 large healthcare data breaches exposed PHI for 276 million Americans. We built PyrexxAI so your clinic isn&apos;t next.&rdquo;
+        &ldquo;With hundreds of large US healthcare breaches reported to HHS OCR every year, private practices need voice AI engineered around strict HIPAA containment from day one.&rdquo;
       </blockquote>
     </Section>
   );

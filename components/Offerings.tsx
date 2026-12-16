@@ -7,26 +7,26 @@ const OFFERS = [
     icon: PhoneCall,
     tone: "brand" as const,
     title: "AI Receptionist",
-    desc: "A lifelike voice AI that answers every call 24/7. It books appointments directly into your EMR, answers FAQs, and recovers missed calls instantly.",
-    features: ["24/7 Inbound Call Handling", "Direct EMR/EHR Booking Integration", "Missed-Call Text-Back in 60s", "Custom Voice & Personality Training"],
-    stat: { icon: TrendingUp, text: "Average practice captures 38% more bookings in month 1." },
+    desc: "An emotionally intelligent voice AI that answers calls 24/7, explains insurance PPO options, enforces clinical/988 safety guardrails, and books straight into your EMR.",
+    features: ["24/7 Inbound & Overflow Call Coverage", "Direct Cloud & Bridge EMR Booking", "PPO / Out-of-Network Insurance FAQs", "Free Database Reactivation Add-On"],
+    stat: { icon: TrendingUp, text: "Eliminates after-hours voicemail and busy-line caller drop-off." },
   },
   {
     icon: MessageSquare,
     tone: "violet" as const,
     title: "AI Lead Intake Specialist",
-    desc: "Instantly responds to website inquiries, SMS, and DMs. Qualifies leads, answers pricing questions, and funnels high-intent prospects to booking.",
-    features: ["Sub-60s Response on Web & SMS", "Smart Lead Qualification & Scoring", "Auto-Routing to Booking Calendar", "Conversion-Optimized Clinical Scripts"],
-    stat: { icon: Smartphone, text: "64% of leads call the next clinic if you don't respond. We fix that." },
-    sample: "What's the price for Botox?",
+    desc: "Instantly responds to website inquiries, SMS, and missed calls. Qualifies consultations, matches clinicians by specialty/panel, and converts inquiries into confirmed appointments.",
+    features: ["Sub-60s Response on Web & SMS", "Specialty & Clinician Panel Matching", "Auto-Routing to EMR Schedule", "HIPAA-Aligned Clinical Intake Scripts"],
+    stat: { icon: Smartphone, text: "Fast speed-to-lead protects paid Google & Meta ad ROI." },
+    sample: "Do you take Delta Dental PPO or Aetna?",
   },
 ];
 
 export default function Offerings() {
   return (
     <Section id="solutions" alt aria-labelledby="solutions-title">
-      <SectionHead id="solutions-title" eyebrow="Services" title="The Complete AI Front Desk">
-        We deploy intelligent agents that handle your highest friction tasks, allowing your staff to focus entirely on the patients in front of them.
+      <SectionHead id="solutions-title" eyebrow="Solutions" title="The Complete AI Front Desk">
+        We deploy custom-trained agents across all 11 healthcare and wellness specialties, letting your staff focus on the patients in front of them.
       </SectionHead>
       <div className="grid grid--2">
         {OFFERS.map((o) => (
@@ -35,7 +35,7 @@ export default function Offerings() {
             <h3>{o.title}</h3>
             <p>{o.desc}</p>
             {o.sample && (
-              <div className="bubble bubble--in" style={{ marginTop: 12, maxWidth: "70%", fontSize: 13 }} aria-hidden="true">
+              <div className="bubble bubble--in" style={{ marginTop: 12, maxWidth: "80%", fontSize: 13 }} aria-hidden="true">
                 {o.sample}
               </div>
             )}

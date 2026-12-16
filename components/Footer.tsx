@@ -50,9 +50,10 @@ export default function Footer() {
           </div>
 
           <nav aria-label="Services">
-            <h4>Services</h4>
+            <h4>Solutions</h4>
             <ul>
               <li><Link href="/ai-receptionist">AI Receptionist</Link></li>
+              <li><Link href="/clinics">Specialty Clinics</Link></li>
               <li><Link href="/pricing">Pricing</Link></li>
               <li><Link href="/website-building">Website Building</Link></li>
               <li><Link href="/database-reactivation">Database Reactivation</Link></li>

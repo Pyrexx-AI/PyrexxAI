@@ -48,6 +48,8 @@ export default function ROICalculator() {
   const monthlyRisk = missedCalls * ltv;
   const netMonthlyROI = Math.max(0, monthlyRisk - retainer);
 
+  const demoHref = `${BOOK_DEMO_HREF}?calls=${calls}&missed=${missedRate}&ltv=${ltv}&plan=${planKey}`;
+
   return (
     <section id="roi" className="section" aria-labelledby="roi-title">
       <div className="wrap">
@@ -86,7 +88,7 @@ export default function ROICalculator() {
             <b style={{ fontSize: "clamp(26px,4vw,34px)" }}>+{fmt.format(netMonthlyROI)} <span style={{ fontSize: 13, fontWeight: 500, opacity: 0.8 }}>/ month</span></b>
             <em>*Based on {PLANS[planKey].label} (+ $1,000 initial setup).</em>
             <div style={{ display: "grid", gap: 8 }}>
-              <Link href={BOOK_DEMO_HREF} className="btn btn--inverse btn--block" style={{ color: "#1d4ed8" }}>
+              <Link href={demoHref} className="btn btn--inverse btn--block" style={{ color: "#1d4ed8" }}>
                 Book a Discovery Demo &rarr;
               </Link>
               <a href={`${APP_SIGNUP_HREF}?plan=${planKey}`} className="btn btn--block" style={{ color: "#fff", boxShadow: "inset 0 0 0 1px #ffffff55" }}>

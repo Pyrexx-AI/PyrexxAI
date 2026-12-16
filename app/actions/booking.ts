@@ -13,6 +13,8 @@ export interface BookingPayload {
   callVolume?: string;
   slotTime: string;
   timezone?: string;
+  planTier?: string;
+  roiSummary?: string;
 }
 
 const getResend = () => {
@@ -128,7 +130,7 @@ function generateBookingConfirmationHtml(payload: BookingPayload, bookingId: str
 
           <h4 style="font-size: 14px; color: #111827; margin: 0 0 10px 0;">Discovery Agenda (15 Minutes):</h4>
           <ul style="font-size: 14px; line-height: 1.6; color: #4B5563; padding-left: 20px; margin: 0 0 24px 0;">
-            <li>Live demonstration of Pyrexx AI taking patient calls and handling pricing questions</li>
+            <li>Live demonstration of Pyrexx AI taking patient calls and handling insurance FAQs</li>
             <li>Technical mapping into your ${escapeHtml(payload.emr || "Jane App")} calendar without double-bookings</li>
             <li>Review of the HIPAA Business Associate Agreement (BAA) and our 14-business-day deployment protocol</li>
           </ul>
@@ -164,6 +166,8 @@ export async function submitBookingAction(payload: BookingPayload): Promise<{
       callVolume = "100-500",
       slotTime = "",
       timezone = "America/New_York",
+      planTier,
+      roiSummary,
     } = payload;
 
     if (!name.trim() || !email.trim() || !slotTime.trim()) {
@@ -183,7 +187,7 @@ export async function submitBookingAction(payload: BookingPayload): Promise<{
       call_volume: callVolume,
       source: "booking_widget",
       status: "booked",
-      metadata: { phone, slotTime: isoUtc, timezone },
+      metadata: { phone, slotTime: isoUtc, timezone, planTier, roiSummary },
     });
 
     let calBookingId = `px-book-${Date.now()}`;
@@ -234,6 +238,10 @@ export async function submitBookingAction(payload: BookingPayload): Promise<{
       cal_booking_id: String(calBookingId),
     });
 
+    const crmMessage = roiSummary
+      ? `Booked discovery session for ${isoUtc}. Ref: ${calBookingId}. ROI Calculator: ${roiSummary} (Plan: ${planTier || "TBD"})`
+      : `Booked discovery session for ${isoUtc}. Ref: ${calBookingId}`;
+
     await syncLeadToSharedCrm({
       name: cleanName,
       email: cleanEmail,
@@ -243,7 +251,7 @@ export async function submitBookingAction(payload: BookingPayload): Promise<{
       callVolume,
       slotTime: isoUtc,
       source: "booking_widget",
-      message: `Booked discovery session for ${isoUtc}. Ref: ${calBookingId}`,
+      message: crmMessage,
     });
 
     const midasKey = process.env.MIDAS_API_KEY;

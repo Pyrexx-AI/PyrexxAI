@@ -2,28 +2,46 @@ import type { MetadataRoute } from "next";
 import { SITE } from "@/lib/site";
 
 /**
- * GEO policy: AI *search / retrieval* agents may crawl (so PyrexxAI can be cited in AI answers);
- * bulk *training* crawlers are blocked. Change the lists below to alter that policy.
+ * Search, AEO, and GEO Indexing Policy:
+ * Public marketing pages, /blog, /clinics, /integrations, and /knowledgebase
+ * are open to Googlebot, Google-Extended (Gemini App + Vertex AI grounding),
+ * OpenAI, Anthropic, Perplexity, Bing, and Apple crawlers.
+ * Private APIs and individualized cold-outreach /demo/* previews stay disallowed.
  */
 export default function robots(): MetadataRoute.Robots {
   return {
     rules: [
-      { userAgent: "*", allow: "/", disallow: ["/api/"] },
+      {
+        userAgent: "*",
+        allow: "/",
+        disallow: ["/api/", "/demo/"],
+      },
       {
         userAgent: [
+          "Googlebot",
+          "Google-Extended",
+          "Google-NotebookLM",
+          "Google-Agent",
+          "Gemini-Deep-Research",
           "OAI-SearchBot",
           "ChatGPT-User",
+          "GPTBot",
           "Claude-SearchBot",
           "Claude-User",
           "Claude-Web",
+          "ClaudeBot",
           "PerplexityBot",
           "Perplexity-User",
+          "Bingbot",
+          "Applebot",
+          "Applebot-Extended",
+          "CCBot",
         ],
-        allow: "/",
-        disallow: ["/api/"],
+        allow: ["/", "/api/knowledgebase"],
+        disallow: ["/api/chat", "/api/voice", "/api/support", "/api/newsletter", "/api/cron", "/api/webhooks", "/demo/"],
       },
       {
-        userAgent: ["GPTBot", "CCBot", "ClaudeBot", "FacebookBot", "AI2Bot", "Bytespider", "Google-Extended"],
+        userAgent: ["Bytespider"],
         disallow: "/",
       },
     ],

@@ -1,3 +1,4 @@
+import { Suspense } from "react";
 import { Code2, ShieldCheck, Zap } from "lucide-react";
 import type { Metadata } from "next";
 import CalEmbed from "@/components/CalEmbed";
@@ -9,14 +10,14 @@ import { buildMetadata } from "@/lib/seo";
 export const metadata: Metadata = buildMetadata({
   title: "Book a Discovery Call",
   description:
-    "Schedule a free demo with PyrexxAI. Discover how our custom AI voice receptionists eliminate missed calls and integrate directly with your clinical EMR.",
+    "Schedule a free demo with Pyrexx AI. Discover how our custom AI voice receptionists eliminate missed calls and integrate directly with your clinical EMR.",
   path: "/book-demo",
 });
 
 const EXPECT = [
-  { icon: Code2, title: "Custom Architecture Map", desc: "We outline exactly how PyrexxAI connects to your specific scheduling software (Jane App, Boulevard, Mindbody)." },
+  { icon: Code2, title: "Custom Architecture Map", desc: "We outline exactly how Pyrexx AI connects to your specific scheduling software (Jane App, Boulevard, Open Dental, SimplePractice, Mindbody, and more)." },
   { icon: ShieldCheck, title: "HIPAA Compliance Review", desc: "We walk you through our BAA process, zero AI foundation model training policy, and end-to-end data encryption." },
-  { icon: Zap, title: "14-Day Launch Protocol", desc: "If we are a good fit, we will have your custom voice agent live and taking calls in 14 business days." },
+  { icon: Zap, title: "14-Business-Day Launch Protocol", desc: "If we are a good fit, we will have your custom voice agent live and taking calls within 14 business days." },
 ];
 
 export default function BookDemoPage() {
@@ -45,7 +46,9 @@ export default function BookDemoPage() {
             </div>
           </div>
           <div className="card" id="schedule">
-            <CalEmbed />
+            <Suspense fallback={null}>
+              <CalEmbed />
+            </Suspense>
           </div>
         </div>
       </Section>

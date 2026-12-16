@@ -10,7 +10,8 @@ import ThemeToggle from "@/components/ThemeToggle";
 
 const SERVICES = [
   { label: "AI Receptionist", href: "/ai-receptionist" },
-  { label: "EMR & Clinic Integrations", href: "/integrations" },
+  { label: "Specialty Clinics (11 Verticals)", href: "/clinics" },
+  { label: "EMR & PMS Integrations", href: "/integrations" },
   { label: "Database Reactivation", href: "/database-reactivation" },
   { label: "Website Building", href: "/website-building" },
 ];
@@ -117,10 +118,10 @@ export default function Navbar() {
             />
             <Bot className="text-white w-5 h-5 absolute z-0" aria-hidden="true" />
           </div>
-          <span className="text-lg font-bold tracking-tight text-gray-900 dark:text-white">Pyrexx AI</span>
+          <span className="text-lg font-bold tracking-tight text-gray-900 dark:text-white whitespace-nowrap">Pyrexx AI</span>
         </Link>
 
-        <div className="hidden lg:flex items-center space-x-5 text-sm font-medium text-gray-600 dark:text-gray-300">
+        <div className="hidden lg:flex items-center space-x-3 xl:space-x-5 text-sm font-medium text-gray-600 dark:text-gray-300">
           <div
             className="relative"
             ref={servicesRef}
@@ -134,11 +135,11 @@ export default function Navbar() {
               aria-expanded={desktopMenu === "services"}
               aria-haspopup="true"
               aria-controls="services-dropdown"
-              className={`flex items-center gap-1 hover:text-brand-600 dark:hover:text-brand-400 transition-colors py-2 ${linkFocus} rounded px-1 ${
+              className={`flex items-center gap-1 hover:text-brand-600 dark:hover:text-brand-400 transition-colors py-2 whitespace-nowrap ${linkFocus} rounded px-1 ${
                 isServiceActive ? activeText : ""
               }`}
             >
-              Services{" "}
+              Solutions{" "}
               <ChevronDown
                 aria-hidden="true"
                 className={`w-4 h-4 transition-transform duration-200 ${desktopMenu === "services" ? "rotate-180" : ""}`}
@@ -148,7 +149,7 @@ export default function Navbar() {
               id="services-dropdown"
               role="menu"
               aria-labelledby="services-menu-trigger"
-              className={`${dropdownPanel} w-60 ${
+              className={`${dropdownPanel} w-64 ${
                 desktopMenu === "services"
                   ? "opacity-100 visible translate-y-0 pointer-events-auto"
                   : "opacity-0 invisible translate-y-2 pointer-events-none"
@@ -172,7 +173,7 @@ export default function Navbar() {
 
           <Link
             href="/pricing"
-            className={`hover:text-brand-600 dark:hover:text-brand-400 transition-colors ${linkFocus} rounded px-2 py-1 ${
+            className={`hover:text-brand-600 dark:hover:text-brand-400 transition-colors whitespace-nowrap ${linkFocus} rounded px-2 py-1 ${
               pathname === "/pricing" ? activeText : ""
             }`}
           >
@@ -181,7 +182,7 @@ export default function Navbar() {
 
           <Link
             href="/#how-it-works"
-            className={`hover:text-brand-600 dark:hover:text-brand-400 transition-colors ${linkFocus} rounded px-2 py-1`}
+            className={`hover:text-brand-600 dark:hover:text-brand-400 transition-colors whitespace-nowrap ${linkFocus} rounded px-2 py-1`}
           >
             How it Works
           </Link>
@@ -199,7 +200,7 @@ export default function Navbar() {
               aria-expanded={desktopMenu === "company"}
               aria-haspopup="true"
               aria-controls="company-dropdown"
-              className={`flex items-center gap-1 hover:text-brand-600 dark:hover:text-brand-400 transition-colors py-2 ${linkFocus} rounded px-1 ${
+              className={`flex items-center gap-1 hover:text-brand-600 dark:hover:text-brand-400 transition-colors py-2 whitespace-nowrap ${linkFocus} rounded px-1 ${
                 isCompanyActive ? activeText : ""
               }`}
             >
@@ -239,7 +240,7 @@ export default function Navbar() {
             href="https://app.pyrexxai.com"
             target="_blank"
             rel="noopener noreferrer"
-            className={`hover:text-brand-600 dark:hover:text-brand-400 transition-colors ${linkFocus} rounded px-2 py-1`}
+            className={`hover:text-brand-600 dark:hover:text-brand-400 transition-colors whitespace-nowrap ${linkFocus} rounded px-2 py-1`}
           >
             Client Login
           </a>
@@ -259,14 +260,14 @@ export default function Navbar() {
 
           <a
             href="https://app.pyrexxai.com/signup"
-            className={`hidden xl:inline-flex items-center text-gray-700 dark:text-gray-200 px-4 py-2 rounded-full text-sm font-semibold hover:bg-gray-100 dark:hover:bg-gray-800 transition-colors ${linkFocus}`}
+            className={`hidden lg:inline-flex items-center text-gray-700 dark:text-gray-200 px-3.5 py-2 rounded-full text-sm font-semibold hover:bg-gray-100 dark:hover:bg-gray-800 transition-colors whitespace-nowrap ${linkFocus}`}
           >
             Get Started
           </a>
 
           <Link
             href={CAL_LINK}
-            className={`hidden lg:inline-flex items-center bg-brand-600 hover:bg-brand-700 text-white px-5 py-2 rounded-full text-sm font-semibold transition-all shadow-[0_8px_18px_-8px_rgba(124,58,237,0.67)] hover:-translate-y-0.5 ${linkFocus}`}
+            className={`hidden lg:inline-flex items-center bg-brand-600 hover:bg-brand-700 text-white px-4 xl:px-5 py-2 rounded-full text-sm font-semibold transition-all shadow-[0_8px_18px_-8px_rgba(124,58,237,0.67)] hover:-translate-y-0.5 whitespace-nowrap ${linkFocus}`}
           >
             Book a Demo
           </Link>
@@ -296,7 +297,7 @@ export default function Navbar() {
             onClick={() => setMobileServicesOpen(!mobileServicesOpen)}
             className="flex items-center justify-between w-full text-gray-900 dark:text-white text-base font-semibold py-1"
           >
-            Services{" "}
+            Solutions{" "}
             <ChevronDown
               aria-hidden="true"
               className={`w-5 h-5 transition-transform duration-200 ${mobileServicesOpen ? "rotate-180" : ""}`}
