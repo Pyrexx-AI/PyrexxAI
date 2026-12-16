@@ -1,6 +1,7 @@
 import { NextResponse } from "next/server";
 
 export const runtime = "edge";
+export const dynamic = "force-dynamic";
 
 interface SlotResponse {
   date: string;
@@ -23,10 +24,11 @@ export async function GET(req: Request) {
           `https://api.cal.com/v2/slots/available?eventTypeId=${eventTypeId}&startTime=${dateParam}T00:00:00Z&endTime=${dateParam}T23:59:59Z`,
           {
             headers: {
-              Authorization: `Bearer ${calApiKey}`,
+              Authorization: `Bearer ${calApiKey.trim()}`,
               "cal-api-version": "2024-08-13",
             },
             cache: "no-store",
+            signal: AbortSignal.timeout(6000),
           }
         );
 
@@ -40,7 +42,7 @@ export async function GET(req: Request) {
       }
     }
 
-    // Dynamic Default Schedule (9:00 AM - 4:30 PM EST)
+    // Dynamic Default Schedule (9:00 AM - 4:30 PM EST), UTC-noon safe across server timezones
     const baseHours = ["09:00", "10:30", "11:30", "13:00", "14:30", "15:30", "16:30"];
     const dayOfWeek = new Date(`${dateParam}T12:00:00Z`).getUTCDay();
     const availableSlots = dayOfWeek === 0 || dayOfWeek === 6 ? [] : baseHours;
@@ -49,7 +51,7 @@ export async function GET(req: Request) {
       date: dateParam,
       slots: availableSlots,
     } as SlotResponse);
-  } catch (error) {
+  } catch {
     return NextResponse.json({ date: "", slots: [] }, { status: 500 });
   }
 }

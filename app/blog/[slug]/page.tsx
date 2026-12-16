@@ -135,7 +135,7 @@ export default async function BlogArticlePage({ params }: Props) {
             <span className="eyebrow">Hear Pyrexx AI Live</span>
             <h3>Test an emotionally intelligent AI receptionist built for your specialty</h3>
             <p>
-              Stop losing 38% of patient calls to voicemail. Live in 14 business days—$1,000 setup + $1,000/mo Overflow or $1,500/mo Full-Time, with free Database Reactivation.
+              Stop losing 38% of patient calls to voicemail. Live in 14 business days&mdash;$1,000 setup + $1,000/mo Overflow or $1,500/mo Full-Time, with free Database Reactivation.
             </p>
           </div>
           <div style={{ display: "grid", gap: 8 }}>
@@ -158,6 +158,7 @@ export default async function BlogArticlePage({ params }: Props) {
           </p>
           <TownCrierForm />
         </div>
+      </Section>
 
       <CtaBand />
     </>

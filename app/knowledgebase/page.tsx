@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { Code2, FileText, ShieldCheck } from "lucide-react";
+import { CheckCircle2, Code2, FileText, Plus, ShieldCheck } from "lucide-react";
 import type { Metadata } from "next";
 import CtaBand from "@/components/ui/CtaBand";
 import IconTile from "@/components/ui/IconTile";
@@ -113,10 +113,24 @@ export default async function KnowledgeBasePage() {
               HIPAA &amp; Data Protection Architecture
             </h2>
             <ul className="check-list">
-              <li>Business Associate Agreement (BAA) executed before launch</li>
-              <li>Encryption: {kb.compliance.encryptionInTransit} in transit, {kb.compliance.encryptionAtRest} at rest</li>
-              <li>Zero PHI used to train public AI foundation models</li>
-              <li>{kb.compliance.emergencyAnd988Guardrails}</li>
+              <li>
+                <CheckCircle2 className="icon" aria-hidden="true" />
+                <span>Business Associate Agreement (BAA) executed before launch</span>
+              </li>
+              <li>
+                <CheckCircle2 className="icon" aria-hidden="true" />
+                <span>
+                  Encryption: {kb.compliance.encryptionInTransit} in transit, {kb.compliance.encryptionAtRest} at rest
+                </span>
+              </li>
+              <li>
+                <CheckCircle2 className="icon" aria-hidden="true" />
+                <span>Zero PHI used to train public AI foundation models</span>
+              </li>
+              <li>
+                <CheckCircle2 className="icon" aria-hidden="true" />
+                <span>{kb.compliance.emergencyAnd988Guardrails}</span>
+              </li>
             </ul>
           </article>
 
@@ -149,6 +163,7 @@ export default async function KnowledgeBasePage() {
             <ul className="check-list">
               {kb.specialties.map((s) => (
                 <li key={s.slug}>
+                  <CheckCircle2 className="icon" aria-hidden="true" />
                   <Link href={`/clinics/${s.slug}`} className="link-btn">
                     {s.name}
                   </Link>
@@ -165,6 +180,7 @@ export default async function KnowledgeBasePage() {
             <ul className="check-list">
               {kb.integrations.map((i) => (
                 <li key={i.slug}>
+                  <CheckCircle2 className="icon" aria-hidden="true" />
                   <Link href={`/integrations/${i.slug}`} className="link-btn">
                     {i.emrName}
                   </Link>
@@ -182,8 +198,11 @@ export default async function KnowledgeBasePage() {
         <SectionHead id="kb-faqs" eyebrow="Reference FAQ" title="Verified Questions & Answers" center={false} />
         <div className="faq">
           {kb.faqs.map((f) => (
-            <details key={f.question} open>
-              <summary>{f.question}</summary>
+            <details key={f.question}>
+              <summary>
+                {f.question}
+                <Plus className="icon" aria-hidden="true" />
+              </summary>
               <p>{f.answer}</p>
             </details>
           ))}

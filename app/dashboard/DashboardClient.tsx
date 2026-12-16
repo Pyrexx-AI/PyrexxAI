@@ -255,7 +255,7 @@ export default function DashboardClient() {
           <span>
             <b>Pyrexx AI Client Portal Mirror (Interactive Sample Data)</b>
             <span>
-              Mirrors your live dashboard at app.pyrexxai.com—real pickup rates, Retell call summaries, analytics, and EMR sync settings.
+              Mirrors your live dashboard at app.pyrexxai.com&mdash;real pickup rates, Retell call summaries, analytics, and EMR sync settings.
             </span>
           </span>
         </p>
@@ -273,7 +273,7 @@ export default function DashboardClient() {
       <div className="card" style={{ padding: "12px 18px", marginBottom: 16, display: "flex", flexWrap: "wrap", alignItems: "center", justifyContent: "space-between", gap: 12 }}>
         <div style={{ display: "flex", alignItems: "center", gap: 10 }}>
           <span className="tag tag--ok">
-            <i className="live-dot" style={{ width: 8, height: 8 }} aria-hidden="true" /> Radiance MedSpa &amp; Wellness · Sample Workspace
+            <i className="live-dot" style={{ width: 8, height: 8 }} aria-hidden="true" /> Radiance MedSpa &amp; Wellness &middot; Sample Workspace
           </span>
         </div>
         <div style={{ display: "flex", gap: 6, flexWrap: "wrap" }} role="tablist" aria-label="Client dashboard preview tabs">
@@ -328,7 +328,7 @@ export default function DashboardClient() {
                   >
                     <div>
                       <b style={{ display: "block", fontSize: 13.5 }}>{m.name}</b>
-                      <span style={{ fontSize: 12 }}>{m.type} · {m.time}</span>
+                      <span style={{ fontSize: 12 }}>{m.type} &middot; {m.time}</span>
                     </div>
                     <ChevronRight className="icon" style={{ width: 15, height: 15, color: "var(--muted)" }} aria-hidden="true" />
                   </button>
@@ -352,7 +352,7 @@ export default function DashboardClient() {
                   >
                     <div>
                       <b style={{ display: "block", fontSize: 13.5 }}>{m.name}</b>
-                      <span style={{ fontSize: 12 }}>{m.type} · {m.bookedAt}</span>
+                      <span style={{ fontSize: 12 }}>{m.type} &middot; {m.bookedAt}</span>
                     </div>
                     <ChevronRight className="icon" style={{ width: 15, height: 15, color: "var(--muted)" }} aria-hidden="true" />
                   </button>
@@ -398,7 +398,7 @@ export default function DashboardClient() {
                 >
                   <div>
                     <b style={{ display: "block", fontSize: 13.5 }}>{m.name}</b>
-                    <span style={{ fontSize: 12 }}>{m.type} · {m.time}</span>
+                    <span style={{ fontSize: 12 }}>{m.type} &middot; {m.time}</span>
                   </div>
                   <ChevronRight className="icon" style={{ width: 15, height: 15, color: "var(--muted)" }} aria-hidden="true" />
                 </button>
@@ -519,7 +519,7 @@ export default function DashboardClient() {
                 <span className="tag tag--ok"><CheckCircle2 style={{ width: 12, height: 12 }} /> Active</span>
               </div>
               <div className="row-line"><span>Plan</span><b>Full-Time AI Receptionist ($1,500/mo)</b></div>
-              <div className="row-line"><span>Initial EMR Setup</span><b>$1,000 Paid · Live in 14 Business Days</b></div>
+              <div className="row-line"><span>Initial EMR Setup</span><b>$1,000 Paid &middot; Live in 14 Business Days</b></div>
               <div className="row-line"><span>Included Add-On</span><b style={{ color: "var(--green-ink)" }}>Free Database Reactivation</b></div>
             </div>
 

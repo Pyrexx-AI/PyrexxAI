@@ -20,6 +20,62 @@ export const ELEVENLABS_WORKLET_PATHS:
   fs.writeFileSync(manifestFile, content, "utf8");
 }
 
+function findPackageRoot(startPath, expectedName) {
+  let dir = fs.statSync(startPath).isDirectory() ? startPath : path.dirname(startPath);
+  while (true) {
+    const pkgPath = path.join(dir, "package.json");
+    if (fs.existsSync(pkgPath)) {
+      try {
+        const pkg = JSON.parse(fs.readFileSync(pkgPath, "utf8"));
+        if (!expectedName || pkg.name === expectedName) {
+          return { dir, pkg };
+        }
+      } catch {
+        /* continue walking up */
+      }
+    }
+    const parent = path.dirname(dir);
+    if (parent === dir) return null;
+    dir = parent;
+  }
+}
+
+function resolveClientPackage() {
+  const candidates = [];
+
+  try {
+    const reactEntry = rootRequire.resolve("@elevenlabs/react");
+    const reactFound = findPackageRoot(reactEntry, "@elevenlabs/react");
+    if (reactFound) {
+      candidates.push(path.join(reactFound.dir, "node_modules", "@elevenlabs", "client"));
+      try {
+        const reactRequire = createRequire(path.join(reactFound.dir, "package.json"));
+        const clientEntry = reactRequire.resolve("@elevenlabs/client");
+        const clientFound = findPackageRoot(clientEntry, "@elevenlabs/client");
+        if (clientFound) return clientFound;
+      } catch {
+        /* fall back to directory probe */
+      }
+    }
+  } catch {
+    /* fall back to root node_modules probe */
+  }
+
+  candidates.push(path.resolve(process.cwd(), "node_modules", "@elevenlabs", "client"));
+
+  for (const dir of candidates) {
+    const pkgPath = path.join(dir, "package.json");
+    if (fs.existsSync(pkgPath)) {
+      try {
+        return { dir, pkg: JSON.parse(fs.readFileSync(pkgPath, "utf8")) };
+      } catch {
+        /* ignore */
+      }
+    }
+  }
+  return null;
+}
+
 function findWorkletFile(candidateDirs, candidateNames) {
   for (const dir of candidateDirs) {
     if (!fs.existsSync(dir)) continue;
@@ -32,16 +88,20 @@ function findWorkletFile(candidateDirs, candidateNames) {
 }
 
 try {
-  const reactPkgPath = rootRequire.resolve("@elevenlabs/react/package.json");
-  const reactRequire = createRequire(reactPkgPath);
-  const clientPkgPath = reactRequire.resolve("@elevenlabs/client/package.json");
-  const clientPkg = JSON.parse(fs.readFileSync(clientPkgPath, "utf8"));
-  const clientDir = path.dirname(clientPkgPath);
+  const clientFound = resolveClientPackage();
+  if (!clientFound) {
+    console.warn("[ElevenLabs Worklets] @elevenlabs/client not resolved; using default blob worklets.");
+    writeManifest(null);
+    process.exit(0);
+  }
+
+  const { dir: clientDir, pkg: clientPkg } = clientFound;
   const version = String(clientPkg.version || Date.now());
 
   const candidateDirs = [
     path.join(clientDir, "worklets"),
     path.join(clientDir, "dist", "worklets"),
+    path.join(clientDir, "dist"),
   ];
 
   const rawSrc = findWorkletFile(candidateDirs, [

@@ -195,6 +195,22 @@ export async function saveStep1Capture(email: string): Promise<{
         return { resumeToken, alreadySent: false, matchedDemoSlug: "luxe-medspa" };
       }
 
+      if (error.code === "42703") {
+        const retry = await supabase.from("newsletter_subscribers").upsert(
+          {
+            email: cleanEmail,
+            resume_token: resumeToken,
+            kit_dispatched: false,
+            recovery_sent: existing?.recoverySent ?? false,
+            captured_at: existing?.capturedAt || nowIso,
+          },
+          { onConflict: "email" }
+        );
+        if (!retry.error) {
+          return { resumeToken, alreadySent: false, matchedDemoSlug: "luxe-medspa" };
+        }
+      }
+
       if (!isMissingTableError(error) && error.code !== "42703") {
         console.warn("[TownCrier Step1 Warning]:", error.message);
       }
@@ -287,6 +303,23 @@ export async function completeStep2Subscriber(params: {
     );
 
     if (!error) return;
+
+    if (error.code === "42703") {
+      const retry = await supabase.from("newsletter_subscribers").upsert(
+        {
+          email: cleanEmail,
+          name: params.name,
+          clinic_name: params.clinicName,
+          specialty: params.specialty,
+          phone: params.phone || null,
+          phone_consent: params.phoneConsent,
+          resume_token: params.resumeToken,
+          kit_dispatched: true,
+        },
+        { onConflict: "email" }
+      );
+      if (!retry.error) return;
+    }
 
     const { data: existingLead } = await supabase
       .from("leads")
@@ -408,10 +441,17 @@ export async function markRecoveryDispatched(item: {
 
   try {
     if (item.sourceTable === "newsletter_subscribers") {
-      await supabase
+      const { error } = await supabase
         .from("newsletter_subscribers")
         .update({ recovery_sent: true, recovery_sent_at: nowIso, updated_at: nowIso })
         .eq("email", item.email);
+
+      if (error?.code === "42703") {
+        await supabase
+          .from("newsletter_subscribers")
+          .update({ recovery_sent: true })
+          .eq("email", item.email);
+      }
     } else if (item.id) {
       const { data: row } = await supabase.from("leads").select("metadata").eq("id", item.id).maybeSingle();
       await supabase

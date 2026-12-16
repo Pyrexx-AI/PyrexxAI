@@ -59,7 +59,7 @@ function generateProspectAutoresponderHtml(payload: FormSubmissionPayload): stri
           </div>
 
           <p style="font-size: 15px; line-height: 1.6; color: #4B5563; margin: 0 0 28px 0;">
-            Need immediate deployment or want to hear how your practice's voice agent sounds live? You can secure your 15-minute technical discovery session below:
+            Need immediate deployment or want to hear how your practice&apos;s voice agent sounds live? You can secure your 15-minute technical discovery session below:
           </p>
 
           <div style="text-align: center; margin-bottom: 28px;">
@@ -70,7 +70,7 @@ function generateProspectAutoresponderHtml(payload: FormSubmissionPayload): stri
 
           <hr style="border: none; border-top: 1px solid #E5E7EB; margin: 24px 0;" />
           <p style="font-size: 12px; color: #9CA3AF; margin: 0;">
-            Pyrexx AI · HIPAA Compliant Clinical Voice Infrastructure<br />
+            Pyrexx AI &middot; HIPAA Compliant Clinical Voice Infrastructure<br />
             Have questions? Reply directly to this email or contact us at <a href="mailto:hello@pyrexxai.com" style="color: #2563EB;">hello@pyrexxai.com</a>.
           </p>
         </div>
@@ -180,7 +180,9 @@ export async function submitContactForm(_prevState: unknown, formData: FormData)
         try {
           internalHtml = await render(React.createElement(ContactTemplate, payload));
         } catch {
-          internalHtml = `<p>Lead from <b>${escapeHtml(clinic)}</b> (${escapeHtml(name)} - ${escapeHtml(email)})</p><p>${escapeHtml(message)}</p>`;
+          const softwareLabel =
+            hasCallSoftware === "yes" ? callSoftwareName || "Yes (Unspecified)" : "None";
+          internalHtml = `<p>Lead from <b>${escapeHtml(clinic)}</b> (${escapeHtml(name)} - ${escapeHtml(email)})<br/>Call Software: ${escapeHtml(softwareLabel)}</p><p>${escapeHtml(message)}</p>`;
         }
 
         const internalRes = await resend.emails.send({

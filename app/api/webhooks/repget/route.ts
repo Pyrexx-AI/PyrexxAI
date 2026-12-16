@@ -267,15 +267,12 @@ export async function POST(req: Request) {
     return NextResponse.json({ error: "Failed to persist blog post" }, { status: 500 });
   }
 
-  // Revalidate static pages ONLY for published articles — prevents Next.js from trying
-  // to pre-render an un-published draft into the static ISR cache.
   if (status === "published") {
     revalidatePath("/blog");
     revalidatePath(`/blog/${slug}`);
     revalidatePath("/sitemap.xml");
   }
 
-  const secret = process.env.REPGET_WEBHOOK_SECRET || "";
   const previewToken = deriveBlogPreviewToken(slug);
   const previewUrl =
     status === "draft" && previewToken
