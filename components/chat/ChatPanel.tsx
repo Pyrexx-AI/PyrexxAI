@@ -98,7 +98,14 @@ export default function ChatPanel({
   useEffect(() => {
     try {
       const saved = sessionStorage.getItem(STORAGE_KEY);
-      if (saved) setMessages(JSON.parse(saved) as Message[]);
+      if (saved) {
+        const parsed = (JSON.parse(saved) as Message[]).filter(
+          (m) => typeof m?.content === "string" && m.content.trim().length > 0
+        );
+        if (parsed.length > 0) {
+          setMessages(parsed);
+        }
+      }
     } catch {
       /* ignore */
     }
@@ -106,20 +113,30 @@ export default function ChatPanel({
 
   useEffect(() => {
     try {
-      sessionStorage.setItem(STORAGE_KEY, JSON.stringify(messages.slice(-30)));
+      const persistable = messages
+        .filter((m) => m.content.trim().length > 0)
+        .slice(-30);
+      sessionStorage.setItem(STORAGE_KEY, JSON.stringify(persistable));
     } catch {
       /* ignore */
     }
     logRef.current?.scrollTo({ top: logRef.current.scrollHeight });
   }, [messages, loading]);
 
+  const activateVoice = useCallback(() => {
+    abortRef.current?.abort();
+    setLoading(false);
+    setMessages((prev) => prev.filter((m) => m.content.trim().length > 0));
+    setSupportMode(false);
+    setVoiceActive(true);
+  }, []);
+
   useEffect(() => {
     if (voiceTriggerNonce > lastVoiceNonceRef.current) {
       lastVoiceNonceRef.current = voiceTriggerNonce;
-      setSupportMode(false);
-      setVoiceActive(true);
+      activateVoice();
     }
-  }, [voiceTriggerNonce]);
+  }, [voiceTriggerNonce, activateVoice]);
 
   useEffect(() => {
     if (!open) {
@@ -145,14 +162,15 @@ export default function ChatPanel({
 
       const userMsg: Message = { id: crypto.randomUUID(), role: "user", content };
       const aiId = crypto.randomUUID();
-      const history = [...messages, userMsg];
+      const history = [...messages.filter((m) => m.content.trim().length > 0), userMsg];
       setMessages([...history, { id: aiId, role: "ai", content: "" }]);
       setInput("");
       setLoading(true);
 
       const controller = new AbortController();
       abortRef.current = controller;
-      const patch = (c: string) => setMessages((prev) => prev.map((m) => (m.id === aiId ? { ...m, content: c } : m)));
+      const patch = (c: string) =>
+        setMessages((prev) => prev.map((m) => (m.id === aiId ? { ...m, content: c } : m)));
 
       try {
         const res = await fetch("/api/chat", {
@@ -164,7 +182,7 @@ export default function ChatPanel({
 
         if (!res.ok || !res.body) {
           const err = await res.json().catch(() => ({ content: null }));
-          patch(err.content || FALLBACK);
+          patch(err?.content || FALLBACK);
           return;
         }
 
@@ -188,10 +206,13 @@ export default function ChatPanel({
   );
 
   const appendTranscript = useCallback((role: "user" | "ai", text: string) => {
-    setMessages((prev) => [...prev, { id: crypto.randomUUID(), role, content: text }]);
+    const clean = text.trim();
+    if (!clean) return;
+    setMessages((prev) => [...prev, { id: crypto.randomUUID(), role, content: clean }]);
   }, []);
 
   const compressedChatContext = messages
+    .filter((m) => m.content.trim().length > 0)
     .slice(-6)
     .map((m) => `${m.role === "user" ? "Visitor" : "Pyrexx AI"}: ${m.content}`)
     .join(" | ");
@@ -212,9 +233,9 @@ export default function ChatPanel({
           source: "pyrexxai.com/chat-widget",
         }),
       });
-      const json = await res.json();
+      const json = await res.json().catch(() => null);
       if (!res.ok) {
-        setSupStatus(json.error || "Failed to send support ticket.");
+        setSupStatus(json?.error || "Failed to send support ticket.");
       } else {
         setMessages((prev) => [
           ...prev,
@@ -259,7 +280,16 @@ export default function ChatPanel({
             }}
             aria-label="Escalate to customer support"
             title="Contact support@pyrexxai.com"
-            style={{ width: "auto", padding: "0 10px", borderRadius: 99, fontSize: 11.5, fontWeight: 600, gap: 5, display: "inline-flex", alignItems: "center" }}
+            style={{
+              width: "auto",
+              padding: "0 10px",
+              borderRadius: 99,
+              fontSize: 11.5,
+              fontWeight: 600,
+              gap: 5,
+              display: "inline-flex",
+              alignItems: "center",
+            }}
           >
             <LifeBuoy className="icon" style={{ width: 14, height: 14 }} aria-hidden="true" />
             {supportMode ? "Back to Chat" : "Support"}
@@ -293,9 +323,20 @@ export default function ChatPanel({
           </label>
           <label>
             Issue / Support Question *
-            <textarea required rows={3} value={supMsg} onChange={(e) => setSupMsg(e.target.value)} placeholder="Describe how our team can help..." style={{ minHeight: 80 }} />
+            <textarea
+              required
+              rows={3}
+              value={supMsg}
+              onChange={(e) => setSupMsg(e.target.value)}
+              placeholder="Describe how our team can help..."
+              style={{ minHeight: 80 }}
+            />
           </label>
-          {supStatus && <p className="form-status form-status--error" role="alert">{supStatus}</p>}
+          {supStatus && (
+            <p className="form-status form-status--error" role="alert">
+              {supStatus}
+            </p>
+          )}
           <button type="submit" className="btn btn--primary btn--block" disabled={supSending}>
             {supSending ? "Sending to support@pyrexxai.com..." : "Send to Support"}
           </button>
@@ -357,7 +398,7 @@ export default function ChatPanel({
               <button
                 type="button"
                 className="chat__mic-btn"
-                onClick={() => setVoiceActive(true)}
+                onClick={activateVoice}
                 aria-label="Speak with AI by voice"
                 title="Start live voice conversation"
               >

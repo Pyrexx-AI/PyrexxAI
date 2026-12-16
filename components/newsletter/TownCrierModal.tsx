@@ -133,15 +133,16 @@ export default function TownCrierModal() {
 
         <div style={{ display: "flex", alignItems: "center", gap: 8, marginBottom: 10 }}>
           <span className="tag">
-            <Sparkles style={{ width: 12, height: 12 }} aria-hidden="true" /> Free 2026 Clinic Kit
+            <Sparkles style={{ width: 12, height: 12 }} aria-hidden="true" /> Free 5-Min Tool &middot; Private Practice Clinics
           </span>
         </div>
 
         <h2 id="tc-modal-title" style={{ fontSize: "clamp(20px, 3vw, 25px)", marginBottom: 8, paddingRight: 32 }}>
-          Stop Losing $5,500+/mo to <span className="text-gradient">Unanswered Calls.</span>
+          Turn Price-Shoppers &amp; Missed Rings Into{" "}
+          <span className="text-gradient">Booked Patients Today.</span>
         </h2>
         <p style={{ fontSize: 13.5, color: "var(--muted)", marginBottom: 18 }}>
-          Grab <strong>The 2026 Private Practice Call-Capture &amp; Script Kit</strong> (5 price-shopper scripts, after-hours ROI math &amp; 7-point HIPAA checklist) + weekly 3-minute briefs from <em>The Open Line</em>.
+          Download <strong>The Clinic Owner&apos;s 5-Minute Call-Capture Vault</strong> &mdash; 6 word-for-word front-desk scripts, a 2-minute call-leak scorecard, and our 7-point HIPAA phone audit + weekly 2-minute briefs.
         </p>
 
         <TownCrierForm

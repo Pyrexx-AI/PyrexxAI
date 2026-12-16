@@ -1,6 +1,6 @@
 "use client";
 
-import { useState } from "react";
+import { useId, useState } from "react";
 import Link from "next/link";
 import {
   Activity,
@@ -199,6 +199,8 @@ function SvgDonut({
   subtitle: string;
   percentage: number;
 }) {
+  const rawId = useId();
+  const gradId = `pxGrad-${rawId.replace(/:/g, "")}`;
   const r = 34;
   const circ = 2 * Math.PI * r;
   const pct = Math.min(100, Math.max(0, percentage));
@@ -217,14 +219,14 @@ function SvgDonut({
             cy="44"
             r={r}
             fill="none"
-            stroke="url(#pxGrad)"
+            stroke={`url(#${gradId})`}
             strokeWidth="8"
             strokeLinecap="round"
             strokeDasharray={circ}
             strokeDashoffset={offset}
           />
           <defs>
-            <linearGradient id="pxGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+            <linearGradient id={gradId} x1="0%" y1="0%" x2="100%" y2="100%">
               <stop offset="0%" stopColor="var(--brand)" />
               <stop offset="100%" stopColor="var(--violet)" />
             </linearGradient>
@@ -303,9 +305,9 @@ export default function DashboardClient() {
         <div className="split" style={{ gridTemplateColumns: "minmax(0, 1.55fr) minmax(0, 1fr)" }}>
           <div className="stack">
             <div className="grid grid--3">
-              <SvgDonut title="Pickup Rate" value={`${data.pickupPct}%`} percentage={data.pickupPct} subtitle="+1.4% vs last wk" />
-              <SvgDonut title="Conversion" value={data.conversion} percentage={data.conversionPct} subtitle="+3.1% vs last wk" />
-              <SvgDonut title="Total Calls" value={data.totalCalls} percentage={100} subtitle={`${data.totalCalls} this week`} />
+              <SvgDonut title="Pickup Rate" value={`${data.pickupPct}%`} percentage={data.pickupPct} subtitle={`+1.4% (${range})`} />
+              <SvgDonut title="Conversion" value={data.conversion} percentage={data.conversionPct} subtitle={`+3.1% (${range})`} />
+              <SvgDonut title="Total Calls" value={data.totalCalls} percentage={100} subtitle={`${data.totalCalls} in ${range}`} />
             </div>
 
             <div className="grid grid--2">

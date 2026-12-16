@@ -9,7 +9,7 @@ import { SITE } from "@/lib/site";
 
 export const metadata: Metadata = buildMetadata({
   title: "Careers",
-  description: "Join the team at PyrexxAI and help us build the future of voice AI for healthcare.",
+  description: "Join the team at Pyrexx AI and help us build the future of voice AI for healthcare.",
   path: "/careers",
 });
 
@@ -32,11 +32,11 @@ export default function CareersPage() {
       <PageHeader
         trail={[{ name: "Careers", path: "/careers" }]}
         eyebrow="Careers"
-        title={<>Join the <span className="text-gradient">PyrexxAI</span> Team</>}
+        title={<>Join the <span className="text-gradient">Pyrexx AI</span> Team</>}
         actions={
           <>
             <a href="#roles" className="btn btn--primary">View open roles</a>
-            <Link href="/about" className="btn btn--ghost">About PyrexxAI</Link>
+            <Link href="/about" className="btn btn--ghost">About Pyrexx AI</Link>
           </>
         }
       >

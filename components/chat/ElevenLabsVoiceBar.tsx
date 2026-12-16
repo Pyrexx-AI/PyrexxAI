@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useState } from "react";
 import {
   ConversationProvider,
   useConversationControls,
@@ -48,16 +48,16 @@ function VoiceBarInner({
   const { isMuted, setMuted } = useConversationInput();
 
   const [secondsLeft, setSecondsLeft] = useState(120);
-  const startedRef = useRef(false);
 
   useEffect(() => {
-    if (startedRef.current) return;
-    startedRef.current = true;
     let active = true;
+    const controller = new AbortController();
 
     async function bootVoice() {
       try {
-        await navigator.mediaDevices.getUserMedia({ audio: true });
+        const micStream = await navigator.mediaDevices.getUserMedia({ audio: true });
+        micStream.getTracks().forEach((track) => track.stop());
+        if (!active) return;
 
         const res = await fetch("/api/voice/signed-url", {
           method: "POST",
@@ -66,10 +66,11 @@ function VoiceBarInner({
             mode: "concierge",
             chatContext,
           }),
+          signal: controller.signal,
         });
-        const json = await res.json();
-        if (!res.ok || !json.signedUrl) {
-          throw new Error(json.error || "Voice channel unavailable.");
+        const json = await res.json().catch(() => null);
+        if (!res.ok || !json?.signedUrl) {
+          throw new Error(json?.error || "Voice channel unavailable.");
         }
 
         if (!active) return;
@@ -84,6 +85,7 @@ function VoiceBarInner({
 
         await startSession(sessionOptions as Parameters<typeof startSession>[0]);
       } catch (err) {
+        if ((err as Error)?.name === "AbortError") return;
         const msg =
           err instanceof Error && err.name === "NotAllowedError"
             ? "Microphone access was denied. Enable mic permissions in your browser or continue via text chat."
@@ -102,6 +104,7 @@ function VoiceBarInner({
 
     return () => {
       active = false;
+      controller.abort();
       safeEndSession(() => endSession());
     };
     // eslint-disable-next-line react-hooks/exhaustive-deps

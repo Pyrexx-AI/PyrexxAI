@@ -3,6 +3,7 @@ import { NextResponse } from "next/server";
 import { revalidatePath } from "next/cache";
 import { getSupabaseClient } from "@/lib/supabase";
 import { estimateReadingTime, sanitizeBlogHtml } from "@/lib/blog/sanitize";
+import { deriveBlogPreviewToken } from "@/lib/blog/preview-token";
 
 export const runtime = "nodejs";
 
@@ -275,9 +276,10 @@ export async function POST(req: Request) {
   }
 
   const secret = process.env.REPGET_WEBHOOK_SECRET || "";
+  const previewToken = deriveBlogPreviewToken(slug);
   const previewUrl =
-    status === "draft" && secret
-      ? `https://pyrexxai.com/api/blog/preview?slug=${encodeURIComponent(slug)}&secret=${encodeURIComponent(secret)}`
+    status === "draft" && previewToken
+      ? `https://pyrexxai.com/api/blog/preview?slug=${encodeURIComponent(slug)}&secret=${encodeURIComponent(previewToken)}`
       : `https://pyrexxai.com/blog/${slug}`;
 
   return NextResponse.json({

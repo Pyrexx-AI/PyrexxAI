@@ -11,9 +11,9 @@ import { BOOK_DEMO_HREF, SITE, absoluteUrl } from "@/lib/site";
 
 export const metadata: Metadata = buildMetadata({
   title: "Contact Us: Enterprise Voice AI Solutions",
-  ogTitle: "Contact Us | PyrexxAI Enterprise Solutions",
+  ogTitle: "Contact Us | Pyrexx AI Enterprise Solutions",
   description:
-    "Get in touch with PyrexxAI. Request an audit, ask about EMR integrations, or secure a custom AI voice receptionist for your clinic.",
+    "Get in touch with Pyrexx AI. Request an audit, ask about EMR integrations, or secure a custom AI voice receptionist for your clinic.",
   path: "/contact",
 });
 
@@ -30,7 +30,7 @@ export default function ContactPage() {
         data={{
           "@context": "https://schema.org",
           "@type": "ContactPage",
-          name: "Contact PyrexxAI",
+          name: "Contact Pyrexx AI",
           url: absoluteUrl("/contact"),
           mainEntity: { "@id": `${SITE.url}/#organization` },
         }}
@@ -59,7 +59,7 @@ export default function ContactPage() {
                 </Wrapper>
               );
             })}
-            <p className="lead" style={{ fontSize: 13 }}>Serving Medical Clinics &amp; MedSpas Nationwide (Delaware Incorporated)</p>
+            <p className="lead" style={{ fontSize: 13 }}>Serving Private Practice Healthcare &amp; Wellness Clinics Nationwide</p>
           </div>
           <div className="card" data-reveal>
             <ContactForm />

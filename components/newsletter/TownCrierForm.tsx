@@ -1,7 +1,9 @@
 "use client";
 
 import { useEffect, useState } from "react";
-import { ArrowRight, CheckCircle2, Loader2, Mail, Sparkles } from "lucide-react";
+import Link from "next/link";
+import { ArrowRight, CheckCircle2, Loader2, Mail, Mic, Sparkles } from "lucide-react";
+import { getSpecialtyVaultPreview } from "@/lib/newsletter/vault-content";
 
 const SPECIALTIES = [
   "MedSpa / Aesthetics",
@@ -43,6 +45,7 @@ export default function TownCrierForm({
   const [phone, setPhone] = useState("");
   const [phoneConsent, setPhoneConsent] = useState(false);
 
+  const [matchedDemoSlug, setMatchedDemoSlug] = useState<string>("luxe-medspa");
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState("");
 
@@ -63,13 +66,14 @@ export default function TownCrierForm({
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({ email }),
       });
-      const json = await res.json();
-      if (!res.ok) {
-        setError(json.error || "Please enter a valid work email.");
+      const json = await res.json().catch(() => null);
+      if (!res.ok || !json) {
+        setError(json?.error || "Please enter a valid work email.");
         return;
       }
 
       if (json.alreadySent) {
+        if (json.matchedDemoSlug) setMatchedDemoSlug(String(json.matchedDemoSlug));
         setStep(3);
         onSuccess?.();
         return;
@@ -103,11 +107,14 @@ export default function TownCrierForm({
           phoneConsent,
         }),
       });
-      const json = await res.json();
-      if (!res.ok) {
-        setError(json.error || "Could not complete your request.");
+      const json = await res.json().catch(() => null);
+      if (!res.ok || !json) {
+        setError(json?.error || "Could not complete your request.");
         return;
       }
+
+      const fallbackPreview = getSpecialtyVaultPreview(specialty);
+      setMatchedDemoSlug(String(json.matchedDemoSlug || fallbackPreview.demoSlug));
 
       try {
         localStorage.setItem("pyrexx_kit_unlocked", "1");
@@ -125,15 +132,48 @@ export default function TownCrierForm({
   }
 
   if (step === 3) {
+    const preview = getSpecialtyVaultPreview(specialty);
+    const demoSlug = matchedDemoSlug || preview.demoSlug;
+
     return (
-      <div className="success-state" role="status" style={{ padding: compact ? "12px 0" : "18px 0" }}>
-        <div className="icon-tile icon-tile--green">
-          <CheckCircle2 className="icon" aria-hidden="true" />
+      <div className="success-state" role="status" style={{ padding: compact ? "8px 0" : "12px 0", textAlign: "left" }}>
+        <div style={{ display: "flex", alignItems: "center", gap: 12, marginBottom: 12 }}>
+          <div className="icon-tile icon-tile--green" style={{ margin: 0, width: 40, height: 40 }}>
+            <CheckCircle2 className="icon" aria-hidden="true" />
+          </div>
+          <div>
+            <h3 style={{ margin: 0, fontSize: 17 }}>Your 5-Minute Call-Capture Vault Is On Its Way!</h3>
+            <p style={{ margin: 0, fontSize: 12.5 }}>
+              Sent to <strong>{email}</strong> (arrives in under 60 seconds).
+            </p>
+          </div>
         </div>
-        <h3>Your 2026 Call-Capture Kit is on the way!</h3>
-        <p>
-          Check <strong>{email}</strong> in the next 60 seconds for your scripts, missed-call math sheet, and HIPAA checklist — plus weekly briefs from <strong>The Open Line</strong>.
-        </p>
+
+        <div
+          style={{
+            padding: "12px 14px",
+            borderRadius: 12,
+            background: "var(--tint)",
+            borderLeft: "3px solid var(--brand)",
+            marginBottom: 14,
+            fontSize: 13,
+          }}
+        >
+          <span className="eyebrow" style={{ marginBottom: 4 }}>
+            Instant Preview · {preview.scriptTitle}
+          </span>
+          <p style={{ margin: 0, color: "var(--ink)", fontSize: 13 }}>{preview.scriptText}</p>
+        </div>
+
+        <div style={{ display: "grid", gap: 8 }}>
+          <Link href={`/demo/${demoSlug}`} className="btn btn--primary btn--block">
+            <Mic className="icon" style={{ width: 15, height: 15 }} aria-hidden="true" />
+            Hear {preview.label} AI Handle This Live &rarr;
+          </Link>
+          <Link href="/book-demo" className="btn btn--ghost btn--block">
+            Book Free 15-Min Missed-Call Audit
+          </Link>
+        </div>
       </div>
     );
   }
@@ -141,13 +181,13 @@ export default function TownCrierForm({
   if (step === 2) {
     return (
       <form className="form" onSubmit={submitStep2}>
-        <div style={{ display: "flex", alignItems: "center", justifyContent: "space-between", gap: 8 }}>
-          <span className="tag">Step 2 of 2 · Unlock Your Kit</span>
+        <div style={{ display: "flex", alignItems: "center", justifyContent: "space-between", gap: 8, flexWrap: "wrap" }}>
+          <span className="tag">Almost Done · Tailoring Your Scripts</span>
           <span style={{ fontSize: 12, color: "var(--muted)" }}>{email}</span>
         </div>
 
         <p style={{ margin: 0, fontSize: 13.5, color: "var(--muted)" }}>
-          Tell us where to tailor your scripts &amp; benchmarks and we&apos;ll send your Kit straight to your inbox:
+          Tell us your specialty so we send the exact price-shopper scripts, call-leak scorecard &amp; live AI voice preview to your inbox:
         </p>
 
         <div className="form__row form__row--2">
@@ -180,12 +220,14 @@ export default function TownCrierForm({
             Practice Specialty *
             <select value={specialty} onChange={(e) => setSpecialty(e.target.value)}>
               {SPECIALTIES.map((s) => (
-                <option key={s} value={s}>{s}</option>
+                <option key={s} value={s}>
+                  {s}
+                </option>
               ))}
             </select>
           </label>
           <label>
-            Phone Number <span style={{ fontWeight: 400, color: "var(--muted)" }}>(Optional)</span>
+            Mobile / Direct Line <span style={{ fontWeight: 400, color: "var(--muted)" }}>(Optional)</span>
             <input
               type="tel"
               value={phone}
@@ -221,22 +263,26 @@ export default function TownCrierForm({
               style={{ width: 16, height: 16, marginTop: 2, accentColor: "var(--brand)", flexShrink: 0 }}
             />
             <span>
-              Yes, Pyrexx AI may call or text me at this number regarding personalized AI receptionists, live demo walkthroughs, and special subscription offers.{" "}
-              <em>(Optional — consent is not required to receive the Kit.)</em>
+              Yes, Pyrexx AI may call or text me at this number regarding specialty AI receptionists, live demo walkthroughs, and special subscription offers.{" "}
+              <em>(Optional — consent is not required to receive the Vault.)</em>
             </span>
           </label>
         )}
 
-        {error && <p className="form-status form-status--error" role="alert">{error}</p>}
+        {error && (
+          <p className="form-status form-status--error" role="alert">
+            {error}
+          </p>
+        )}
 
         <button type="submit" className="btn btn--primary btn--lg btn--block" disabled={loading}>
           {loading ? (
             <>
-              <Loader2 className="icon" style={{ animation: "spin 1s linear infinite" }} aria-hidden="true" /> Sending Kit...
+              <Loader2 className="icon" style={{ animation: "spin 1s linear infinite" }} aria-hidden="true" /> Tailoring Vault...
             </>
           ) : (
             <>
-              <Sparkles className="icon" aria-hidden="true" /> Send My Free Kit Now &rarr;
+              <Sparkles className="icon" aria-hidden="true" /> Unlock &amp; Send My Specialty Vault &rarr;
             </>
           )}
         </button>
@@ -248,7 +294,7 @@ export default function TownCrierForm({
     <form className="form" onSubmit={submitStep1}>
       <div className="form__row" style={{ gridTemplateColumns: compact ? "1fr" : "1fr auto", alignItems: "end" }}>
         <label style={{ margin: 0 }}>
-          Work Email *
+          Clinic Work Email *
           <div style={{ position: "relative" }}>
             <Mail
               className="icon"
@@ -260,7 +306,7 @@ export default function TownCrierForm({
               required
               value={email}
               onChange={(e) => setEmail(e.target.value)}
-              placeholder="manager@yourclinic.com"
+              placeholder="owner@yourclinic.com"
               autoComplete="email"
               style={{ paddingLeft: 40 }}
             />
@@ -269,18 +315,22 @@ export default function TownCrierForm({
         <button type="submit" className="btn btn--primary btn--lg" disabled={loading} style={compact ? { width: "100%" } : undefined}>
           {loading ? (
             <>
-              <Loader2 className="icon" style={{ animation: "spin 1s linear infinite" }} aria-hidden="true" /> Saving...
+              <Loader2 className="icon" style={{ animation: "spin 1s linear infinite" }} aria-hidden="true" /> Preparing...
             </>
           ) : (
             <>
-              Continue to Unlock Kit <ArrowRight className="icon" aria-hidden="true" />
+              Send My Free Scripts <ArrowRight className="icon" aria-hidden="true" />
             </>
           )}
         </button>
       </div>
-      {error && <p className="form-status form-status--error" role="alert">{error}</p>}
+      {error && (
+        <p className="form-status form-status--error" role="alert">
+          {error}
+        </p>
+      )}
       <p style={{ margin: 0, fontSize: 12, color: "var(--muted)" }}>
-        Step 1 of 2 · Takes 15 seconds. Zero spam, 1-click unsubscribe anytime.
+        Takes 15 seconds &middot; Copy-paste scripts usable today &middot; 1-click unsubscribe anytime
       </p>
     </form>
   );

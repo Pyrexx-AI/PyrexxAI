@@ -43,7 +43,7 @@ export default function TermsOfServicePage() {
     <>
       <JsonLd data={webPageSchema({ name: "Terms of Service", description: DESCRIPTION, path: "/terms-of-service", dateModified: LEGAL_UPDATED })} />
       <PageHeader trail={[{ name: "Terms of Service", path: "/terms-of-service" }]} eyebrow="Legal" title="Terms of Service">
-        pyrexxai.com · Last Updated: November 23, 2026 | Effective: November 23, 2026
+        pyrexxai.com &middot; Last Updated: November 23, 2026 | Effective: November 23, 2026
       </PageHeader>
 
       <Section>
@@ -134,7 +134,9 @@ export default function TermsOfServicePage() {
             <p>Client agrees to indemnify and hold harmless Pyrexx AI from third-party claims arising from Client&apos;s clinical operations, failure to provide compliant call recording disclosures, or use outside the scope of the executed SOW.</p>
 
             <h2 id="s13">13. GOVERNING LAW &amp; ARBITRATION</h2>
-            <p>These Terms are governed by the laws of the State of Delaware. Any dispute not resolved through informal negotiations within 15 days shall be settled by binding arbitration administered by the American Arbitration Association (AAA) in New Castle County, Delaware.</p>
+            <p>
+              These Terms are governed by applicable United States federal law and the laws of the jurisdiction of Pyrexx AI&apos;s principal operating entity, without regard to conflict-of-law principles. Any dispute not resolved through good-faith informal negotiations within 15 days shall be settled by binding commercial arbitration administered by the American Arbitration Association (AAA), conducted remotely or at a mutually agreed United States venue.
+            </p>
 
             <h2 id="s14">14. THIRD-PARTY PLATFORMS</h2>
             <p>Pyrexx AI interfaces with third-party EMRs/PMS systems. We are not responsible for outages, rate limits, or schema changes made by third-party EMR software providers.</p>

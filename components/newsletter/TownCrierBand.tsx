@@ -3,7 +3,16 @@
 import { usePathname } from "next/navigation";
 import TownCrierForm from "@/components/newsletter/TownCrierForm";
 
-const HIDDEN_PREFIXES = ["/book-demo", "/contact", "/dashboard", "/demo", "/knowledgebase", "/privacy-policy", "/terms-of-service", "/blog"];
+const HIDDEN_PREFIXES = [
+  "/book-demo",
+  "/contact",
+  "/dashboard",
+  "/demo",
+  "/knowledgebase",
+  "/privacy-policy",
+  "/terms-of-service",
+  "/blog/",
+];
 
 export default function TownCrierBand() {
   const pathname = usePathname();
@@ -25,12 +34,13 @@ export default function TownCrierBand() {
           }}
         >
           <div>
-            <span className="eyebrow">The Open Line · Free Clinic Playbook</span>
+            <span className="eyebrow">Free Clinic Playbook &middot; For Owners &amp; Practice Managers</span>
             <h2 id="open-line-title" style={{ fontSize: "clamp(20px, 2.8vw, 28px)", marginBottom: 10 }}>
-              Stop Losing $5,500+/mo to <span className="text-gradient">Unanswered Calls.</span>
+              Recover 10+ Missed Patient Consults in 30 Days &mdash;{" "}
+              <span className="text-gradient">Without Hiring Staff.</span>
             </h2>
             <p style={{ color: "var(--muted)", fontSize: 14, margin: 0 }}>
-              Get <strong>The 2026 Private Practice Call-Capture &amp; Script Kit</strong> free — 5 word-for-word price-shopper scripts, our after-hours ROI math sheet, and a 7-point HIPAA phone checklist, plus one 3-minute Tuesday brief.
+              Grab <strong>The Clinic Owner&apos;s 5-Minute Call-Capture Vault</strong> (6 copy-paste scripts for price-shoppers &amp; PPO callers, a 2-minute missed-call leak scorecard, and our 7-point HIPAA phone audit) &mdash; plus <strong>The Open Line</strong>, one 2-minute Tuesday clinic growth brief.
             </p>
           </div>
           <div>

@@ -10,10 +10,10 @@ import { buildMetadata } from "@/lib/seo";
 import { BOOK_DEMO_HREF, SITE, absoluteUrl } from "@/lib/site";
 
 export const metadata: Metadata = buildMetadata({
-  title: "About Us: The Team Behind PyrexxAI",
-  ogTitle: "About Us | The Team Behind PyrexxAI",
+  title: "About Us: The Team Behind Pyrexx AI",
+  ogTitle: "About Us | The Team Behind Pyrexx AI",
   description:
-    "Learn why PyrexxAI was founded. We are a technical partner dedicated to bringing enterprise-grade voice AI and EMR integration to medical clinics.",
+    "Learn why Pyrexx AI was founded. We are a technical partner dedicated to bringing enterprise-grade voice AI and EMR integration to medical clinics.",
   path: "/about",
 });
 
@@ -48,7 +48,7 @@ export default function AboutPage() {
           </>
         }
       >
-        PyrexxAI was founded with a singular mission: to eliminate the operational bottlenecks that prevent medical practices from scaling. We believe that no patient seeking care should ever be sent to voicemail.
+        Pyrexx AI was founded with a singular mission: to eliminate the operational bottlenecks that prevent medical practices from scaling. We believe that no patient seeking care should ever be sent to voicemail.
       </PageHeader>
 
       <Section aria-labelledby="philosophy-title">
@@ -60,7 +60,7 @@ export default function AboutPage() {
               The healthcare industry has been historically underserved by modern technology. While other sectors adopted seamless automation, medical clinics were left with disjointed EMR systems, expensive after-hours answering services, and overwhelmed front-desk staff.
             </p>
             <p className="lead">
-              We built PyrexxAI not as a DIY software tool, but as a dedicated technical partner. When you partner with us, we map your exact clinical workflows, custom-train conversational language models on your procedures, and build secure, HIPAA-compliant API bridges directly into your scheduling software.
+              We built Pyrexx AI not as a DIY software tool, but as a dedicated technical partner. When you partner with us, we map your exact clinical workflows, custom-train conversational language models on your procedures, and build secure, HIPAA-compliant API bridges directly into your scheduling software.
             </p>
           </div>
           <div className="stack">
@@ -83,12 +83,12 @@ export default function AboutPage() {
             <p>{SITE.founderTitle}</p>
           </article>
           <article className="card span-2" data-reveal>
-            <h3 style={{ marginTop: 0 }}>PyrexxAI</h3>
-            <p>Serving Medical Clinics &amp; MedSpas Nationwide (Delaware Incorporated).</p>
+            <h3 style={{ marginTop: 0 }}>Pyrexx AI</h3>
+            <p>Serving Private Practice Healthcare &amp; Wellness Clinics Nationwide.</p>
             <ul className="check-list">
-              <li>AI voice receptionists for MedSpas, Dental Clinics, and Therapy Practices</li>
-              <li>Native EMR integrations: Jane App, Boulevard, Mindbody</li>
-              <li>HIPAA compliant by design, BAA provided</li>
+              <li>AI voice receptionists across 11 private practice healthcare &amp; wellness specialties</li>
+              <li>Native EMR &amp; PMS integrations: Jane App, Boulevard, Open Dental, Dentrix, SimplePractice, Mindbody, and more</li>
+              <li>HIPAA compliant by design, BAA executed prior to launch</li>
             </ul>
           </article>
         </div>

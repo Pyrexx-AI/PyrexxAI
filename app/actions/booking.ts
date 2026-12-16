@@ -17,10 +17,28 @@ export interface BookingPayload {
   roiSummary?: string;
 }
 
+const EMAIL_REGEX = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+
 const getResend = () => {
   const key = process.env.RESEND_API_KEY;
   return key ? new Resend(key.trim()) : null;
 };
+
+function toE164OrUndefined(rawPhone: string): string | undefined {
+  const trimmed = rawPhone.trim();
+  if (!trimmed) return undefined;
+  const digits = trimmed.replace(/\D/g, "");
+  if (trimmed.startsWith("+") && digits.length >= 8 && digits.length <= 15) {
+    return `+${digits}`;
+  }
+  if (digits.length === 10) {
+    return `+1${digits}`;
+  }
+  if (digits.length === 11 && digits.startsWith("1")) {
+    return `+${digits}`;
+  }
+  return undefined;
+}
 
 function parseEasternSlotToDate(slotTime: string): Date {
   const trimmed = slotTime.trim();
@@ -115,12 +133,12 @@ function generateBookingConfirmationHtml(payload: BookingPayload, bookingId: str
 
           <div style="background: #F3F4F6; border-radius: 12px; padding: 20px; margin-bottom: 24px; border: 1px solid #E5E7EB;">
             <div style="margin-bottom: 12px;">
-              <span style="display: block; font-size: 12px; text-transform: uppercase; color: #6B7280; font-weight: 700;">Date & Time</span>
-              <strong style="font-size: 16px; color: #111827;">${formattedDate} · ${formattedTime}</strong>
+              <span style="display: block; font-size: 12px; text-transform: uppercase; color: #6B7280; font-weight: 700;">Date &amp; Time</span>
+              <strong style="font-size: 16px; color: #111827;">${formattedDate} &middot; ${formattedTime}</strong>
             </div>
             <div style="margin-bottom: 12px;">
               <span style="display: block; font-size: 12px; text-transform: uppercase; color: #6B7280; font-weight: 700;">Meeting Format</span>
-              <span style="font-size: 14px; color: #111827;">Google Meet (Video Conference) — Link will activate at session start</span>
+              <span style="font-size: 14px; color: #111827;">Google Meet (Video Conference) &mdash; Link will activate at session start</span>
             </div>
             <div>
               <span style="display: block; font-size: 12px; text-transform: uppercase; color: #6B7280; font-weight: 700;">Reference ID</span>
@@ -138,7 +156,7 @@ function generateBookingConfirmationHtml(payload: BookingPayload, bookingId: str
           <hr style="border: none; border-top: 1px solid #E5E7EB; margin: 24px 0;" />
           <p style="font-size: 12px; color: #9CA3AF; margin: 0;">
             Need to reschedule? Reply directly to this email or reach us at <a href="mailto:hello@pyrexxai.com" style="color: #2563EB;">hello@pyrexxai.com</a>.<br />
-            Pyrexx AI · AI Voice Receptionists for Private Practice Healthcare &amp; Wellness
+            Pyrexx AI &middot; AI Voice Receptionists for Private Practice Healthcare &amp; Wellness
           </p>
         </div>
       </body>
@@ -170,26 +188,20 @@ export async function submitBookingAction(payload: BookingPayload): Promise<{
       roiSummary,
     } = payload;
 
-    if (!name.trim() || !email.trim() || !slotTime.trim()) {
-      return { success: false, message: "Missing required booking details (name, email, or time slot)." };
-    }
-
     const cleanEmail = email.trim().toLowerCase();
     const cleanName = name.trim();
     const cleanClinic = clinic.trim() || "Medical Practice";
+
+    if (!cleanName || !cleanEmail || !slotTime.trim()) {
+      return { success: false, message: "Missing required booking details (name, email, or time slot)." };
+    }
+
+    if (!EMAIL_REGEX.test(cleanEmail)) {
+      return { success: false, message: "Please enter a valid work email address." };
+    }
+
     const { isoUtc } = formatAppointmentDate(slotTime);
-
-    await persistLead({
-      name: cleanName,
-      email: cleanEmail,
-      clinic: cleanClinic,
-      practice_type: emr,
-      call_volume: callVolume,
-      source: "booking_widget",
-      status: "booked",
-      metadata: { phone, slotTime: isoUtc, timezone, planTier, roiSummary },
-    });
-
+    const e164Phone = toE164OrUndefined(phone);
     let calBookingId = `px-book-${Date.now()}`;
 
     const calApiKey = process.env.CAL_API_KEY;
@@ -197,6 +209,20 @@ export async function submitBookingAction(payload: BookingPayload): Promise<{
 
     if (calApiKey && eventTypeId) {
       try {
+        const attendee: {
+          name: string;
+          email: string;
+          timeZone: string;
+          phoneNumber?: string;
+        } = {
+          name: cleanName,
+          email: cleanEmail,
+          timeZone: timezone,
+        };
+        if (e164Phone) {
+          attendee.phoneNumber = e164Phone;
+        }
+
         const calRes = await fetch("https://api.cal.com/v2/bookings", {
           method: "POST",
           headers: {
@@ -207,26 +233,47 @@ export async function submitBookingAction(payload: BookingPayload): Promise<{
           body: JSON.stringify({
             eventTypeId: Number(eventTypeId),
             start: isoUtc,
-            attendee: {
-              name: cleanName,
-              email: cleanEmail,
-              timeZone: timezone,
-              phoneNumber: phone,
-            },
+            attendee,
             metadata: { clinic: cleanClinic, emr, callVolume },
           }),
+          signal: AbortSignal.timeout(8000),
         });
 
         if (calRes.ok) {
-          const calData = await calRes.json();
+          const calData = await calRes.json().catch(() => null);
           calBookingId = calData?.data?.id || calBookingId;
         } else {
-          console.warn("[CAL_COM_API_WARNING] Non-200 upstream response:", await calRes.text());
+          const upstreamText = await calRes.text();
+          console.warn(`[CAL_COM_API_WARNING] HTTP ${calRes.status}:`, upstreamText);
+          if (calRes.status === 400 || calRes.status === 409 || calRes.status === 422) {
+            return {
+              success: false,
+              message: "That time slot was just claimed or is invalid. Please select another available slot.",
+            };
+          }
         }
       } catch (err) {
         console.warn("[CAL_COM_API_EXCEPTION] Cal reservation fallback applied:", err);
       }
     }
+
+    await persistLead({
+      name: cleanName,
+      email: cleanEmail,
+      clinic: cleanClinic,
+      practice_type: emr,
+      call_volume: callVolume,
+      source: "booking_widget",
+      status: "booked",
+      metadata: {
+        phone,
+        slotTime: isoUtc,
+        timezone,
+        planTier,
+        roiSummary,
+        calBookingId: String(calBookingId),
+      },
+    });
 
     await persistBooking({
       lead_email: cleanEmail,

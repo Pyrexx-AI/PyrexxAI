@@ -60,7 +60,7 @@ export default function WebsiteBuildingPage() {
             <span className="eyebrow">Included</span>
             <h3 id="voice-title">Seamless AI Voice Integration</h3>
             <p>
-              Every website we build comes natively prepared for PyrexxAI integration. From intelligent web-chat lead qualification to direct EMR booking portals, your site becomes a living extension of your front desk.
+              Every website we build comes natively prepared for Pyrexx AI integration. From intelligent web-chat lead qualification to direct EMR booking portals, your site becomes a living extension of your front desk.
             </p>
           </div>
           <Link href="/ai-receptionist" className="btn btn--inverse">See the AI Receptionist &rarr;</Link>

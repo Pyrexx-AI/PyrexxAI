@@ -55,10 +55,10 @@ export default function ROICalculator() {
       <div className="wrap">
         <div className="roi" data-reveal>
           <div>
-            <span className="eyebrow">ROI calculator</span>
-            <h2 id="roi-title" style={{ marginBottom: 8 }}>Calculate Your Lost Revenue</h2>
+            <span className="eyebrow">2-Minute Revenue Leak Audit</span>
+            <h2 id="roi-title" style={{ marginBottom: 8 }}>Calculate Your Unanswered-Call Leak</h2>
             <p style={{ color: "var(--muted)", marginBottom: 18, fontSize: 14 }}>
-              See exactly how much revenue walks out the door when calls go unanswered.
+              Plug in your clinic&apos;s monthly calls to see what walks out the door to voicemail&mdash;and what you keep back after $1,000&ndash;$1,500/mo coverage.
             </p>
             <div style={{ display: "flex", gap: 8, marginBottom: 20, flexWrap: "wrap" }} role="group" aria-label="Select plan tier">
               {(Object.keys(PLANS) as Array<keyof typeof PLANS>).map((key) => (
@@ -89,7 +89,7 @@ export default function ROICalculator() {
             <em>*Based on {PLANS[planKey].label} (+ $1,000 initial setup).</em>
             <div style={{ display: "grid", gap: 8 }}>
               <Link href={demoHref} className="btn btn--inverse btn--block" style={{ color: "#1d4ed8" }}>
-                Book a Discovery Demo &rarr;
+                Claim My Free ROI Walkthrough &rarr;
               </Link>
               <a href={`${APP_SIGNUP_HREF}?plan=${planKey}`} className="btn btn--block" style={{ color: "#fff", boxShadow: "inset 0 0 0 1px #ffffff55" }}>
                 Get Started Now

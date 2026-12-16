@@ -11,7 +11,7 @@ import { serviceSchema } from "@/lib/schema";
 import { BOOK_DEMO_HREF, SITE } from "@/lib/site";
 
 const DESCRIPTION =
-  "PyrexxAI maintains strict HIPAA compliance. We provide Business Associate Agreements (BAA), end-to-end encryption, and secure data handling for medical clinics.";
+  "Pyrexx AI maintains strict HIPAA compliance. We provide Business Associate Agreements (BAA), end-to-end encryption, and secure data handling for medical clinics.";
 
 export const metadata: Metadata = buildMetadata({
   title: "HIPAA Compliant AI Receptionist & Data Security",
@@ -21,10 +21,10 @@ export const metadata: Metadata = buildMetadata({
 });
 
 const PILLARS = [
-  { icon: FileText, title: "Business Associate Agreements (BAA)", desc: "We enter into formal, legally binding Business Associate Agreements with all our healthcare clients. This guarantees that PyrexxAI assumes strict legal liability for the safeguarding of any PHI processed through our voice or text intake agents." },
+  { icon: FileText, title: "Business Associate Agreements (BAA)", desc: "We enter into formal, legally binding Business Associate Agreements with all our healthcare clients. This guarantees that Pyrexx AI assumes strict legal liability for the safeguarding of any PHI processed through our voice or text intake agents." },
   { icon: Lock, title: "End-to-End Encryption", desc: "All voice data, text transcripts, and booking information processed by our AI is encrypted both in transit (using TLS 1.3) and at rest (using AES-256). Data is securely routed directly into your EMR without lingering in vulnerable third-party databases." },
   { icon: ShieldCheck, title: "Zero AI Model Training on PHI", desc: "We strictly enforce isolated LLM environments. None of your patients' sensitive data or conversational transcripts are ever utilized to train public foundation models. Your clinic's data remains entirely proprietary and siloed." },
-  { icon: Eye, title: "Access Controls & Auditing", desc: "Your PyrexxAI dashboard includes granular Role-Based Access Control (RBAC). Furthermore, every interaction, system change, and data retrieval is meticulously logged, ensuring full audit readiness for compliance officers." },
+  { icon: Eye, title: "Access Controls & Auditing", desc: "Your Pyrexx AI dashboard includes granular Role-Based Access Control (RBAC). Furthermore, every interaction, system change, and data retrieval is meticulously logged, ensuring full audit readiness for compliance officers." },
 ];
 
 const SPEC: [string, string][] = [
@@ -50,7 +50,7 @@ export default function HipaaCompliancePage() {
           </>
         }
       >
-        At PyrexxAI, we understand that protecting Patient Health Information (PHI) is the foundation of your clinical practice. Our entire artificial intelligence architecture has been engineered from the ground up to exceed the stringent requirements of the Health Insurance Portability and Accountability Act (HIPAA).
+        At Pyrexx AI, we understand that protecting Patient Health Information (PHI) is the foundation of your clinical practice. Our entire artificial intelligence architecture has been engineered from the ground up to exceed the stringent requirements of the Health Insurance Portability and Accountability Act (HIPAA).
       </PageHeader>
 
       <Section aria-label="Compliance pillars">

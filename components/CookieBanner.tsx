@@ -23,7 +23,7 @@ export default function CookieBanner() {
     try {
       localStorage.setItem(KEY, value);
     } catch {
-      /* storage unavailable – dismiss for this session only */
+      /* storage unavailable - dismiss for this session only */
     }
     setShow(false);
   };
@@ -36,7 +36,7 @@ export default function CookieBanner() {
         <div>
           <h4>We value your clinical data privacy</h4>
           <p>
-            We use cookies to analyze web traffic and deliver tailored experiences. Read our{" "}
+            We use cookies to analyze web traffic and deliver tailored experiences on Pyrexx AI. Read our{" "}
             <Link href="/privacy-policy">Privacy Policy</Link> to learn about our HIPAA-aligned data commitments.
           </p>
         </div>

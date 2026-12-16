@@ -10,14 +10,14 @@ export interface CrmSyncPayload {
   callVolume?: string;
   call_volume?: string;
   message?: string;
-  source: "contact_form" | "booking_widget";
+  source: "contact_form" | "booking_widget" | "town_crier";
   slotTime?: string;
   emr?: string;
   hasCallSoftware?: boolean;
   has_call_software?: boolean;
   callSoftwareName?: string;
   call_software_name?: string;
-  [key: string]: any; // Prevents excess property check errors during compilation
+  [key: string]: unknown;
 }
 
 export async function syncLeadToSharedCrm(payload: CrmSyncPayload): Promise<{
@@ -34,7 +34,6 @@ export async function syncLeadToSharedCrm(payload: CrmSyncPayload): Promise<{
   }
 
   try {
-    // 1. Resolve Master Agency Organization ID
     const { data: agencyOrg, error: orgError } = await supabase
       .from("organizations")
       .select("id, name, slug")
@@ -58,7 +57,6 @@ export async function syncLeadToSharedCrm(payload: CrmSyncPayload): Promise<{
     const resolvedCallSoftware = payload.hasCallSoftware ?? payload.has_call_software ?? false;
     const resolvedCallSoftwareName = payload.callSoftwareName || payload.call_software_name || null;
 
-    // 2. Upsert Contact in CRM
     let contactId: string | null = null;
     const { data: existingContact } = await supabase
       .from("contacts")
@@ -114,29 +112,51 @@ export async function syncLeadToSharedCrm(payload: CrmSyncPayload): Promise<{
       contactId = newContact.id;
     }
 
-    // 3. Upsert / Create Deal in CRM Pipeline
     let dealId: string | null = null;
     const dealStage = payload.source === "booking_widget" ? "Demo Scheduled" : "New Lead";
     const dealName = `${payload.clinic} - Voice Intake (${resolvedPracticeType})`;
+    const nextAction =
+      payload.source === "booking_widget"
+        ? `Host 15-min discovery call on ${payload.slotTime}`
+        : payload.source === "town_crier"
+        ? "Monitor Call-Capture Vault engagement & follow up on demo link"
+        : "Review scope and dispatch voice integration proposal";
 
-    const { data: newDeal } = await supabase
+    const { data: existingDeal } = await supabase
       .from("deals")
-      .insert({
-        org_id: orgId,
-        contact_id: contactId,
-        name: dealName,
-        value: 1500, // Standard Implementation Fee
-        stage: dealStage,
-        next_action: payload.source === "booking_widget" 
-          ? `Host 15-min discovery call on ${payload.slotTime}` 
-          : "Review scope and dispatch voice integration proposal",
-      })
-      .select("id")
+      .select("id, stage")
+      .eq("org_id", orgId)
+      .eq("contact_id", contactId)
+      .order("created_at", { ascending: false })
+      .limit(1)
       .maybeSingle();
 
-    if (newDeal) dealId = newDeal.id;
+    if (existingDeal) {
+      dealId = existingDeal.id;
+      await supabase
+        .from("deals")
+        .update({
+          stage: payload.source === "booking_widget" ? "Demo Scheduled" : existingDeal.stage,
+          next_action: nextAction,
+        })
+        .eq("id", dealId);
+    } else {
+      const { data: newDeal } = await supabase
+        .from("deals")
+        .insert({
+          org_id: orgId,
+          contact_id: contactId,
+          name: dealName,
+          value: 1500,
+          stage: dealStage,
+          next_action: nextAction,
+        })
+        .select("id")
+        .maybeSingle();
 
-    // 4. Create Inbox Thread & Inbound Message in CRM
+      if (newDeal) dealId = newDeal.id;
+    }
+
     let threadId: string | null = null;
     const { data: existingThread } = await supabase
       .from("threads")
@@ -149,15 +169,20 @@ export async function syncLeadToSharedCrm(payload: CrmSyncPayload): Promise<{
     if (existingThread) {
       threadId = existingThread.id;
     } else {
+      const subject =
+        payload.source === "booking_widget"
+          ? `Discovery Call: ${payload.clinic}`
+          : payload.source === "town_crier"
+          ? `Town Crier Vault: ${payload.clinic}`
+          : `Web Inquiry: ${payload.clinic}`;
+
       const { data: createdThread } = await supabase
         .from("threads")
         .insert({
           org_id: orgId,
           contact_id: contactId,
           channel: "email",
-          subject: payload.source === "booking_widget" 
-            ? `Discovery Call: ${payload.clinic}` 
-            : `Web Inquiry: ${payload.clinic}`,
+          subject,
           is_unread: true,
           preview: payload.message?.slice(0, 100) || "New clinic lead submission",
         })
@@ -175,7 +200,6 @@ export async function syncLeadToSharedCrm(payload: CrmSyncPayload): Promise<{
       });
     }
 
-    // 5. If Booking, Insert into Shared calendar_events Table
     let eventId: string | null = null;
     if (payload.source === "booking_widget" && payload.slotTime) {
       const startTime = new Date(payload.slotTime);

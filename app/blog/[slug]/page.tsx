@@ -149,16 +149,15 @@ export default async function BlogArticlePage({ params }: Props) {
         </div>
 
         <div className="card" style={{ marginTop: 24, padding: "clamp(20px, 4vw, 32px)" }}>
-          <span className="eyebrow">Free Practice Resource</span>
+          <span className="eyebrow">Free 5-Min Practice Tool</span>
           <h3 style={{ fontSize: 20, margin: "0 0 8px" }}>
-            Get The 2026 Private Practice Call-Capture &amp; Script Kit
+            Get The Clinic Owner&apos;s 5-Minute Call-Capture Vault
           </h3>
           <p style={{ margin: "0 0 18px", color: "var(--muted)", fontSize: 14 }}>
-            Includes our 5 word-for-word price-shopper call scripts, after-hours ROI math sheet, and 7-point HIPAA phone checklist.
+            Includes 6 copy-paste price-shopper &amp; PPO insurance scripts, a 2-minute call-leak scorecard, and our 7-point HIPAA phone audit.
           </p>
           <TownCrierForm />
         </div>
-      </Section>
 
       <CtaBand />
     </>
