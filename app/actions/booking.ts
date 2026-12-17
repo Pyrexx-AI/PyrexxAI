@@ -301,18 +301,40 @@ export async function submitBookingAction(payload: BookingPayload): Promise<{
       message: crmMessage,
     });
 
-    const midasKey = process.env.MIDAS_API_KEY;
+    const midasKey = process.env.MIDAS_API_KEY?.trim();
     if (midasKey) {
-      const midasBase = (process.env.MIDAS_API_BASE_URL || "https://midas-aem.vercel.app").replace(/\/$/, "");
+      const midasBase = (process.env.MIDAS_API_BASE_URL || "https://midas.pyrexxai.com").replace(/\/$/, "");
       fetch(`${midasBase}/api/leads/blocklist`, {
         method: "POST",
         headers: {
-          Authorization: `Bearer ${midasKey.trim()}`,
+          Authorization: `Bearer ${midasKey}`,
           "Content-Type": "application/json",
         },
         body: JSON.stringify({ pattern: cleanEmail, reason: "booked_demo" }),
         signal: AbortSignal.timeout(4000),
       }).catch((err) => console.warn("[MIDAS Booking Suppression Warning]:", err));
+
+      fetch(`${midasBase}/api/events/track`, {
+        method: "POST",
+        headers: {
+          Authorization: `Bearer ${midasKey}`,
+          "Content-Type": "application/json",
+        },
+        body: JSON.stringify({
+          email: cleanEmail,
+          eventName: "demo.booked",
+          idempotencyKey: `demo_booked_${cleanEmail}_${calBookingId}`,
+          properties: {
+            name: cleanName,
+            clinicName: cleanClinic,
+            emr,
+            callVolume,
+            slotTime: isoUtc,
+            planTier: planTier || "TBD",
+          },
+        }),
+        signal: AbortSignal.timeout(4000),
+      }).catch((err) => console.warn("[MIDAS Demo Booked Event Warning]:", err));
     }
 
     const resend = getResend();

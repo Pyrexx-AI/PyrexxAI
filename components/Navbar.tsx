@@ -32,6 +32,25 @@ const dropdownItem =
 const dropdownPanel =
   "absolute top-full left-1/2 -translate-x-1/2 mt-2 bg-white/95 dark:bg-gray-900/95 backdrop-blur-xl border border-white/80 dark:border-white/10 rounded-2xl shadow-[0_18px_40px_-16px_rgba(124,58,237,0.35)] dark:shadow-xl overflow-hidden p-1.5 transition-all duration-150 before:absolute before:-top-3 before:left-0 before:right-0 before:h-3 before:content-['']";
 
+/** Inline single-stroke Lineicons Profile icon (zero external font/CDN dependency). */
+function LineiconsProfileIcon({ className = "w-4 h-4" }: { className?: string }) {
+  return (
+    <svg
+      viewBox="0 0 24 24"
+      fill="none"
+      stroke="currentColor"
+      strokeWidth="1.8"
+      strokeLinecap="round"
+      strokeLinejoin="round"
+      className={className}
+      aria-hidden="true"
+    >
+      <circle cx="12" cy="8" r="4.2" />
+      <path d="M4.5 20.2c.9-3.9 3.8-6 7.5-6s6.6 2.1 7.5 6" />
+    </svg>
+  );
+}
+
 export default function Navbar() {
   const [isOpen, setIsOpen] = useState(false);
   const [desktopMenu, setDesktopMenu] = useState<MenuType>(null);
@@ -246,35 +265,43 @@ export default function Navbar() {
           </a>
         </div>
 
-        <div className="flex items-center gap-2 sm:gap-3">
-          <ThemeToggle />
-          <div className="hidden md:block h-4 w-[1px] bg-gray-200 dark:bg-gray-800 my-auto" aria-hidden="true" />
+        <div className="flex items-center gap-2 sm:gap-2.5">
+          {/* Desktop Theme Toggle + Divider */}
+          <div className="hidden lg:flex items-center gap-2.5">
+            <ThemeToggle />
+            <div className="h-4 w-[1px] bg-gray-200 dark:bg-gray-800 my-auto" aria-hidden="true" />
+          </div>
 
+          {/* Desktop Left White Pill: Book a Demo */}
           <Link
             href={CAL_LINK}
-            aria-label="Book a Discovery Call"
-            className={`hidden md:inline-flex lg:hidden p-2 rounded-full text-gray-600 dark:text-gray-300 hover:text-brand-600 dark:hover:text-brand-400 hover:bg-gray-100 dark:hover:bg-gray-800 transition-colors ${linkFocus}`}
-          >
-            <Calendar className="w-5 h-5" aria-hidden="true" />
-          </Link>
-
-          <a
-            href="https://app.pyrexxai.com/signup"
-            className={`hidden lg:inline-flex items-center text-gray-700 dark:text-gray-200 px-3.5 py-2 rounded-full text-sm font-semibold hover:bg-gray-100 dark:hover:bg-gray-800 transition-colors whitespace-nowrap ${linkFocus}`}
-          >
-            Get Started
-          </a>
-
-          <Link
-            href={CAL_LINK}
-            className={`hidden lg:inline-flex items-center bg-brand-600 hover:bg-brand-700 text-white px-4 xl:px-5 py-2 rounded-full text-sm font-semibold transition-all shadow-[0_8px_18px_-8px_rgba(124,58,237,0.67)] hover:-translate-y-0.5 whitespace-nowrap ${linkFocus}`}
+            className={`hidden lg:inline-flex items-center bg-white dark:bg-gray-800 text-gray-900 dark:text-white border border-gray-200 dark:border-gray-700 hover:bg-gray-50 dark:hover:bg-gray-700 px-4 py-2 rounded-full text-sm font-semibold transition-colors whitespace-nowrap ${linkFocus}`}
           >
             Book a Demo
           </Link>
 
+          {/* Desktop Right Blue Pill: Dashboard + Lineicons Profile Icon */}
+          <Link
+            href="/dashboard"
+            className={`hidden lg:inline-flex items-center gap-1.5 bg-brand-600 hover:bg-brand-700 text-white px-4 xl:px-5 py-2 rounded-full text-sm font-semibold transition-all shadow-[0_8px_18px_-8px_rgba(124,58,237,0.67)] hover:-translate-y-0.5 whitespace-nowrap ${linkFocus}`}
+          >
+            <LineiconsProfileIcon className="w-4 h-4 shrink-0" />
+            Dashboard
+          </Link>
+
+          {/* Mobile/Tablet Blue Dashboard Pill (Replaces Top-Bar Theme Toggle) */}
+          <Link
+            href="/dashboard"
+            onClick={() => setIsOpen(false)}
+            className={`inline-flex lg:hidden items-center gap-1.5 bg-brand-600 hover:bg-brand-700 text-white px-3.5 py-1.5 rounded-full text-xs font-semibold transition-all shadow-[0_8px_18px_-8px_rgba(124,58,237,0.67)] whitespace-nowrap ${linkFocus}`}
+          >
+            <LineiconsProfileIcon className="w-3.5 h-3.5 shrink-0" />
+            Dashboard
+          </Link>
+
           <button
             type="button"
-            className={`lg:hidden p-2.5 text-gray-600 dark:text-gray-300 ${linkFocus} rounded-lg active:bg-gray-100 dark:active:bg-gray-800`}
+            className={`lg:hidden p-2 text-gray-600 dark:text-gray-300 ${linkFocus} rounded-lg active:bg-gray-100 dark:active:bg-gray-800`}
             onClick={() => setIsOpen(!isOpen)}
             aria-expanded={isOpen}
             aria-controls="mobile-menu"
@@ -372,6 +399,12 @@ export default function Navbar() {
         >
           Client Login
         </a>
+
+        {/* Theme Switcher migrated inside Mobile Drawer */}
+        <div className="flex items-center justify-between py-2 border-b border-gray-100 dark:border-gray-800">
+          <span className="text-gray-900 dark:text-white text-base font-semibold">Theme Appearance</span>
+          <ThemeToggle />
+        </div>
 
         <div className="pt-3 grid grid-cols-2 gap-3">
           <a

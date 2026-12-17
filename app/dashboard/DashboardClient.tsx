@@ -125,7 +125,7 @@ const ANALYTICS_BY_RANGE: Record<
       { label: "New Consult Booking", pct: 44, color: "var(--brand)" },
       { label: "Pricing & Insurance FAQs", pct: 29, color: "var(--violet)" },
       { label: "Reschedule / Cancel", pct: 18, color: "var(--green-ink)" },
-      { label: "Staff Escalation", pct: 9, color: "var(--amber-ink)" },
+      { label: "1-Tap Staff Escalation", pct: 9, color: "var(--amber-ink)" },
     ],
     outcomes: [
       { label: "Appointment Booked", count: 51, color: "var(--green-ink)" },
@@ -149,7 +149,7 @@ const ANALYTICS_BY_RANGE: Record<
       { label: "New Consult Booking", pct: 46, color: "var(--brand)" },
       { label: "Pricing & Insurance FAQs", pct: 27, color: "var(--violet)" },
       { label: "Reschedule / Cancel", pct: 19, color: "var(--green-ink)" },
-      { label: "Staff Escalation", pct: 8, color: "var(--amber-ink)" },
+      { label: "1-Tap Staff Escalation", pct: 8, color: "var(--amber-ink)" },
     ],
     outcomes: [
       { label: "Appointment Booked", count: 204, color: "var(--green-ink)" },
@@ -173,7 +173,7 @@ const ANALYTICS_BY_RANGE: Record<
       { label: "New Consult Booking", pct: 48, color: "var(--brand)" },
       { label: "Pricing & Insurance FAQs", pct: 25, color: "var(--violet)" },
       { label: "Reschedule / Cancel", pct: 20, color: "var(--green-ink)" },
-      { label: "Staff Escalation", pct: 7, color: "var(--amber-ink)" },
+      { label: "1-Tap Staff Escalation", pct: 7, color: "var(--amber-ink)" },
     ],
     outcomes: [
       { label: "Appointment Booked", count: 618, color: "var(--green-ink)" },
@@ -253,9 +253,9 @@ export default function DashboardClient() {
         <p style={{ display: "flex", gap: 12, alignItems: "center" }}>
           <Flame className="icon" style={{ color: "var(--violet)" }} aria-hidden="true" />
           <span>
-            <b>Pyrexx AI Client Portal Mirror (Interactive Sample Data)</b>
+            <b>Live Call &amp; Customer Intent Analytics (Sample Clinic Workspace)</b>
             <span>
-              Mirrors your live dashboard at app.pyrexxai.com&mdash;real pickup rates, Retell call summaries, analytics, and EMR sync settings.
+              Deploy this exact telemetry&mdash;pickup rate, caller intent breakdowns, EMR booking sync, and HIPAA BAA coverage&mdash;in 14 business days.
             </span>
           </span>
         </p>
@@ -264,7 +264,7 @@ export default function DashboardClient() {
             Book Discovery Demo
           </Link>
           <a href={APP_SIGNUP_HREF} className="btn btn--primary">
-            Start Self-Serve Setup &rarr;
+            Deploy For My Clinic &rarr;
           </a>
         </div>
       </div>
@@ -280,7 +280,7 @@ export default function DashboardClient() {
           {(
             [
               { id: "dashboard", label: "Dashboard", icon: LayoutDashboard },
-              { id: "analytics", label: "Analytics", icon: BarChart3 },
+              { id: "analytics", label: "Intent Analytics", icon: BarChart3 },
               { id: "profile", label: "Profile & Settings", icon: UserCircle2 },
             ] as const
           ).map(({ id, label, icon: Icon }) => (
@@ -363,7 +363,7 @@ export default function DashboardClient() {
             <div className="card">
               <div className="panel-head">
                 <h3 style={{ display: "flex", gap: 8, alignItems: "center" }}>
-                  <Zap className="icon" style={{ color: "var(--brand-ink)" }} aria-hidden="true" /> Call Intents
+                  <Zap className="icon" style={{ color: "var(--brand-ink)" }} aria-hidden="true" /> Customer Call Intents
                 </h3>
               </div>
               <div style={{ display: "flex", height: 10, borderRadius: 99, overflow: "hidden", gap: 3, marginBottom: 14 }}>
@@ -408,7 +408,7 @@ export default function DashboardClient() {
             <div className="card">
               <div className="panel-head">
                 <h3 style={{ display: "flex", gap: 8, alignItems: "center" }}>
-                  <TrendingUp className="icon" style={{ color: "var(--violet)" }} aria-hidden="true" /> Outcomes
+                  <TrendingUp className="icon" style={{ color: "var(--violet)" }} aria-hidden="true" /> Call Outcomes
                 </h3>
               </div>
               {data.outcomes.map((o) => (
@@ -429,7 +429,7 @@ export default function DashboardClient() {
       {tab === "analytics" && (
         <div className="stack">
           <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", flexWrap: "wrap", gap: 10 }}>
-            <h3 style={{ margin: 0, fontSize: 18 }}>Performance Analytics</h3>
+            <h3 style={{ margin: 0, fontSize: 18 }}>Call &amp; Intent Analytics</h3>
             <div style={{ display: "flex", gap: 6 }}>
               {(["7D", "30D", "90D"] as Range[]).map((r) => (
                 <button
@@ -463,7 +463,7 @@ export default function DashboardClient() {
           <div className="card">
             <div className="panel-head">
               <h3 style={{ display: "flex", gap: 8, alignItems: "center" }}>
-                <Activity className="icon" style={{ color: "var(--brand-ink)" }} aria-hidden="true" /> Conversion by Service
+                <Activity className="icon" style={{ color: "var(--brand-ink)" }} aria-hidden="true" /> Conversion by Caller Intent
               </h3>
             </div>
             {data.services.map((s) => (
@@ -552,6 +552,25 @@ export default function DashboardClient() {
           </div>
         </div>
       )}
+
+      {/* Persistent Conversion Ramp */}
+      <div className="callout" style={{ marginTop: 22 }}>
+        <div>
+          <span className="eyebrow">Ready For Real Clinic Telemetry?</span>
+          <h3>Get Call &amp; Intent Analytics + 24/7 EMR Booking In 14 Business Days</h3>
+          <p>
+            Overflow ($1,000/mo) or Full-Time ($1,500/mo) + $1,000 setup. Signed HIPAA BAA before launch and free Patient Database Reactivation included.
+          </p>
+        </div>
+        <div style={{ display: "flex", gap: 8, flexWrap: "wrap" }}>
+          <Link href={BOOK_DEMO_HREF} className="btn btn--primary">
+            Book 15-Min Discovery Call &rarr;
+          </Link>
+          <a href={APP_SIGNUP_HREF} className="btn btn--inverse">
+            Start Self-Serve Setup
+          </a>
+        </div>
+      </div>
 
       {/* Call Detail Modal */}
       {selected && (

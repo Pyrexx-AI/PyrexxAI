@@ -20,6 +20,14 @@ export default function TownCrierModal() {
   const [resumeStep, setResumeStep] = useState<1 | 2 | 3>(1);
 
   useEffect(() => {
+    const onManualOpen = () => {
+      setOpen(true);
+    };
+    window.addEventListener("pyrexx:open-vault-modal", onManualOpen);
+    return () => window.removeEventListener("pyrexx:open-vault-modal", onManualOpen);
+  }, []);
+
+  useEffect(() => {
     if (!kitResumeToken) return;
     let cancelled = false;
 
@@ -142,7 +150,7 @@ export default function TownCrierModal() {
           <span className="text-gradient">Booked Patients Today.</span>
         </h2>
         <p style={{ fontSize: 13.5, color: "var(--muted)", marginBottom: 18 }}>
-          Download <strong>The Clinic Owner&apos;s 5-Minute Call-Capture Vault</strong> &mdash; 6 word-for-word front-desk scripts, a 2-minute call-leak scorecard, and our 7-point HIPAA phone audit + weekly 2-minute briefs.
+          Download <strong>The Clinic Owner&apos;s 5-Minute Call-Capture Vault</strong> &mdash; 6 word-for-word front-desk scripts, a 2-minute call-leak scorecard, and our 7-point HIPAA phone audit + 60-second daily clinic briefs.
         </p>
 
         <TownCrierForm

@@ -40,7 +40,7 @@ export default function TownCrierBand() {
               <span className="text-gradient">Without Hiring Staff.</span>
             </h2>
             <p style={{ color: "var(--muted)", fontSize: 14, margin: 0 }}>
-              Grab <strong>The Clinic Owner&apos;s 5-Minute Call-Capture Vault</strong> (6 copy-paste scripts for price-shoppers &amp; PPO callers, a 2-minute missed-call leak scorecard, and our 7-point HIPAA phone audit) &mdash; plus <strong>The Open Line</strong>, one 2-minute Tuesday clinic growth brief.
+              Grab <strong>The Clinic Owner&apos;s 5-Minute Call-Capture Vault</strong> (6 copy-paste scripts for price-shoppers &amp; PPO callers, a 2-minute missed-call leak scorecard, and our 7-point HIPAA phone audit) &mdash; plus <strong>The Open Line</strong>, one 60-second daily clinic call-capture brief.
             </p>
           </div>
           <div>

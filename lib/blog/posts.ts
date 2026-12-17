@@ -90,3 +90,25 @@ export async function getPostBySlug(
     return null;
   }
 }
+
+export async function getRelatedPosts(
+  currentSlug: string,
+  tags: string[],
+  limit = 3
+): Promise<BlogPost[]> {
+  const all = await getPublishedPosts(25);
+  const candidates = all.filter((p) => p.slug !== currentSlug);
+  if (!candidates.length) return [];
+
+  const normTags = new Set(tags.map((t) => t.toLowerCase()));
+  const scored = candidates.map((post) => {
+    const overlap = post.tags.reduce(
+      (sum, t) => sum + (normTags.has(t.toLowerCase()) ? 1 : 0),
+      0
+    );
+    return { post, overlap };
+  });
+
+  scored.sort((a, b) => b.overlap - a.overlap);
+  return scored.slice(0, limit).map((item) => item.post);
+}

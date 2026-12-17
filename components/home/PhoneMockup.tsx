@@ -69,7 +69,7 @@ export default function PhoneMockup({
                   <b>{specialty.clinicSample}</b>
                   <span>
                     <i className="live-dot" />
-                    Live Voice Agent · <CallTimer />
+                    Live Voice Agent &middot; <CallTimer />
                   </span>
                 </div>
               </div>
@@ -118,13 +118,17 @@ export default function PhoneMockup({
               </div>
               <div className="composer">
                 <span>iMessage</span>
-                <i>↑</i>
+                <i>&uarr;</i>
               </div>
             </div>
             <i className="home-bar" />
           </div>
         </div>
       </button>
+
+      <p className="phone-hint" aria-hidden="true">
+        Tap phone to toggle Live Call &harr; SMS ({mode === "call" ? "Call active" : "SMS active"})
+      </p>
 
       <Link
         href={`/demo/${specialty.demoSlug}`}

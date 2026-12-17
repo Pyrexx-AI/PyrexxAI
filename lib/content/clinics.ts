@@ -24,9 +24,9 @@ export const CLINIC_VERTICALS: Record<string, ClinicVertical> = {
     emrs: ["Jane App", "Boulevard", "Mindbody", "Vagaro", "Aesthetic Record"],
     demoSlug: "luxe-medspa",
     painPoints: [
-      "38%+ inbound calls go unanswered while injectors are in treatment rooms.",
-      "High-intent price-shoppers calling after 5 PM or on weekends book elsewhere.",
-      "Manual recare gaps leave repeat neurotoxin and laser patients overdue.",
+      "37% of MedSpa calls go unanswered—and 82% of missed calls happen during business hours while staff are in treatment rooms or checking out clients.",
+      "81% of aesthetic regulars manage appointments after hours, while 71% skip booking entirely if no one answers.",
+      "No-shows cost MedSpas an average of $820/week ($42,640/year) while overdue neurotoxin and laser guests remain unworked.",
     ],
     workflows: [
       { title: "Consultation & Treatment Booking", desc: "Routes distinct appointment lengths (15-min Botox vs. 60-min laser) directly into practitioner columns." },
@@ -50,9 +50,9 @@ export const CLINIC_VERTICALS: Record<string, ClinicVertical> = {
     emrs: ["Open Dental", "Dentrix", "Dentrix Ascend", "Eaglesoft", "Curve"],
     demoSlug: "bright-dental",
     painPoints: [
-      "Front desks juggling check-outs miss 1 in 3 incoming new-patient phone calls.",
-      "Generic answering services lose callers asking 'Do you take Delta Dental PPO / Cigna?'",
-      "After-hours toothache callers go straight to the nearest emergency dental clinic.",
+      "Across 11.5M+ dental calls studied, 31% of callers hung up before reaching the desk—and 86% of new patients won't leave a voicemail.",
+      "Only 38% of walk-away dental callers ever receive a callback, wasting paid marketing and SEO traffic.",
+      "Generic answering services lose callers asking 'Do you take Delta Dental PPO / Cigna?' and fail to fill 6-month hygiene recare.",
     ],
     workflows: [
       { title: "PPO Out-of-Network Framing", desc: "Reassures PPO callers that you submit electronic claims as an unrestricted provider and books their exam." },
@@ -76,8 +76,9 @@ export const CLINIC_VERTICALS: Record<string, ClinicVertical> = {
     emrs: ["Open Dental", "Dentrix", "Eaglesoft", "Mindbody"],
     demoSlug: "bright-dental",
     painPoints: [
-      "Paid ad leads for implants and veneers abandon quickly if greeted by voicemail.",
-      "High-ticket cosmetic callers hesitate without clear financing & consultation guidance.",
+      "Paid veneer and implant ad leads ($200–$500+ acquisition cost) abandon within minutes if greeted by hold music or voicemail.",
+      "High-ticket cosmetic callers hesitate without warm financing explanations and immediate doctor consultation placement.",
+      "Practice owners lack call & intent analytics showing how many cosmetic inquiries dropped before booking.",
     ],
     workflows: [
       { title: "Smile Consult Qualification", desc: "Captures treatment interest (veneers, whitening, implants) and financing questions cleanly." },
@@ -96,13 +97,14 @@ export const CLINIC_VERTICALS: Record<string, ClinicVertical> = {
     shortName: "Orthodontics",
     headline: "Capture After-School Parent Calls & Clear Aligner Consults",
     description:
-      "Parents call between 4:30 PM and 8:00 PM after school and work to book free braces and Invisalign consultations. Missing just two cases a month costs $12,000+ in revenue.",
+      "Parents call between 4:30 PM and 9:30 PM after school and work to book free braces and Invisalign consultations. Missing just two cases a month costs $12,000+ in revenue.",
     avgLtv: "$5,500–$8,500",
     emrs: ["Open Dental", "Dentrix", "Dolphin", "Ortho2"],
     demoSlug: "bright-dental",
     painPoints: [
-      "Evening parent calls hit voicemail right after front-desk staff leave at 5:00 PM.",
-      "Busy after-school clinic floors make simultaneous phone answering nearly impossible.",
+      "Evening parent calls hit voicemail right after front-desk staff leave at 5:00 PM—losing comparisons to competing ortho studios.",
+      "Busy after-school clinic floors make simultaneous multi-line phone answering nearly impossible.",
+      "Broken-bracket and lost-aligner calls interrupt routine check-ins without structured urgent triage.",
     ],
     workflows: [
       { title: "After-Hours Parent Capture", desc: "Books teen and adult clear aligner / iTero scan consultations 24/7 including evenings and Saturdays." },
@@ -126,8 +128,9 @@ export const CLINIC_VERTICALS: Record<string, ClinicVertical> = {
     emrs: ["ModMed (EMA)", "DrChrono", "AthenaHealth", "eClinicalWorks", "Nextech"],
     demoSlug: "harbor-dermatology",
     painPoints: [
-      "Monday 8:00–11:00 AM phone queues cause high abandonment rates.",
-      "Medical dermatology referrals and cosmetic laser inquiries compete for the same phone lines.",
+      "Dermatology averages 36.5-day new-patient wait times nationwide, making every un-backfilled no-show permanently lost revenue.",
+      "Monday 8:00–11:00 AM phone queues cause high caller abandonment while patients wait for biopsy callbacks and monthly iPLEDGE intervals.",
+      "Medical lesion triage and cosmetic laser/Botox inquiries compete on the exact same phone lines.",
     ],
     workflows: [
       { title: "Medical vs. Cosmetic Routing", desc: "Routes suspicious lesions or acute rashes separately from cosmetic laser/Botox bookings." },
@@ -151,8 +154,9 @@ export const CLINIC_VERTICALS: Record<string, ClinicVertical> = {
     emrs: ["ChiroTouch", "Jane App", "Cliniko", "Acuity"],
     demoSlug: "apex-chiropractic",
     painPoints: [
-      "Small front desks cannot answer phones while checking in patients and running therapies.",
-      "Acute pain callers immediately dial the next local chiropractor if sent to voicemail.",
+      "Small practices miss up to 30% of daytime calls while staff assist patients and run therapies—and 50% of callers hang up on 0–3 min holds.",
+      "Acute back/neck pain callers immediately dial the next local chiropractor if sent to voicemail.",
+      "Maintained wellness patients drop off after initial relief without consistent reactivation.",
     ],
     workflows: [
       { title: "Same-Day Acute Evaluation Booking", desc: "Prioritizes urgent back/neck pain new patients into open same-day evaluation blocks." },
@@ -176,8 +180,9 @@ export const CLINIC_VERTICALS: Record<string, ClinicVertical> = {
     emrs: ["Jane App", "Cliniko", "WebPT Bridge", "ChiroTouch"],
     demoSlug: "kinetic-pt",
     painPoints: [
-      "Clinic staff assisting patients on the rehab floor miss high-value orthopedic referrals.",
-      "Callers unsure about direct-access referral rules hang up without booking.",
+      "Outpatient PT averages a ~21% no-show rate, and up to 70% of patients fail to complete their full plan of care without frictionless rescheduling.",
+      "Clinic staff assisting patients on the rehab floor miss high-value orthopedic and sports referrals.",
+      "Callers unsure about state direct-access rules stall instead of booking an initial DPT evaluation.",
     ],
     workflows: [
       { title: "Direct-Access & Referral Clarity", desc: "Explains your state's direct-access evaluation rules and captures orthopedic script details." },
@@ -201,9 +206,9 @@ export const CLINIC_VERTICALS: Record<string, ClinicVertical> = {
     emrs: ["SimplePractice", "TherapyNotes", "Jane App", "Cliniko"],
     demoSlug: "oaktree-counseling",
     painPoints: [
-      "Over 70% of therapy inquiries happen after 5 PM or between sessions when coordinators are off.",
-      "Matching callers across 5–25 therapists (LCSW, LMFT, PsyD, EMDR, Aetna/BCBS) creates deep bottlenecks.",
-      "Generic AI wrappers fail HIPAA BAA standards and lack deterministic self-harm crisis protocols.",
+      "41% of initial therapy inquiry calls arrive after 5 PM or on weekends, and 67% of first-time callers hang up on voicemail—costing ~3-clinician groups $65K+/yr.",
+      "Matching callers across 5–25 therapists (LCSW, LMFT, PsyD, EMDR, Aetna/BCBS) creates deep intake delays and 18%–22% outpatient no-shows.",
+      "Generic AI wrappers fail HIPAA BAA standards and lack deterministic self-harm 988 crisis protocols.",
     ],
     workflows: [
       { title: "Structured Clinician & Modality Matching", desc: "Filters open clinicians in real time by insurance panel, age group (Teen/Adult/Couples), telehealth vs. in-person, and modality (EMDR/CBT)." },
@@ -227,8 +232,9 @@ export const CLINIC_VERTICALS: Record<string, ClinicVertical> = {
     emrs: ["CounselEAR Bridge", "Blueprint OMS Bridge", "Jane App", "AthenaHealth"],
     demoSlug: "clarity-audiology",
     painPoints: [
-      "Older demographics hang up quickly on fast IVR phone trees or voicemail.",
-      "Small teams in sound booths miss $5,000+ hearing device evaluation calls.",
+      "Clinics in sound booths can miss up to 42.8% of inbound calls during midday peaks, losing $5,000+ bilateral hearing device evaluations.",
+      "Older demographics hang up quickly on fast robotic IVR menus ('Press 1 for...') or impersonal voicemail.",
+      "Adult children calling on behalf of parents need patient caregiver coordination and TruHearing / benefit clarity.",
     ],
     workflows: [
       { title: "Natural, Unhurried Vocal Pacing", desc: "Calibrated for clear articulation, warm patience, and zero frustrating 'press 1 for...' menus." },
@@ -245,15 +251,16 @@ export const CLINIC_VERTICALS: Record<string, ClinicVertical> = {
     slug: "medical-weight-loss",
     name: "AI Receptionist for Medical Weight Loss (GLP-1) Clinics",
     shortName: "GLP-1 Weight Loss",
-    headline: "Convert $80–$150 Paid Ad Leads Into Booked GLP-1 Consults Instantly",
+    headline: "Convert $80–$162 Paid Ad Leads Into Booked GLP-1 Consults Instantly",
     description:
       "Paid Meta and Google leads for Semaglutide and Tirzepatide programs go cold in minutes if sent to voicemail. Pyrexx AI answers 24/7, explains program memberships, and books lab-ready consults immediately.",
     avgLtv: "$3,500–$9,000+",
     emrs: ["Jane App", "DrChrono", "AthenaHealth", "Boulevard", "Mindbody"],
     demoSlug: "vitality-glp1",
     painPoints: [
-      "Paid ad costs per inquiry ($80–$150) are wasted whenever calls hit after-hours voicemail.",
-      "Front desks spend hours answering identical program, lab-work, and pricing questions.",
+      "Paid ad inquiries ($80–$162 average healthcare CPL) go cold in the first 5 minutes whenever calls hit after-hours voicemail.",
+      "Over 50% of GLP-1 patients discontinue within 12 months without proactive check-ins and reactivation.",
+      "Front desks burn hours answering identical Semaglutide/Tirzepatide pricing, dosage, and lab-work questions.",
     ],
     workflows: [
       { title: "24/7 Speed-to-Lead Voice & SMS", desc: "Answers inbound calls and texts in seconds while buyer intent is highest." },
@@ -277,8 +284,9 @@ export const CLINIC_VERTICALS: Record<string, ClinicVertical> = {
     emrs: ["AthenaHealth", "DrChrono", "Jane App", "eClinicalWorks", "ModMed"],
     demoSlug: "prime-hrt",
     painPoints: [
-      "Early-morning fasting lab calls and evening inquiries fall outside 9–5 desk hours.",
-      "Discreet callers avoid leaving personal hormone inquiries on shared clinic voicemails.",
+      "Early-morning fasting lab calls and evening TRT/BHRT inquiries fall outside 9–5 desk hours.",
+      "Discreet patients refuse leaving personal hormone health questions on shared clinic voicemails.",
+      "Coordinating baseline morning blood draws paired with follow-up clinician consultations causes manual desk bottlenecks.",
     ],
     workflows: [
       { title: "Morning Fasting Lab Routing", desc: "Books early blood-draw appointments and automatically pairs follow-up provider consultations." },

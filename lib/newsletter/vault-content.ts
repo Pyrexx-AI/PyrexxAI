@@ -1,5 +1,6 @@
 export interface SpecialtyVaultPreview {
   demoSlug: string;
+  clinicSlug: string;
   label: string;
   scriptTitle: string;
   scriptText: string;
@@ -9,6 +10,7 @@ export interface SpecialtyVaultPreview {
 export const SPECIALTY_VAULT_MAP: Record<string, SpecialtyVaultPreview> = {
   "MedSpa / Aesthetics": {
     demoSlug: "luxe-medspa",
+    clinicSlug: "medspas",
     label: "MedSpa & Aesthetics",
     scriptTitle: "Price-Shopper Botox / Filler Pivot",
     scriptText:
@@ -17,6 +19,7 @@ export const SPECIALTY_VAULT_MAP: Record<string, SpecialtyVaultPreview> = {
   },
   "Dental Clinic": {
     demoSlug: "bright-dental",
+    clinicSlug: "dental",
     label: "Dental Practice",
     scriptTitle: "Out-of-Network PPO Reframe",
     scriptText:
@@ -25,6 +28,7 @@ export const SPECIALTY_VAULT_MAP: Record<string, SpecialtyVaultPreview> = {
   },
   "Cosmetic Dentistry": {
     demoSlug: "bright-dental",
+    clinicSlug: "cosmetic-dentistry",
     label: "Cosmetic Dentistry",
     scriptTitle: "High-Ticket Veneer & Implant Qualifier",
     scriptText:
@@ -33,6 +37,7 @@ export const SPECIALTY_VAULT_MAP: Record<string, SpecialtyVaultPreview> = {
   },
   "Orthodontics & Clear Aligners": {
     demoSlug: "bright-dental",
+    clinicSlug: "orthodontics",
     label: "Orthodontics",
     scriptTitle: "After-School Parent Capture Script",
     scriptText:
@@ -41,6 +46,7 @@ export const SPECIALTY_VAULT_MAP: Record<string, SpecialtyVaultPreview> = {
   },
   Dermatology: {
     demoSlug: "harbor-dermatology",
+    clinicSlug: "dermatology",
     label: "Dermatology",
     scriptTitle: "Priority Lesion vs. Cosmetic Triage",
     scriptText:
@@ -49,6 +55,7 @@ export const SPECIALTY_VAULT_MAP: Record<string, SpecialtyVaultPreview> = {
   },
   Chiropractic: {
     demoSlug: "apex-chiropractic",
+    clinicSlug: "chiropractic",
     label: "Chiropractic",
     scriptTitle: "Same-Day Acute Pain Capture",
     scriptText:
@@ -57,6 +64,7 @@ export const SPECIALTY_VAULT_MAP: Record<string, SpecialtyVaultPreview> = {
   },
   "Physical Therapy & Sports Rehab": {
     demoSlug: "kinetic-pt",
+    clinicSlug: "physical-therapy",
     label: "Physical Therapy & Rehab",
     scriptTitle: "Direct-Access Evaluation Script",
     scriptText:
@@ -65,6 +73,7 @@ export const SPECIALTY_VAULT_MAP: Record<string, SpecialtyVaultPreview> = {
   },
   "Therapy & Behavioral Health": {
     demoSlug: "oaktree-counseling",
+    clinicSlug: "behavioral-health",
     label: "Behavioral Health",
     scriptTitle: "Clinician Panel + Modality Match (988 Safe)",
     scriptText:
@@ -73,6 +82,7 @@ export const SPECIALTY_VAULT_MAP: Record<string, SpecialtyVaultPreview> = {
   },
   "Audiology & Hearing Aid": {
     demoSlug: "clarity-audiology",
+    clinicSlug: "audiology",
     label: "Audiology",
     scriptTitle: "Warm Caregiver & Diagnostic Consult",
     scriptText:
@@ -81,6 +91,7 @@ export const SPECIALTY_VAULT_MAP: Record<string, SpecialtyVaultPreview> = {
   },
   "Medical Weight Loss (GLP-1)": {
     demoSlug: "vitality-glp1",
+    clinicSlug: "medical-weight-loss",
     label: "GLP-1 Weight Loss",
     scriptTitle: "Ad-Lead Speed-to-Consult Pivot",
     scriptText:
@@ -89,6 +100,7 @@ export const SPECIALTY_VAULT_MAP: Record<string, SpecialtyVaultPreview> = {
   },
   "Hormone Replacement Therapy (HRT)": {
     demoSlug: "prime-hrt",
+    clinicSlug: "hormone-therapy",
     label: "HRT & Longevity",
     scriptTitle: "Morning Fasting Lab Pairing",
     scriptText:
@@ -170,16 +182,16 @@ export function buildVaultWelcomeEmailText(params: {
   return [
     `Hi ${firstName},`,
     ``,
-    `Here is The Clinic Owner's 5-Minute Call-Capture Vault tailored for ${params.clinicName} (${preview.label}).`,
-    `Read time: 5 minutes. Every template below is ready to hand to your front desk today.`,
+    `Welcome to The Open Line from Pyrexx AI. Below is The Clinic Owner's 5-Minute Call-Capture Vault tailored for ${params.clinicName} (${preview.label}).`,
+    `Read time: 5 minutes. Hand Section 1 to your front desk before tomorrow's first ring.`,
     ``,
     `--------------------------------------------------`,
-    `YOUR #1 SPECIALTY SCRIPT (${preview.scriptTitle.toUpperCase()})`,
+    `QUICK WIN #1 (${preview.scriptTitle.toUpperCase()})`,
     `--------------------------------------------------`,
     preview.scriptText,
     ``,
     `--------------------------------------------------`,
-    `5 MORE COPY-PASTE CLINIC CALL & SMS SCRIPTS`,
+    `ALL 6 COPY-PASTE CLINIC CALL & SMS SCRIPTS`,
     `--------------------------------------------------`,
     ...VAULT_CORE_SCRIPTS.map((s) => `${s.title}\n${s.body}\n`),
     `--------------------------------------------------`,
@@ -187,7 +199,7 @@ export function buildVaultWelcomeEmailText(params: {
     `--------------------------------------------------`,
     ...VAULT_SCORECARD,
     ``,
-    `**The takeaway for ${params.clinicName}: Scripts only convert calls someone actually picks up—which is why fixing the 38% of calls hitting voicemail during lunch, check-outs, and after 5:00 PM is step two.**`,
+    `**The takeaway for ${params.clinicName}: Scripts only convert calls someone actually picks up—which is why fixing the 32% to 37% of calls hitting voicemail during lunch, check-outs, and after 5:00 PM is step two.**`,
     ``,
     `--------------------------------------------------`,
     `THE 7-POINT HIPAA PHONE & VOICEMAIL AUDIT`,
@@ -195,17 +207,18 @@ export function buildVaultWelcomeEmailText(params: {
     ...VAULT_HIPAA_AUDIT.map((item, idx) => `${idx + 1}. ${item}`),
     ``,
     `--------------------------------------------------`,
-    `IMMEDIATE NEXT STEP (TAKES 60 SECONDS)`,
+    `YOUR 60-SECOND NEXT STEP`,
     `--------------------------------------------------`,
-    `1. Copy Script #1 above for your front desk today.`,
+    `1. Hand Section 1 to your front desk today.`,
     `2. Hear a ${preview.label} AI Receptionist handle these exact scripts live in your browser (no signup required):`,
     `   ${demoUrl}`,
-    `3. Want us to map your EMR + keep your existing clinic phone number live in 14 business days?`,
+    `3. See how our Live Call & Intent Analytics dashboard tracks every caller intent: https://pyrexxai.com/dashboard`,
+    `4. Want to keep your existing clinic phone number and go live in 14 business days with a signed HIPAA BAA?`,
     `   Book a 15-min Missed-Call Audit: https://pyrexxai.com/book-demo`,
-    `   (Overflow: $1,000/mo | Full-Time 24/7: $1,500/mo + $1,000 setup · Database Reactivation included free · HIPAA BAA signed before launch)`,
+    `   (Overflow: $1,000/mo | Full-Time 24/7: $1,500/mo + $1,000 setup · Database Reactivation included free)`,
     ``,
-    `Talk soon,`,
-    `Pyrexx AI Team`,
+    `Talk tomorrow,`,
+    `The Pyrexx AI Team`,
     `https://pyrexxai.com`,
   ].join("\n");
 }
@@ -228,13 +241,13 @@ export function buildVaultWelcomeEmailHtml(params: {
     <div style="max-width:600px;margin:0 auto;font-size:15px;">
       <p style="margin:0 0 14px;">Hi ${firstName},</p>
       <p style="margin:0 0 14px;">
-        Here is <strong>The Clinic Owner's 5-Minute Call-Capture Vault</strong> tailored for <strong>${clinic}</strong> (${escapeHtml(preview.label)}).
-        <em>Read time: 5 minutes. Hand Page 1 to your front desk today.</em>
+        Welcome to <strong>The Open Line</strong> from Pyrexx AI. Below is <strong>The Clinic Owner&apos;s 5-Minute Call-Capture Vault</strong> tailored for <strong>${clinic}</strong> (${escapeHtml(preview.label)}).
+        <em>Read time: 5 minutes. Hand Section 1 to your front desk before tomorrow&apos;s first ring.</em>
       </p>
 
       <div style="background:#eef3ff;border-left:3px solid #2563eb;padding:14px 16px;border-radius:8px;margin:18px 0;">
         <div style="font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:0.08em;color:#2563eb;margin-bottom:4px;">
-          Your #1 Specialty Script · ${escapeHtml(preview.scriptTitle)}
+          Quick Win #1 &middot; ${escapeHtml(preview.scriptTitle)}
         </div>
         <p style="margin:0;font-size:14.5px;color:#0b1220;">${escapeHtml(preview.scriptText)}</p>
       </div>
@@ -251,7 +264,7 @@ export function buildVaultWelcomeEmailHtml(params: {
       </ol>
 
       <p style="margin:18px 0;font-weight:700;color:#0b1220;">
-        The takeaway for ${clinic}: Scripts only convert calls someone actually picks up—which is why fixing the 38% of calls hitting voicemail during check-outs, lunch, and after 5:00 PM is step two.
+        The takeaway for ${clinic}: Scripts only convert calls someone actually picks up&mdash;which is why fixing the 32% to 37% of calls hitting voicemail during check-outs, lunch, and after 5:00 PM is step two.
       </p>
 
       <h3 style="font-size:16px;margin:24px 0 10px;">The 7-Point HIPAA Phone &amp; Voicemail Audit</h3>
@@ -260,7 +273,7 @@ export function buildVaultWelcomeEmailHtml(params: {
       </ol>
 
       <div style="background:#f7f9fd;border:1px solid #e7ebf3;border-radius:12px;padding:18px;margin:24px 0;">
-        <p style="margin:0 0 10px;font-weight:700;">Your Next 60-Second Step:</p>
+        <p style="margin:0 0 10px;font-weight:700;">Your 60-Second Next Step:</p>
         <p style="margin:0 0 14px;font-size:14px;color:#475569;">
           Hear a <strong>${escapeHtml(preview.label)}</strong> AI Receptionist handle these exact scripts live in your browser right now (no signup required):
         </p>
@@ -270,14 +283,15 @@ export function buildVaultWelcomeEmailHtml(params: {
           </a>
         </p>
         <p style="margin:0;font-size:13px;color:#5b6577;">
-          Ready to deploy on your existing clinic number in 14 business days ($1,000 setup + $1,000/mo Overflow or $1,500/mo Full-Time, Database Reactivation free, HIPAA BAA signed before launch)?
-          <a href="https://pyrexxai.com/book-demo" style="color:#2563eb;font-weight:600;">Book a 15-min Missed-Call Audit</a>.
+          Inspect our <a href="https://pyrexxai.com/dashboard" style="color:#2563eb;font-weight:600;">Live Call &amp; Intent Analytics</a>, or
+          <a href="https://pyrexxai.com/book-demo" style="color:#2563eb;font-weight:600;">book a 15-min Missed-Call Audit</a> (Overflow $1,000/mo or Full-Time $1,500/mo + $1,000 setup &middot; Database Reactivation free &middot; HIPAA BAA signed before launch).
         </p>
       </div>
 
       <p style="margin:20px 0 0;font-size:13px;color:#5b6577;">
-        — The Pyrexx AI Team &middot; <a href="https://pyrexxai.com" style="color:#2563eb;">pyrexxai.com</a><br/>
-        You're receiving this because you requested The Clinic Owner's 5-Minute Call-Capture Vault &amp; The Open Line brief.
+        Talk tomorrow,<br/>
+        <strong>The Pyrexx AI Team</strong> &middot; <a href="https://pyrexxai.com" style="color:#2563eb;">pyrexxai.com</a><br/>
+        You&apos;re receiving this because you unlocked The Clinic Owner&apos;s 5-Minute Call-Capture Vault &amp; our 60-second daily clinic brief.
       </p>
     </div>
   </body>
@@ -323,7 +337,7 @@ export function buildRecoveryEmailContent(resumeUrl: string): {
         </a>
       </p>
       <p style="margin:0;font-size:13px;color:#5b6577;">
-        — Pyrexx AI Team &middot; <a href="https://pyrexxai.com" style="color:#2563eb;">pyrexxai.com</a>
+        &mdash; Pyrexx AI Team &middot; <a href="https://pyrexxai.com" style="color:#2563eb;">pyrexxai.com</a>
       </p>
     </div>
   </body>

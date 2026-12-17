@@ -21,50 +21,108 @@ export const dynamic = "force-dynamic";
 async function dispatchToMidas(payload: {
   email: string;
   name: string;
+  firstName: string;
   clinicName: string;
   specialty: string;
   phone?: string;
   phoneConsent: boolean;
   matchedDemoUrl: string;
-}): Promise<boolean> {
-  const midasKey = process.env.MIDAS_API_KEY;
-  if (!midasKey) return false;
+  matchedClinicUrl: string;
+  quickWinTitle: string;
+  quickWinScript: string;
+  tags: string[];
+}): Promise<{ eventTracked: boolean; subscribed: boolean }> {
+  const midasKey = process.env.MIDAS_API_KEY?.trim();
+  if (!midasKey) return { eventTracked: false, subscribed: false };
 
-  const midasBase = (process.env.MIDAS_API_BASE_URL || "https://midas-aem.vercel.app").replace(/\/$/, "");
-  const endpoint =
-    process.env.MIDAS_NEWSLETTER_ENDPOINT || `${midasBase}/api/newsletter/subscribe`;
+  const midasBase = (process.env.MIDAS_API_BASE_URL || "https://midas.pyrexxai.com").replace(/\/$/, "");
+  let eventTracked = false;
+  let subscribed = false;
 
+  // 1. Fire MIDAS v3.4 Behavioral Event (powers {{event.matchedDemoUrl}}, {{event.clinicName}}, etc.)
   try {
-    const res = await fetch(endpoint, {
+    const eventRes = await fetch(`${midasBase}/api/events/track`, {
       method: "POST",
       headers: {
-        Authorization: `Bearer ${midasKey.trim()}`,
+        Authorization: `Bearer ${midasKey}`,
         "Content-Type": "application/json",
       },
       body: JSON.stringify({
-        publication: "open-line-weekly",
-        kitId: "call-capture-vault-2026",
         email: payload.email,
-        name: payload.name,
-        clinicName: payload.clinicName,
-        specialty: payload.specialty,
-        phone: payload.phone || undefined,
-        phoneConsent: payload.phoneConsent,
-        matchedDemoUrl: payload.matchedDemoUrl,
-        source: "pyrexxai.com/town-crier",
+        eventName: "vault.unlocked",
+        idempotencyKey: `vault_unlocked_${payload.email}`,
+        properties: {
+          firstName: payload.firstName,
+          name: payload.name,
+          clinicName: payload.clinicName,
+          company: payload.clinicName,
+          specialty: payload.specialty,
+          matchedDemoUrl: payload.matchedDemoUrl,
+          matchedClinicUrl: payload.matchedClinicUrl,
+          quickWinTitle: payload.quickWinTitle,
+          quickWinScript: payload.quickWinScript,
+          cadence: "daily",
+          gongSlug: "open-line-weekly",
+          phone: payload.phone || undefined,
+          phoneConsent: payload.phoneConsent,
+          source: "pyrexxai.com/town-crier",
+        },
       }),
       signal: AbortSignal.timeout(6000),
     });
-
-    if (!res.ok) {
-      console.warn(`[TownCrier MIDAS Dispatch Warning] HTTP ${res.status} from ${endpoint}`);
-      return false;
+    eventTracked = eventRes.ok;
+    if (!eventRes.ok) {
+      console.warn(`[TownCrier MIDAS Event Warning] HTTP ${eventRes.status}`);
     }
-    return true;
   } catch (err) {
-    console.warn("[TownCrier MIDAS Dispatch Exception]:", err);
-    return false;
+    console.warn("[TownCrier MIDAS Event Exception]:", err);
   }
+
+  // 2. Optional direct Gong Subscribe Endpoint (if configured on MIDAS)
+  const gongEndpoint = process.env.MIDAS_NEWSLETTER_ENDPOINT?.trim();
+  if (gongEndpoint) {
+    try {
+      const subRes = await fetch(gongEndpoint, {
+        method: "POST",
+        headers: {
+          Authorization: `Bearer ${midasKey}`,
+          "Content-Type": "application/json",
+        },
+        body: JSON.stringify({
+          gongSlug: "open-line-weekly",
+          publication: "open-line-weekly",
+          kitId: "call-capture-vault-2026",
+          cadence: "daily",
+          email: payload.email,
+          name: payload.name,
+          company: payload.clinicName,
+          clinicName: payload.clinicName,
+          specialty: payload.specialty,
+          tags: payload.tags,
+          phone: payload.phone || undefined,
+          phoneConsent: payload.phoneConsent,
+          matchedDemoUrl: payload.matchedDemoUrl,
+          metadata: {
+            company: payload.clinicName,
+            clinicName: payload.clinicName,
+            specialty: payload.specialty,
+            matchedDemoUrl: payload.matchedDemoUrl,
+            phoneConsent: payload.phoneConsent,
+          },
+          source: "pyrexxai.com/town-crier",
+        }),
+        signal: AbortSignal.timeout(6000),
+      });
+      subscribed = subRes.ok;
+      if (!subRes.ok) {
+        console.warn(`[TownCrier MIDAS Subscribe Warning] HTTP ${subRes.status}`);
+      }
+    } catch (err) {
+      console.warn("[TownCrier MIDAS Subscribe Exception]:", err);
+    }
+  }
+
+  return { eventTracked, subscribed };
 }
 
 async function dispatchVaultViaResend(payload: {
@@ -73,21 +131,21 @@ async function dispatchVaultViaResend(payload: {
   clinicName: string;
   specialty: string;
 }): Promise<boolean> {
-  const resendKey = process.env.RESEND_API_KEY;
+  const resendKey = process.env.RESEND_API_KEY?.trim();
   if (!resendKey) return false;
 
   try {
     const res = await fetch("https://api.resend.com/emails", {
       method: "POST",
       headers: {
-        Authorization: `Bearer ${resendKey.trim()}`,
+        Authorization: `Bearer ${resendKey}`,
         "Content-Type": "application/json",
       },
       body: JSON.stringify({
         from: "Pyrexx AI <hello@pyrexxai.com>",
         to: [payload.email],
         reply_to: "hello@pyrexxai.com",
-        subject: "Your specialty call scripts + 2-min audit (Pyrexx AI)",
+        subject: `5-Minute Call-Capture Vault for ${payload.clinicName}`,
         text: buildVaultWelcomeEmailText(payload),
         html: buildVaultWelcomeEmailHtml(payload),
       }),
@@ -152,7 +210,9 @@ export async function POST(req: Request) {
 
   const effectiveToken = resumeToken || signResumeToken(email);
   const preview = getSpecialtyVaultPreview(specialty);
+  const firstName = name.split(/\s+/)[0] || "there";
   const matchedDemoUrl = `https://pyrexxai.com/demo/${preview.demoSlug}`;
+  const matchedClinicUrl = `https://pyrexxai.com/clinics/${preview.clinicSlug}`;
 
   await completeStep2Subscriber({
     email,
@@ -172,32 +232,41 @@ export async function POST(req: Request) {
     practiceType: specialty,
     callVolume: "Unknown",
     source: "town_crier",
-    message: `Unlocked The Clinic Owner's 5-Minute Call-Capture Vault (${specialty}). TCPA phone opt-in: ${
+    message: `Unlocked The Clinic Owner's 5-Minute Call-Capture Vault (${specialty} · Daily cadence). TCPA phone opt-in: ${
       phoneConsent ? "Yes" : "No"
     }. Matched demo: ${matchedDemoUrl}`,
   });
 
-  const midasOk = await dispatchToMidas({
+  const midas = await dispatchToMidas({
     email,
     name,
+    firstName,
     clinicName,
     specialty,
     phone: phone || undefined,
     phoneConsent,
     matchedDemoUrl,
+    matchedClinicUrl,
+    quickWinTitle: preview.scriptTitle,
+    quickWinScript: preview.scriptText,
+    tags: ["open-line-weekly", preview.clinicSlug, preview.demoSlug],
   });
 
-  const resendOk = midasOk
+  // Guarantee delivery unless MIDAS_HANDLES_WELCOME=true AND MIDAS accepted the trigger/subscription
+  const midasHandledWelcome =
+    process.env.MIDAS_HANDLES_WELCOME === "true" && (midas.eventTracked || midas.subscribed);
+
+  const resendOk = midasHandledWelcome
     ? false
     : await dispatchVaultViaResend({ email, name, clinicName, specialty });
 
   console.info(
-    `[AUDIT_TELEMETRY] [town_crier_completed] Specialty: ${specialty} | MIDAS: ${midasOk} | ResendFallback: ${resendOk}`
+    `[AUDIT_TELEMETRY] [town_crier_completed] Specialty: ${specialty} | MidasEvent: ${midas.eventTracked} | MidasSub: ${midas.subscribed} | ResendDirect: ${resendOk}`
   );
 
   return NextResponse.json({
     ok: true,
     matchedDemoSlug: preview.demoSlug,
-    deliveryChannel: midasOk ? "midas" : resendOk ? "resend" : "recorded",
+    deliveryChannel: midasHandledWelcome ? "midas" : resendOk ? "resend" : "recorded",
   });
 }

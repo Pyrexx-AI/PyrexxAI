@@ -1,18 +1,40 @@
-import { Clock, MessageSquare, Stethoscope, TrendingUp } from "lucide-react";
+import { BarChart3, Clock, PhoneForwarded, TrendingUp } from "lucide-react";
 import IconTile from "@/components/ui/IconTile";
 import { Section, SectionHead } from "@/components/ui/Section";
 
 const RESULTS = [
-  { icon: TrendingUp, tone: "brand" as const, wide: true, title: "40% Fewer No-Shows", desc: "Automated appointment reminders and instant rebooking for cancellations keep your schedule full and eliminate dead time." },
-  { icon: Clock, tone: "green" as const, title: "$0 After-Hours Cost", desc: "Your AI agent works nights, weekends, and holidays at zero overtime charge." },
-  { icon: MessageSquare, tone: "violet" as const, title: "<60s Response Time", desc: "Every web inquiry, SMS, and missed call gets an immediate, intelligent clinical response." },
-  { icon: Stethoscope, tone: "brand" as const, wide: true, title: "Patients Report Higher Satisfaction Scores", desc: "No hold music. No voicemail. Patients get answers instantly — making your practice feel premium even before they walk in." },
+  {
+    icon: PhoneForwarded,
+    tone: "brand" as const,
+    wide: true,
+    title: "89% Patient Escalation Trust — Zero Trapped Callers",
+    desc: "Patients leave 1-star reviews when robotic bots loop them. Pyrexx AI uses natural human pacing with instant 1-tap warm transfer to your staff line.",
+  },
+  {
+    icon: BarChart3,
+    tone: "violet" as const,
+    title: "Live Call & Intent Analytics",
+    desc: "See every consult request, PPO insurance question, reschedule, and staff transfer—never fly blind on ad spend again.",
+  },
+  {
+    icon: Clock,
+    tone: "green" as const,
+    title: "Zero Hold Queue & <60s SMS",
+    desc: "Up to 85% of missed callers never leave a voicemail. Concurrent answering captures every call after hours and during check-ins.",
+  },
+  {
+    icon: TrendingUp,
+    tone: "brand" as const,
+    wide: true,
+    title: "Free Patient Database Reactivation + Fewer No-Shows",
+    desc: "Every active plan includes automated outreach to 6+ month overdue patients at $0 extra fee—filling cancellations and protecting daily revenue.",
+  },
 ];
 
 export default function Results() {
   return (
     <Section id="results" alt aria-labelledby="results-title">
-      <SectionHead id="results-title" eyebrow="Results" title="Transform Your Bottom Line" />
+      <SectionHead id="results-title" eyebrow="Why Clinics Switch" title="Solve Every Front-Desk Bottleneck" />
       <div className="grid grid--bento">
         {RESULTS.map((r) => (
           <article key={r.title} className={`card${r.wide ? " span-2" : ""}`} data-reveal>

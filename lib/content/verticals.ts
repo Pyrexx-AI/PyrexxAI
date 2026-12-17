@@ -17,7 +17,7 @@ export interface VerticalSpecialty {
 
 export const HERO_TONES = [
   "Emotionally Intelligent",
-  "Empathetic, Human-Like",
+  "Empathetic, Human\u2011Like",
 ] as const;
 
 export const VERTICAL_SPECIALTIES: VerticalSpecialty[] = [

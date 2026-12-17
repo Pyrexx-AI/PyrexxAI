@@ -10,7 +10,8 @@
 - GitHub: https://github.com/PyrexxAI
 
 ## Canonical Knowledge Base (Machine & AI Readable)
-- [Full Knowledge Base](https://pyrexxai.com/knowledgebase)
+- [Full Context Markdown (/llms-full.txt)](https://pyrexxai.com/llms-full.txt)
+- [Canonical Knowledge Base Page](https://pyrexxai.com/knowledgebase)
 - [Markdown API](https://pyrexxai.com/api/knowledgebase?format=md)
 - [JSON API](https://pyrexxai.com/api/knowledgebase?format=json)
 
@@ -19,7 +20,7 @@
 - Full-Time AI Receptionist: $1,000 initial setup + $1,500/month (100% 24/7 inbound coverage)
 - Free Bonus Included: Patient Database Reactivation Add-On
 - Deployment SLA: 14 business days
-- Compliance: Business Associate Agreement (BAA) executed prior to launch
+- Compliance: Business Associate Agreement (BAA) executed prior to launch, 1-tap human staff escalation & 988 behavioral health safety guardrails
 
 ## Specialty Vertical Solutions
 - [All 11 Healthcare & Wellness Specialties](https://pyrexxai.com/clinics)
@@ -41,7 +42,7 @@
 - [Blog](https://pyrexxai.com/blog)
 - [All EMR Integrations](https://pyrexxai.com/integrations)
 - [Book a Discovery Call](https://pyrexxai.com/book-demo)
-- [Live Dashboard Preview](https://pyrexxai.com/dashboard)
+- [Live Call & Intent Analytics Preview](https://pyrexxai.com/dashboard)
 - [Client Self-Serve Onboarding](https://app.pyrexxai.com/signup)
 - [HIPAA Compliance](https://pyrexxai.com/hipaa-compliance)
 - [Privacy Policy](https://pyrexxai.com/privacy-policy)

@@ -2,7 +2,7 @@
 
 import { useEffect, useState } from "react";
 import Link from "next/link";
-import { Mic } from "lucide-react";
+import { BarChart3, Mic, PhoneForwarded, ShieldCheck } from "lucide-react";
 import PhoneMockup from "@/components/home/PhoneMockup";
 import { HERO_TONES, VERTICAL_SPECIALTIES } from "@/lib/content/verticals";
 import { APP_SIGNUP_HREF, BOOK_DEMO_HREF } from "@/lib/site";
@@ -98,6 +98,29 @@ export default function HeroInteractive() {
             Test {activeSpecialty.pillLabel} AI
           </Link>
         </div>
+
+        <div className="pain-pills" aria-label="Core capabilities">
+          <Link href={`/demo/${activeSpecialty.demoSlug}`} className="pain-pill">
+            <PhoneForwarded className="icon" aria-hidden="true" />
+            Human Voice + 1-Tap Staff Handoff
+          </Link>
+          <Link href="/dashboard" className="pain-pill">
+            <BarChart3 className="icon" aria-hidden="true" />
+            Live Call &amp; Intent Analytics
+          </Link>
+          <Link href="/hipaa-compliance" className="pain-pill">
+            <ShieldCheck className="icon" aria-hidden="true" />
+            Signed HIPAA BAA + 2-Way EMR
+          </Link>
+        </div>
+
+        <button
+          type="button"
+          className="hero-vault-link"
+          onClick={() => window.dispatchEvent(new CustomEvent("pyrexx:open-vault-modal"))}
+        >
+          Still evaluating? <strong>Get our 6 free clinic call scripts &amp; 2-min audit &rarr;</strong>
+        </button>
       </div>
 
       <PhoneMockup specialty={activeSpecialty} />
